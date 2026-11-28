@@ -5,8 +5,9 @@
   var $ = function (s) { return document.querySelector(s); };
   var API = "https://cvlibre-ai-production.up.railway.app/jobs", OK = "cvlibre.offre", LAST = "cvlibre.us.jobsearch";
   var list = $("#jb-list"), msg = $("#jb-msg"), more = $("#jb-more"), go = $("#jb-go");
-  /* 13 nov 2026 (Jeremy) : une pub toutes les 8 offres, sans limite */
+  /* 13 nov 2026 (Jeremy) : une pub toutes les 8 offres. 28 nov 2026 (Jeremy) : plus de bannières manuelles, seulement les annonces automatiques. */
   function adAfter(n) {
+    return;
     if (n % 8 || !document.querySelector('script[src*="adsbygoogle.js"]')) return;
     var d = document.createElement("div"); d.className = "ad-in jb-ad";
     d.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-5n+c2-23-51+w1" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6195574268"></ins>';
