@@ -2,7 +2,7 @@
 # Built from each jobs page (same header, footer and app), re-run after each build.
 import os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-V = "20261114a"
+V = "20261128"
 PAGES = {"offres-emploi": "offre", "en/jobs": "job", "us/jobs": "job", "ca/jobs": "job", "au/jobs": "job", "nz/jobs": "job", "de/jobs": "stelle"}
 TITLE = {"offres-emploi": "Offre d'emploi | CVLibre", "de/jobs": "Stellenangebot | CVLibre"}
 CSS = '<style>.of-back{display:inline-block;margin:8px 0 14px}.of-desc{margin:18px 0;line-height:1.6}#of h1{margin:6px 0}#of .jb-act{margin:14px 0}</style>\n'
