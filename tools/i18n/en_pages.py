@@ -70,6 +70,7 @@ FOOTER = f'''<footer class="foot">
   <div class="wrap foot-in">
     <p class="foot-brand"><strong>CVLibre</strong> is free. The site is funded by advertising and by the <a href="/en/my-account/?pass=1" data-pass>CVLibre Pass</a>: no ads, 50 AI uses a day, one payment for 3 months.</p>
     <p class="foot-ai">CVLibre uses artificial intelligence to fill in, improve and tailor a CV to a job advert, and to write cover letters. You always read and correct the result.</p>
+    <p class="foot-freres">Also free from us: <a href="https://jetboxmail.com/?src=cvlibre">JetboxMail</a>, a temporary email address to sign up on job sites without getting spam.</p>
     <nav aria-label="Legal pages">
       <a href="/en/blog/">CV advice</a>
       <a href="/en/letters/">Letters</a>
@@ -86,7 +87,7 @@ FOOTER = f'''<footer class="foot">
 </footer>
 <script src="/assets/en/nav.js?v={V}" defer></script>
 <script src="/assets/en/support.js?v={V}" defer></script>
-<script src="/assets/stats.js?v=20261113b" defer></script>
+<script src="/assets/stats.js?v=20261128" defer></script>
 '''
 
 def acc_dlg(perk1, with_in):

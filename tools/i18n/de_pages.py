@@ -82,7 +82,7 @@ FOOTER = f'''<footer class="foot">
 </footer>
 <script src="/assets/de/nav.js?v={V}" defer></script>
 <script src="/assets/de/support.js?v={V}" defer></script>
-<script src="/assets/stats.js?v=20261113b" defer></script>
+<script src="/assets/stats.js?v=20261128" defer></script>
 '''
 
 def acc_dlg(perk1, with_in):
