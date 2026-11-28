@@ -32,6 +32,7 @@
     var k = $("#st-kpis"); k.textContent = "";
     kpi(k, N(entries), "Visites (entrées sur le site)");
     kpi(k, N(e("view")), "Pages vues");
+    kpi(k, N(e("cv_start")), "CV commencés (première saisie)");
     kpi(k, N(e("pdf")), "CV téléchargés en PDF");
     kpi(k, N(e("letter_pdf")), "Lettres téléchargées en PDF");
     kpi(k, N(aiN), "Utilisations de l'IA");
@@ -47,6 +48,7 @@
     (d.days || []).forEach(function (r) { var i = document.createElement("i"); i.style.height = Math.max(2, Math.round((Number(r.views || 0) / mx) * 130)) + "px"; i.title = r.day + " : " + N(r.views) + " pages vues"; ch.appendChild(i); });
     rows($("#st-funnel"), [
       { k: "Pages vues", c: e("view") }, { k: "Modèle choisi (créateur ou galerie de l'accueil)", c: e("tpl_pick") + e("gal_pick") },
+      { k: "CV commencé (première saisie)", c: e("cv_start") },
       { k: "CV téléchargé en PDF", c: e("pdf") }, { k: "Après le PDF : clic Créer mon compte", c: e("after_account") },
       { k: "Après le PDF : clic Découvrir le Pass", c: e("after_don") }, { k: "Connexion demandée (e-mail ou Google)", c: e("login_mail") + e("login_google") },
       { k: "Tous les clics vers le Pass", c: dons }, { k: "Clics Acheter le Pass", c: e("pass_buy") }

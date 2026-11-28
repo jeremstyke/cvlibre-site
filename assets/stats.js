@@ -44,6 +44,15 @@
     return p;
   };
 
+  /* CV commencé : première saisie dans le créateur de CV (une fois par page) */
+  var debut = false;
+  document.addEventListener("input", function (e) {
+    if (debut || !document.getElementById("print")) return;
+    var t = e.target;
+    if (!t || !/^(INPUT|TEXTAREA)$/.test(t.tagName) || !(t.value || "").trim()) return;
+    debut = true; send("cv_start");
+  }, true);
+
   var CT = (document.querySelector("main[data-type]") || { getAttribute: function () { return null; } }).getAttribute("data-type");
   document.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target : null;
