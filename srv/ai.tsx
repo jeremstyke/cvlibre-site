@@ -6,7 +6,7 @@ import ncrypto from "node:crypto";
 // Code source chargé par le service Railway cvlibre-ai (petit chargeur qui lit ce fichier sur GitHub au démarrage). Copie de travail : srv/ai.tsx du dépôt cvlibre-site.
 // 5 generations gratuites par jour et par IP (CV, reformulation et lettre confondus), plafond global de 2,2 $ par jour (compteurs en memoire, remis a zero au redemarrage).
 const AKEY = Bun.env.ANTHROPIC_API_KEY!;
-const ORIGINS = ["https://jeremstyke.github.io", "https://cvlibre.com", "https://www.cvlibre.com", "https://demarches.cvlibre.com"];
+const ORIGINS = ["https://jeremstyke.github.io", "https://cvlibre.com", "https://www.cvlibre.com", "https://demarches.cvlibre.com", "https://pdfdemarches.fr", "https://www.pdfdemarches.fr"];
 // 28 nov 2026 (Jeremy) : Courrier rédigé par l'IA de PDF Démarches (demarches.cvlibre.com), 2,99 € à l'acte sur Gumroad.
 // Le paiement et le nombre de rédactions (5 par achat) sont vérifiés par la fonction Supabase dm-pack (projet pote-ia).
 const DM_API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/dm-pack";
