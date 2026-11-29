@@ -490,7 +490,7 @@ Bun.serve({
       const champs = b.champs && typeof b.champs === "object" ? Object.entries(b.champs).slice(0, 25).map(([k, v]) => String(k).slice(0, 80) + " : " + String(v || "").slice(0, 500)).filter((x) => !/ : $/.test(x)).join("\n") : "";
       if (situation.length < 20) return out({ error: "court" }, 400);
       if (!DM_IA_KEY) return out({ error: "config" }, 500);
-      const v: any = await fetch(DM_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "ia_use", t, k: DM_IA_KEY }) }).then((r) => r.json()).catch(() => ({ ok: false, raison: "verif" }));
+      const v: any = await fetch(DM_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "ia_use", t, k: DM_IA_KEY, gratuit: !!b.gratuit, ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?", modele: String(b.modele || titre).slice(0, 80), longueur: situation.length }) }).then((r) => r.json()).catch(() => ({ ok: false, raison: "verif" }));
       if (!v.ok) return out({ error: v.raison || "paiement" }, 402);
       const content = "Type de courrier : " + titre + (regle ? "\nRegles connues a respecter : " + regle : "") + "\n\nInformations du formulaire :\n" + (champs || "(aucune)") + "\n\nSituation racontee par la personne :\n" + situation + "\n\nRedige le courrier.";
       const r = await fetch("https://api.anthropic.com/v1/messages", {
