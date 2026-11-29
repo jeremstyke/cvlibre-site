@@ -1,4 +1,4 @@
-/* 15 nov 2026 (Jeremy) : statistiques de demarches.cvlibre.com (PDF Démarches France) dans la page Stats de CVLibre. */
+/* 15 nov 2026 (Jeremy) : statistiques de pdfdemarches.fr (PDF Démarches France) dans la page Stats de CVLibre. */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
