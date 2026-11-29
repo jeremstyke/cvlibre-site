@@ -501,6 +501,9 @@ Bun.serve({
   async fetch(req) {
     await dayLoaded;
     const url = new URL(req.url);
+    // 29 nov 2026 (Jeremy) : PDF Démarches déménage sur pdfdemarches.fr. L'ancien sous-domaine pointe ici et renvoie chaque page en 301.
+    const hote = (req.headers.get("host") || url.host).toLowerCase().split(":")[0];
+    if (hote === "demarches.cvlibre.com") return new Response(null, { status: 301, headers: { Location: "https://pdfdemarches.fr" + url.pathname + url.search, "Cache-Control": "public, max-age=86400" } });
     const o = req.headers.get("origin") || "";
     const cors = { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin" };
     const out = (b: any, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", ...cors } });
