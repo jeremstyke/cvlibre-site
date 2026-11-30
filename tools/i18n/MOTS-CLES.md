@@ -51,7 +51,7 @@ Règles :
 - [x] cv-ash : CV ASH agent de service hospitalier
 - [x] cv-infirmier : CV infirmière / infirmier
 - [x] cv-cuisinier : CV cuisinier
-- [ ] cv-commis-de-cuisine : CV commis de cuisine
+- [x] cv-commis-de-cuisine : CV commis de cuisine
 - [ ] cv-comptable : CV comptable / aide comptable
 - [ ] cv-commercial : CV commercial
 - [ ] cv-electricien : CV électricien
