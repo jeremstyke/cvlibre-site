@@ -91,7 +91,7 @@ write("/de/arbeitgeber/", head("Stellenanzeige kostenlos veröffentlichen | CVLi
 ''' + FOOTER + "\n" + DLG + "\n" + SB + '<script src="/assets/de/recruteurs.js?v=' + V + '"></script>\n</body>\n</html>\n')
 
 # ---------------- Jobs ----------------
-write("/de/jobs/", head("Jobs in Ihrer Nähe: suchen und Lebenslauf anpassen | CVLibre", "Durchsuchen Sie Tausende Stellen in Deutschland nach Position und Ort. Für jede Stelle passen Sie Ihren Lebenslauf an und schreiben Ihr Anschreiben mit kostenloser KI.", "/de/jobs/", extra=LETTER_CSS + '<link rel="stylesheet" href="/assets/offres.css?v=20261113c">\n') + "<body>\n" + HEADER + '''
+write("/de/jobs/", head("Jobs in Ihrer Nähe: suchen und Lebenslauf anpassen | CVLibre", "Tausende Stellen in Deutschland nach Position und Ort. Für jede Stelle passen Sie Ihren Lebenslauf an und schreiben Ihr Anschreiben mit kostenloser KI.", "/de/jobs/", extra=LETTER_CSS + '<link rel="stylesheet" href="/assets/offres.css?v=20261113c">\n') + "<body>\n" + HEADER + '''
 <main id="main" class="wrap jb">
   <h1>Jobs in Ihrer Nähe</h1>
   <p class="lead">Suchen Sie nach Position und Ort. Für jede Stelle hilft CVLibre Ihnen kostenlos, Ihren Lebenslauf anzupassen und Ihr Anschreiben zu schreiben.</p>

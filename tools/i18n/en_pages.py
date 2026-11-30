@@ -416,7 +416,7 @@ FAQ = [
 ]
 TPL = [("moderne", "Modern"), ("classique", "Classic"), ("duo", "Duo"), ("affiche", "Poster"), ("editorial", "Editorial"), ("sobre", "Simple"), ("vertical", "Vertical"), ("monogramme", "Monogram"), ("geometrie", "Geometric"), ("sombre", "Dark"), ("retro", "Retro"), ("elegant", "Elegant")]
 home = head("Free CV Builder with AI: Make a CV Online, Download PDF | CVLibre",
-    "Make your CV for free with AI: it fills it in from your old CV, improves your wording and tailors it to every job. 33 templates, PDF with no watermark, no sign-up.",
+    "Make your CV free with AI: it fills it in from your old CV, improves your wording and tailors it to every job. 33 templates, no watermark, no sign-up.",
     "/en/", fr="/",
     ld={"@context": "https://schema.org", "@graph": [
         {"@type": "WebApplication", "name": "CVLibre", "url": "https://cvlibre.com/en/", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "inLanguage": "en-GB", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "description": "Free online CV builder with AI: ATS-friendly templates, PDF download, data kept in your browser."},
