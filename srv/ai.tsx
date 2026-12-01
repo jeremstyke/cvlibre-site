@@ -548,7 +548,7 @@ Bun.serve({
       for (let essai = 0; essai < 2 && !res; essai++) {
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 4000, system: DEMARCHE_SYS.replace("{DATE}", jour), messages: [{ role: "user", content }] }),
+          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 4000, system: DEMARCHE_SYS.replace("{DATE}", jour), messages: [{ role: "user", content }] }),
         }).catch(() => null);
         if (!r || !r.ok) { why = "api"; console.log("demarche anthropic", r ? r.status : "net", essai); continue; }
         const j: any = await r.json().catch(() => ({}));
@@ -587,7 +587,7 @@ Bun.serve({
       for (let essai = 0; essai < 2 && !res; essai++) {
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 4000, system: COMPRENDRE_SYS.replace("{DATE}", jour), messages: [{ role: "user", content }] }),
+          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 4000, system: COMPRENDRE_SYS.replace("{DATE}", jour), messages: [{ role: "user", content }] }),
         }).catch(() => null);
         if (!r || !r.ok) { why = "api"; console.log("comprendre anthropic", r ? r.status : "net", essai); continue; }
         const j: any = await r.json().catch(() => ({}));
@@ -749,7 +749,7 @@ Bun.serve({
         sup.set(ip, n + 1);
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 350, system: SUPPORT_SYS + (body.lang === "en" ? SUPPORT_EN + ccSupport(String(body.cc || "")) : body.lang === "de" ? SUPPORT_DE : ""), messages: msgs }),
+          body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: 350, system: SUPPORT_SYS + (body.lang === "en" ? SUPPORT_EN + ccSupport(String(body.cc || "")) : body.lang === "de" ? SUPPORT_DE : ""), messages: msgs }),
         });
         if (!r.ok) { console.log("support anthropic", r.status); sup.set(ip, n); return out({ error: "api", human: true }, 502); }
         const j: any = await r.json();
@@ -825,7 +825,7 @@ Bun.serve({
       const model = strong ? "claude-sonnet-5-5" : "claude-haiku-5-5";
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model, max_tokens: kind === "translate" ? 4000 : kind === "ats" ? 1200 : kind === "fill" ? 2500 : kind === "letter" ? 1300 : kind === "tailor" ? 2200 : kind === "courrier" ? 2500 : 900, system: sys + note, messages: [{ role: "user", content }] }),
+        body: JSON.stringify({ model, thinking: { type: "disabled" }, max_tokens: kind === "translate" ? 4000 : kind === "ats" ? 1200 : kind === "fill" ? 2500 : kind === "letter" ? 1300 : kind === "tailor" ? 2200 : kind === "courrier" ? 2500 : 900, system: sys + note, messages: [{ role: "user", content }] }),
       });
       if (!r.ok) { console.log("anthropic", r.status, (await r.text()).slice(0, 300)); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "api" }, 502); }
       const j: any = await r.json();
