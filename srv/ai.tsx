@@ -849,7 +849,7 @@ Bun.serve({
       }
       if (kind === "letter") {
         try { const L = pj(raw); if (typeof L.body !== "string" || L.body.trim().length < 80) throw 0; return out({ letter: { subject: String(L.subject || "").slice(0, 150), body: L.body.trim().slice(0, 6000) }, left }); }
-        catch { if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
+        catch { console.log("letter parse", j.stop_reason, j.usage?.output_tokens, raw.slice(0, 300)); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
       }
       let cv: any; try { cv = pj(raw); } catch { if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
       return out({ cv, left });
