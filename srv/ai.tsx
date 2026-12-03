@@ -631,7 +631,7 @@ Bun.serve({
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
           body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 4000, system: COMPRENDRE_SYS.replace("{DATE}", jour) + (b.lang === "en" ? COMPRENDRE_EN : ""), messages: [{ role: "user", content }] }),
         }).catch(() => null);
-        if (!r || !r.ok) { why = "api"; console.log("comprendre anthropic", r ? r.status : "net", essai); continue; }
+        if (!r || !r.ok) { why = "api"; console.log("comprendre anthropic", r ? r.status : "net", essai, r ? (await r.text().catch(() => "")).slice(0, 300) : ""); continue; }
         const j: any = await r.json().catch(() => ({}));
         const raw = String(((j.content || []).find((x: any) => x && x.type === "text") || {}).text || "").trim();
         try {
