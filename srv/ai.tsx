@@ -211,6 +211,7 @@ IMPORTANT: this person is on the German version of CVLibre (cvlibre.com/de/). An
 // compte complet (6,99 €/an) : illimité, avec une limite cachée de 50 questions par jour.
 const ASSIST_FREE = 3, ASSIST_ABO = 50, ASSIST_NAV_MAX = 30, ASSIST_DAY_USD = 1; // budget à part : l'assistant ne bloque jamais l'IA du CV
 // 3 dec 2026 (Jeremy) : version anglaise de PDF Demarches (pdfdemarches.fr/en/), le site envoie lang "en".
+// 3 dec 2026 : l'API refuse thinking "disabled" sur claude-sonnet-5-5, il faut "between_tools" (meme effet : pas de reflexion avant la reponse).
 const COMPRENDRE_EN = `
 
 IMPORTANT: this person uses the English version of PDF Démarches (pdfdemarches.fr/en/). They live in France but may not read French well (expat, international student, newcomer). Write every human-readable value (type, resume, points, a_faire, echeance, a_verifier, organisme) in plain, simple English, and briefly explain French terms the first time (for example: "CAF (the family benefits office)"). Keep the JSON keys and the codes exactly as specified (organisme_code, urgence "faible"/"moyenne"/"forte", hors_sujet). In "echeance", always write any date as DD/MM/YYYY. The "reponse" letter is sent to a French organisation: write its "objet" and "paragraphes" in correct formal FRENCH, as specified.`;
@@ -590,7 +591,7 @@ Bun.serve({
       for (let essai = 0; essai < 2 && !res; essai++) {
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 4000, system: DEMARCHE_SYS.replace("{DATE}", jour), messages: [{ role: "user", content }] }),
+          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "between_tools" }, max_tokens: 4000, system: DEMARCHE_SYS.replace("{DATE}", jour), messages: [{ role: "user", content }] }),
         }).catch(() => null);
         if (!r || !r.ok) { why = "api"; console.log("demarche anthropic", r ? r.status : "net", essai); continue; }
         const j: any = await r.json().catch(() => ({}));
@@ -629,7 +630,7 @@ Bun.serve({
       for (let essai = 0; essai < 2 && !res; essai++) {
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 4000, system: COMPRENDRE_SYS.replace("{DATE}", jour) + (b.lang === "en" ? COMPRENDRE_EN : ""), messages: [{ role: "user", content }] }),
+          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "between_tools" }, max_tokens: 4000, system: COMPRENDRE_SYS.replace("{DATE}", jour) + (b.lang === "en" ? COMPRENDRE_EN : ""), messages: [{ role: "user", content }] }),
         }).catch(() => null);
         if (!r || !r.ok) { why = "api"; console.log("comprendre anthropic", r ? r.status : "net", essai, r ? (await r.text().catch(() => "")).slice(0, 300) : ""); continue; }
         const j: any = await r.json().catch(() => ({}));
@@ -911,7 +912,7 @@ Bun.serve({
       const model = strong ? "claude-sonnet-5-5" : "claude-haiku-5-5";
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model, thinking: { type: "disabled" }, max_tokens: kind === "translate" ? 4000 : kind === "ats" ? 1200 : kind === "fill" ? 2500 : kind === "letter" ? 1300 : kind === "tailor" ? 2200 : kind === "courrier" ? 2500 : 900, system: sys + note, messages: [{ role: "user", content }] }),
+        body: JSON.stringify({ model, thinking: { type: model.includes("sonnet") ? "between_tools" : "disabled" }, max_tokens: kind === "translate" ? 4000 : kind === "ats" ? 1200 : kind === "fill" ? 2500 : kind === "letter" ? 1300 : kind === "tailor" ? 2200 : kind === "courrier" ? 2500 : 900, system: sys + note, messages: [{ role: "user", content }] }),
       });
       if (!r.ok) { console.log("anthropic", r.status, (await r.text()).slice(0, 300)); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "api" }, 502); }
       const j: any = await r.json();
