@@ -210,6 +210,13 @@ IMPORTANT: this person is on the German version of CVLibre (cvlibre.com/de/). An
 // Orienter vers une page du site est toujours gratuit ; 3 vraies questions gratuites par jour et par IP ;
 // compte complet (6,99 €/an) : illimité, avec une limite cachée de 50 questions par jour.
 const ASSIST_FREE = 3, ASSIST_ABO = 50, ASSIST_NAV_MAX = 30, ASSIST_DAY_USD = 1; // budget à part : l'assistant ne bloque jamais l'IA du CV
+// 3 dec 2026 (Jeremy) : version anglaise de PDF Demarches (pdfdemarches.fr/en/), le site envoie lang "en".
+const COMPRENDRE_EN = `
+
+IMPORTANT: this person uses the English version of PDF Démarches (pdfdemarches.fr/en/). They live in France but may not read French well (expat, international student, newcomer). Write every human-readable value (type, resume, points, a_faire, echeance, a_verifier, organisme) in plain, simple English, and briefly explain French terms the first time (for example: "CAF (the family benefits office)"). Keep the JSON keys and the codes exactly as specified (organisme_code, urgence "faible"/"moyenne"/"forte", hors_sujet). In "echeance", always write any date as DD/MM/YYYY. The "reponse" letter is sent to a French organisation: write its "objet" and "paragraphes" in correct formal FRENCH, as specified.`;
+const ASSIST_EN = `
+
+IMPORTANT: the person is on the English version of the site (pdfdemarches.fr/en/). Answer in simple English. English pages: /en/ (home and PDF tools), /en/my-file/ (track procedures and deadlines, guided files), /en/understand-a-letter/ (AI explains a French letter in English), /en/prepare-my-file/ (all documents in the right format), /en/send-documents/ (secure link with download alert). Prefer these /en/ links; French-only pages (guides, letter templates) can still be linked, saying they are in French.`;
 const ASSIST_SYS = `Tu es l'assistant de PDF Démarches (pdfdemarches.fr), un site français gratuit qui aide à préparer les documents des démarches administratives. Date du jour : {DATE}.
 
 Tu réponds UNIQUEMENT à ces sujets :
@@ -622,7 +629,7 @@ Bun.serve({
       for (let essai = 0; essai < 2 && !res; essai++) {
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 4000, system: COMPRENDRE_SYS.replace("{DATE}", jour), messages: [{ role: "user", content }] }),
+          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 4000, system: COMPRENDRE_SYS.replace("{DATE}", jour) + (b.lang === "en" ? COMPRENDRE_EN : ""), messages: [{ role: "user", content }] }),
         }).catch(() => null);
         if (!r || !r.ok) { why = "api"; console.log("comprendre anthropic", r ? r.status : "net", essai); continue; }
         const j: any = await r.json().catch(() => ({}));
@@ -798,7 +805,7 @@ Bun.serve({
         const jour = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
         const page = String(body.page || "").slice(0, 120).replace(/[^a-z0-9\/_-]/gi, "");
         const fixe = ASSIST_SYS.replace("{DATE}", jour).replace("{SITE}", await siteIndex());
-        const extra = (page ? "\n\nLa personne est actuellement sur la page https://pdfdemarches.fr" + page : "") + (bloque ? ASSIST_LIMITE : "");
+        const extra = (page ? "\n\nLa personne est actuellement sur la page https://pdfdemarches.fr" + page : "") + (bloque ? ASSIST_LIMITE : "") + (body.lang === "en" || page.startsWith("/en/") ? ASSIST_EN : "");
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
           body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: 600, system: [{ type: "text", text: fixe, cache_control: { type: "ephemeral" } }, ...(extra ? [{ type: "text", text: extra }] : [])], messages: msgs }),
