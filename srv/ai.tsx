@@ -666,7 +666,7 @@ Bun.serve({
         const j: any = await r.json().catch(() => ({}));
         const raw = String(((j.content || []).find((x: any) => x && x.type === "text") || {}).text || "");
         try { const m = raw.match(/\{[\s\S]*\}/); const R = JSON.parse(m ? m[0] : raw); if (!R.nom) throw 0;
-          return out({ nom: net(R.nom).slice(0, 40), accroche: net(R.accroche).slice(0, 70), description: net(R.description).slice(0, 5000), mot: net(R.mot).slice(0, 3000), categorie: String(R.categorie || "autre"), prix: String(R.prix || "gratuit"), plateformes: Array.isArray(R.plateformes) ? R.plateformes.map(String).slice(0, 6) : ["web"] });
+          return out({ nom: net(R.nom).slice(0, 100), accroche: net(R.accroche).slice(0, 200), description: net(R.description).slice(0, 5000), mot: net(R.mot).slice(0, 3000), categorie: String(R.categorie || "autre"), prix: String(R.prix || "gratuit"), plateformes: Array.isArray(R.plateformes) ? R.plateformes.map(String).slice(0, 6) : ["web"] });
         } catch { console.log("tremplin parse", essai); }
       }
       return out({ error: "ia" }, 502);
