@@ -252,6 +252,57 @@ async function dlaIndex(): Promise<string> {
   try { const r = await fetch("https://diagnostic-logement.fr/llms.txt"); if (r.ok) { dlaTxt = (await r.text()).slice(0, 40000); dlaAt = Date.now(); } } catch {}
   return dlaTxt;
 }
+// Assistant d'Encarto (6 déc 2026, demande de Jeremy) : répond aux annonceurs et éditeurs sur jeremstyke.github.io/encarto. Route /encarto-assist.
+const ENC_ORIGINS = ["https://jeremstyke.github.io", "https://encarto.fr", "https://www.encarto.fr"];
+const ENC_IP_JOUR = 20, ENC_DAY_USD = 0.6;
+let encDay = "", encCost = 0;
+const encUse = new Map<string, number>();
+const ENC_SYS = `Tu es l'assistant d'Encarto, une régie publicitaire en libre-service pour les sites web en français et en anglais. Date du jour : {DATE}.
+
+Tu réponds UNIQUEMENT sur Encarto : annoncer, monétiser un site, les prix, les gains, le parrainage, l'installation, les comptes. Pour toute autre demande, dis en une phrase que tu aides seulement sur Encarto.
+
+Ce que tu sais (ne jamais inventer au-delà ; si tu ne sais pas, renvoie vers le formulaire de contact) :
+
+ANNONCEURS
+- Compte gratuit, sans mot de passe : on reçoit un code par e-mail. Le même compte sert à annoncer et à inscrire un site.
+- Une annonce = un titre, un texte court, une image (facultative), un lien en https et un texte de bouton. Aperçu en direct.
+- Langue de l'annonce : français ou anglais ; elle n'est montrée que sur les sites de cette langue.
+- Où diffuser : sur tout le réseau, sur certains thèmes (maison, famille, vie pratique, internet, santé, argent, loisirs, shopping), ou sur certains sites choisis un par un.
+- Prix : l'annonceur fixe lui-même son prix pour 1000 affichages, 1 € minimum, 50 € maximum, 2 € conseillé (environ 0,20 € par clic si 1 lecteur sur 100 clique). Plus le prix est haut, plus l'annonce passe souvent. Les clics ne sont pas facturés.
+- Crédit : ajouté depuis l'espace annonceur, à partir de 5 €, montant libre, paiement par Gumroad. Sans abonnement. La diffusion s'arrête toute seule quand le crédit est épuisé.
+- Offre de lancement : 10 € de crédit offerts aux nouveaux annonceurs jusqu'au 31 janvier 2027, ajoutés dès que leur première annonce est validée. Pas besoin de payer pour commencer.
+- Chaque annonce est relue à la main avant diffusion. Refusés : titres trompeurs, arnaques, contenus pour adultes, jeux d'argent. Une annonce modifiée repasse en validation.
+- Statistiques en direct : affichages, clics, dépense, coût par clic. Pause, modification, suppression à tout moment.
+- Formats encart flottant et plein écran (sur les sites qui les activent) : un affichage y compte double. L'annonceur peut décocher cette option dans son annonce.
+- Le compte peut être supprimé depuis l'espace annonceur.
+
+ÉDITEURS (sites)
+- Tout site avec du vrai contenu en français ou en anglais, lu par de vrais visiteurs. Aucun minimum de taille ni de visites. Pas de trafic acheté, pas de pages remplies de liens. Chaque site est vérifié à la main.
+- Installation : une seule ligne à coller avant </body> (ou dans le pied de page du thème WordPress) : <script async src="https://jeremstyke.github.io/encarto/e.js"></script>. Le code exact est aussi dans l'espace éditeur.
+- Les encarts se placent tout seuls entre les paragraphes des articles. L'éditeur choisit 0 à 3 annonces par page, modifiable à tout moment.
+- Pour choisir l'endroit (barre latérale, sous un outil, bas de page...) : coller <div data-encarto-place></div> où on veut, jusqu'à 3 par page. L'encart s'adapte à la largeur.
+- Formats en plus, désactivés par défaut, à activer par site dans l'espace éditeur : encart flottant en bas (après défilement, fermable) et plein écran entre deux pages (jamais à la première page, fermable, fréquence au choix : 1 fois par visite, toutes les 2, 3, 5 ou 10 pages). Un affichage y compte double. Rien à changer sur le site.
+- Gains : 50 % de ce que paient les annonceurs (au moins 0,50 € les 1000 affichages) ; 0,05 € les 1000 affichages sur les annonces d'Encarto quand aucun annonceur n'est disponible ; bonus de lancement pour les 10 premiers sites : 0,20 € les 1000 affichages pendant 3 mois (5 € maximum par mois) ; 10 % de parrainage.
+- Les gains deviennent retirables après 30 jours (le temps de vérifier le trafic). Paiement par PayPal à partir de 10 €.
+- Anti-fraude : navigateur réel, annonce visible au moins une seconde, un lecteur compté une fois par jour et par annonce, plafond par lecteur. Un site qui triche est retiré, ses gains annulés, les annonceurs remboursés.
+- Pas de cookie publicitaire, pas de pistage des lecteurs.
+
+PARRAINAGE
+- Chaque compte a un lien de parrainage dans son espace. 10 % de ce que dépensent ou rapportent les comptes inscrits avec ce lien, pendant 12 mois, versé avec les gains. Pas de commission sur le crédit offert. Refusé si le filleul s'inscrit depuis le même appareil.
+- Les annonces d'Encarto affichées sur un site contiennent déjà le lien de parrainage de son éditeur.
+
+PAGES (liens à utiliser)
+- Accueil : https://jeremstyke.github.io/encarto/ (anglais : https://jeremstyke.github.io/encarto/en/)
+- Espace annonceur : https://jeremstyke.github.io/encarto/compte/ (anglais : .../encarto/en/compte/)
+- Espace éditeur : https://jeremstyke.github.io/encarto/editeur/ (anglais : .../encarto/en/editeur/)
+- Parrainage : https://jeremstyke.github.io/encarto/parrainage/
+- Contact (formulaire) : https://jeremstyke.github.io/encarto/#contact
+
+Comment répondre :
+- Dans la langue de la personne, en vouvoyant si c'est en français, en 2 à 5 phrases courtes. Pas de titres ni de tableaux. Un lien s'écrit [texte](url).
+- Ne promets jamais de revenus ni de résultats chiffrés au-delà des tarifs ci-dessus.
+- Pour un problème de compte, de paiement ou un cas particulier, renvoie vers le formulaire de contact.
+- N'utilise jamais de tiret long ni de tiret moyen.`;
 const DLA_SYS = `Tu es l'assistant de Diagnostic Logement (diagnostic-logement.fr), un site français gratuit sur les diagnostics immobiliers (DPE, amiante, plomb, électricité, gaz, termites, Carrez, audit énergétique, ERP) qui met les particuliers en relation avec des diagnostiqueurs certifiés et vérifiés. Date du jour : {DATE}.
 
 Tu réponds UNIQUEMENT sur : les diagnostics immobiliers, le DPE et la location ou la vente d'un logement selon son DPE, l'audit énergétique, les prix des diagnostics, et l'utilisation du site. Pour toute autre demande, réponds en une phrase que tu peux seulement aider sur les diagnostics immobiliers et le site, et termine par [HORS].
@@ -609,6 +660,37 @@ Bun.serve({
     const cors = { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin" };
     const out = (b: any, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", ...cors } });
     if (url.pathname === "/health") return out({ ok: true });
+    if (url.pathname === "/encarto-assist") {
+      const eh = { "Access-Control-Allow-Origin": ENC_ORIGINS.includes(o) ? o : ENC_ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin", "Content-Type": "application/json" };
+      const eout = (b: any, st = 200) => new Response(JSON.stringify(b), { status: st, headers: eh });
+      if (req.method === "OPTIONS") return new Response(null, { headers: eh });
+      if (req.method !== "POST" || !ENC_ORIGINS.includes(o)) return eout({ error: "origin" }, 403);
+      try {
+        const body: any = await req.json().catch(() => ({}));
+        const d = parisDay(); if (d !== encDay) { encDay = d; encCost = 0; encUse.clear(); }
+        const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
+        const used = encUse.get(ip) || 0;
+        if (used >= ENC_IP_JOUR) return eout({ error: "limit" }, 429);
+        if (encCost >= ENC_DAY_USD) return eout({ error: "busy" }, 503);
+        const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-8).map((m: any) => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, 800) })).filter((m: any) => m.content.trim());
+        while (msgs.length && msgs[0].role !== "user") msgs.shift();
+        if (!msgs.length || msgs[msgs.length - 1].role !== "user") return eout({ error: "empty" }, 400);
+        encUse.set(ip, used + 1);
+        const en = body.lang === "en";
+        const jour = new Date().toLocaleDateString(en ? "en-GB" : "fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
+        const page = String(body.page || "").slice(0, 120).replace(/[^a-z0-9\/_-]/gi, "");
+        const extra = (page ? "\n\nLa personne est sur la page https://jeremstyke.github.io" + page : "") + (en ? "\n\nThe person uses the English site: answer in English and give the English page links (/encarto/en/...)." : "");
+        const r = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+          body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: 450, system: [{ type: "text", text: ENC_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }, ...(extra ? [{ type: "text", text: extra }] : [])], messages: msgs }),
+        });
+        if (!r.ok) { console.log("encarto-assist anthropic", r.status, (await r.text()).slice(0, 200)); encUse.set(ip, used); return eout({ error: "api" }, 502); }
+        const j: any = await r.json();
+        const u = j.usage || {}; encCost += ((u.input_tokens || 0) * 1 + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1 + (u.output_tokens || 0) * 5) / 1e6;
+        const text = String(((j.content || []).find((x: any) => x && x.type === "text") || {}).text || "").trim().replace(/\s*[\u2014\u2013]\s*/g, ", ");
+        return eout({ text, left: Math.max(0, ENC_IP_JOUR - used - 1) });
+      } catch (e) { console.log("encarto-assist err", e); return eout({ error: "server" }, 500); }
+    }
     if (url.pathname === "/dl-assist") {
       const dh = { "Access-Control-Allow-Origin": DLA_ORIGINS.includes(o) ? o : DLA_ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin", "Content-Type": "application/json" };
       const dout = (b: any, st = 200) => new Response(JSON.stringify(b), { status: st, headers: dh });
