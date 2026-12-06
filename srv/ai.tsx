@@ -252,7 +252,7 @@ async function dlaIndex(): Promise<string> {
   try { const r = await fetch("https://diagnostic-logement.fr/llms.txt"); if (r.ok) { dlaTxt = (await r.text()).slice(0, 40000); dlaAt = Date.now(); } } catch {}
   return dlaTxt;
 }
-// Assistant d'Encarto (6 déc 2026, demande de Jeremy) : répond aux annonceurs et éditeurs sur jeremstyke.github.io/encarto. Route /encarto-assist.
+// Assistant d'Encarto (6 déc 2026, demande de Jeremy) : répond aux annonceurs et éditeurs sur encartoads.com. Route /encarto-assist.
 const ENC_ORIGINS = ["https://encartoads.com", "https://www.encartoads.com", "https://jeremstyke.github.io"];
 const ENC_IP_JOUR = 20, ENC_DAY_USD = 0.6;
 let encDay = "", encCost = 0;
@@ -681,7 +681,7 @@ Bun.serve({
         const en = body.lang === "en";
         const jour = new Date().toLocaleDateString(en ? "en-GB" : "fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
         const page = String(body.page || "").slice(0, 120).replace(/[^a-z0-9\/_-]/gi, "");
-        const extra = (page ? "\n\nLa personne est sur la page https://jeremstyke.github.io" + page : "") + (en ? "\n\nThe person uses the English site: answer in English and give the English page links (https://encartoads.com/en/...)." : "");
+        const extra = (page ? "\n\nLa personne est sur la page https://" + (o.includes("encartoads") ? "encartoads.com" : "jeremstyke.github.io") + page : "") + (en ? "\n\nThe person uses the English site: answer in English and give the English page links (https://encartoads.com/en/...)." : "");
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
           body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: 450, system: [{ type: "text", text: ENC_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }, ...(extra ? [{ type: "text", text: extra }] : [])], messages: msgs }),
