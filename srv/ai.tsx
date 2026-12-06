@@ -253,7 +253,7 @@ async function dlaIndex(): Promise<string> {
   return dlaTxt;
 }
 // Assistant d'Encarto (6 déc 2026, demande de Jeremy) : répond aux annonceurs et éditeurs sur jeremstyke.github.io/encarto. Route /encarto-assist.
-const ENC_ORIGINS = ["https://jeremstyke.github.io", "https://encarto.fr", "https://www.encarto.fr"];
+const ENC_ORIGINS = ["https://encartoads.com", "https://www.encartoads.com", "https://jeremstyke.github.io"];
 const ENC_IP_JOUR = 20, ENC_DAY_USD = 0.6;
 let encDay = "", encCost = 0;
 const encUse = new Map<string, number>();
@@ -278,7 +278,7 @@ ANNONCEURS
 
 ÉDITEURS (sites)
 - Tout site avec du vrai contenu en français ou en anglais, lu par de vrais visiteurs. Aucun minimum de taille ni de visites. Pas de trafic acheté, pas de pages remplies de liens. Chaque site est vérifié à la main.
-- Installation : une seule ligne à coller avant </body> (ou dans le pied de page du thème WordPress) : <script async src="https://jeremstyke.github.io/encarto/e.js"></script>. Le code exact est aussi dans l'espace éditeur.
+- Installation : une seule ligne à coller avant </body> (ou dans le pied de page du thème WordPress) : <script async src="https://encartoads.com/e.js"></script>. Le code exact est aussi dans l'espace éditeur.
 - Les encarts se placent tout seuls entre les paragraphes des articles. L'éditeur choisit 0 à 3 annonces par page, modifiable à tout moment.
 - Pour choisir l'endroit (barre latérale, sous un outil, bas de page...) : coller <div data-encarto-place></div> où on veut, jusqu'à 3 par page. L'encart s'adapte à la largeur.
 - Dans l'espace éditeur, pour chaque site, l'éditeur choisit le placement : automatique (dans le texte des articles, ou dans ses emplacements s'il y en a sur la page) ou manuel (seulement là où il a collé <div data-encarto-place></div>). Il peut aussi mettre 0 encart dans la page et garder seulement le flottant ou le plein écran.
@@ -293,12 +293,12 @@ PARRAINAGE
 - Les annonces d'Encarto affichées sur un site contiennent déjà le lien de parrainage de son éditeur.
 
 PAGES (liens à utiliser)
-- Accueil : https://jeremstyke.github.io/encarto/ (anglais : https://jeremstyke.github.io/encarto/en/)
-- Espace annonceur : https://jeremstyke.github.io/encarto/compte/ (anglais : .../encarto/en/compte/)
-- Espace éditeur : https://jeremstyke.github.io/encarto/editeur/ (anglais : .../encarto/en/editeur/)
-- Nos formats (démonstration des 4 formats) : https://jeremstyke.github.io/encarto/formats/ (anglais : .../encarto/en/formats/)
-- Parrainage : https://jeremstyke.github.io/encarto/parrainage/
-- Contact (formulaire) : https://jeremstyke.github.io/encarto/#contact
+- Accueil : https://encartoads.com/ (anglais : https://encartoads.com/en/)
+- Espace annonceur : https://encartoads.com/compte/ (anglais : .../en/compte/)
+- Espace éditeur : https://encartoads.com/editeur/ (anglais : .../en/editeur/)
+- Nos formats (démonstration des 4 formats) : https://encartoads.com/formats/ (anglais : .../en/formats/)
+- Parrainage : https://encartoads.com/parrainage/
+- Contact (formulaire) : https://encartoads.com/#contact
 
 Comment répondre :
 - Dans la langue de la personne, en vouvoyant si c'est en français, en 2 à 5 phrases courtes. Pas de titres ni de tableaux. Un lien s'écrit [texte](url).
@@ -681,7 +681,7 @@ Bun.serve({
         const en = body.lang === "en";
         const jour = new Date().toLocaleDateString(en ? "en-GB" : "fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
         const page = String(body.page || "").slice(0, 120).replace(/[^a-z0-9\/_-]/gi, "");
-        const extra = (page ? "\n\nLa personne est sur la page https://jeremstyke.github.io" + page : "") + (en ? "\n\nThe person uses the English site: answer in English and give the English page links (/encarto/en/...)." : "");
+        const extra = (page ? "\n\nLa personne est sur la page https://jeremstyke.github.io" + page : "") + (en ? "\n\nThe person uses the English site: answer in English and give the English page links (https://encartoads.com/en/...)." : "");
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
           body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: 450, system: [{ type: "text", text: ENC_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }, ...(extra ? [{ type: "text", text: extra }] : [])], messages: msgs }),
