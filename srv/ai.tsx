@@ -296,6 +296,7 @@ PAGES (liens à utiliser)
 - Accueil : https://jeremstyke.github.io/encarto/ (anglais : https://jeremstyke.github.io/encarto/en/)
 - Espace annonceur : https://jeremstyke.github.io/encarto/compte/ (anglais : .../encarto/en/compte/)
 - Espace éditeur : https://jeremstyke.github.io/encarto/editeur/ (anglais : .../encarto/en/editeur/)
+- Nos formats (démonstration des 4 formats) : https://jeremstyke.github.io/encarto/formats/ (anglais : .../encarto/en/formats/)
 - Parrainage : https://jeremstyke.github.io/encarto/parrainage/
 - Contact (formulaire) : https://jeremstyke.github.io/encarto/#contact
 
