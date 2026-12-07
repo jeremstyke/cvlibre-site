@@ -252,6 +252,17 @@ async function dlaIndex(): Promise<string> {
   try { const r = await fetch("https://diagnostic-logement.fr/llms.txt"); if (r.ok) { dlaTxt = (await r.text()).slice(0, 40000); dlaAt = Date.now(); } } catch {}
   return dlaTxt;
 }
+// Assistant cadeaux de Qui offre à qui (7 déc 2026, demande de Jeremy) : 6 idées de cadeau dans le budget. Route /qoaq-idees.
+const QQ_ORIGINS = ["https://qui-offre-a-qui.fr", "https://www.qui-offre-a-qui.fr"];
+const QQ_IP_JOUR = 15, QQ_DAY_USD = 1.5;
+let qqDay = "", qqCost = 0;
+const qqUse = new Map<string, number>();
+const QQ_SYS = `Tu es l'assistant cadeaux de Qui offre à qui (qui-offre-a-qui.fr), un site français de tirage au sort de cadeaux (Père Noël secret, Secret Santa). Date du jour : {DATE}.
+On te décrit la personne à qui offrir un cadeau et le budget. Propose exactement 6 idées de cadeaux variées, concrètes et faciles à trouver sur Amazon.fr, qui tiennent VRAIMENT dans le budget (ni beaucoup moins, ni plus). Pas de marque inventée, pas de prix précis, pas de produit dangereux, pas d'alcool si la personne est mineure ou si on ne sait pas, rien d'intime ou de gênant entre collègues.
+Varie les types : un utile, un plaisir ou gourmand, un original ou drôle si ça colle, une expérience ou un objet déco, etc. Tiens compte de ce que la personne aime et de ce qu'on veut éviter.
+Réponds UNIQUEMENT en JSON valide, sans texte autour, au format :
+{"intro":"une phrase courte et chaleureuse qui résume l'angle choisi","idees":[{"titre":"nom court de l'idée (5 mots max)","pourquoi":"une phrase qui dit pourquoi ça lui plaira","recherche":"3 à 5 mots-clés de recherche Amazon en français, sans marque sauf si demandée"}]}
+Vouvoiement, français simple, aucun tiret long ni demi-cadratin.`;
 // Assistant d'Encarto (6 déc 2026, demande de Jeremy) : répond aux annonceurs et éditeurs sur encartoads.com. Route /encarto-assist.
 const ENC_ORIGINS = ["https://encartoads.com", "https://www.encartoads.com", "https://jeremstyke.github.io"];
 const ENC_IP_JOUR = 20, ENC_DAY_USD = 0.6;
@@ -662,6 +673,38 @@ Bun.serve({
     const cors = { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin" };
     const out = (b: any, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", ...cors } });
     if (url.pathname === "/health") return out({ ok: true });
+    if (url.pathname === "/qoaq-idees") {
+      const qh = { "Access-Control-Allow-Origin": QQ_ORIGINS.includes(o) ? o : QQ_ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin", "Content-Type": "application/json" };
+      const qout = (b: any, st = 200) => new Response(JSON.stringify(b), { status: st, headers: qh });
+      if (req.method === "OPTIONS") return new Response(null, { headers: qh });
+      if (req.method !== "POST" || !QQ_ORIGINS.includes(o)) return qout({ error: "origin" }, 403);
+      try {
+        const b: any = await req.json().catch(() => ({}));
+        const d = parisDay(); if (d !== qqDay) { qqDay = d; qqCost = 0; qqUse.clear(); }
+        const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
+        const used = qqUse.get(ip) || 0;
+        if (used >= QQ_IP_JOUR) return qout({ error: "limit" }, 429);
+        if (qqCost >= QQ_DAY_USD) return qout({ error: "busy" }, 503);
+        const f = (k: string, n: number) => String(b[k] || "").replace(/[\u0000-\u001f]/g, " ").slice(0, n).trim();
+        const budget = Math.max(5, Math.min(300, parseInt(b.budget) || 20));
+        const desc = [`Budget : ${budget} euros maximum.`, f("pour", 40) && `Prénom : ${f("pour", 40)}.`, f("genre", 20) && `C'est : ${f("genre", 20)}.`, f("age", 30) && `Âge : ${f("age", 30)}.`, f("relation", 40) && `Lien avec la personne qui offre : ${f("relation", 40)}.`, f("occasion", 40) && `Occasion : ${f("occasion", 40)}.`, f("gouts", 300) && `Ce qu'elle aime : ${f("gouts", 300)}.`, f("style", 120) && `Style de cadeau souhaité : ${f("style", 120)}.`, f("eviter", 200) && `À éviter : ${f("eviter", 200)}.`].filter(Boolean).join("\n");
+        qqUse.set(ip, used + 1);
+        const jour = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
+        const r = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+          body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: 900, system: [{ type: "text", text: QQ_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: desc }] }),
+        });
+        if (!r.ok) { console.log("qoaq-idees anthropic", r.status, (await r.text()).slice(0, 200)); qqUse.set(ip, used); return qout({ error: "api" }, 502); }
+        const j: any = await r.json();
+        const u = j.usage || {}; qqCost += ((u.input_tokens || 0) * 1 + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1 + (u.output_tokens || 0) * 5) / 1e6;
+        const raw = String(((j.content || []).find((x: any) => x && x.type === "text") || {}).text || "");
+        let data: any = null; try { data = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)); } catch (_) { data = null; }
+        if (!data || !Array.isArray(data.idees) || !data.idees.length) { qqUse.set(ip, used); return qout({ error: "format" }, 502); }
+        const net = (x: any, n: number) => String(x || "").replace(/\s*[\u2014\u2013]\s*/g, ", ").slice(0, n);
+        const idees = data.idees.slice(0, 6).map((i: any) => ({ titre: net(i.titre, 60), pourquoi: net(i.pourquoi, 220), recherche: net(i.recherche, 80) })).filter((i: any) => i.titre && i.recherche);
+        return qout({ intro: net(data.intro, 200), idees, budget, left: Math.max(0, QQ_IP_JOUR - used - 1) });
+      } catch (e) { console.log("qoaq-idees err", e); return qout({ error: "server" }, 500); }
+    }
     if (url.pathname === "/encarto-assist") {
       const eh = { "Access-Control-Allow-Origin": ENC_ORIGINS.includes(o) ? o : ENC_ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin", "Content-Type": "application/json" };
       const eout = (b: any, st = 200) => new Response(JSON.stringify(b), { status: st, headers: eh });
