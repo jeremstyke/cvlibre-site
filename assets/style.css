@@ -450,3 +450,6 @@ html[lang^="de"] .btn, html[lang^="de"] .nav, html[lang^="de"] .brand { -webkit-
 .ad-in:has(ins[data-ad-status="unfilled"]), .ad-in:not(:has(ins iframe)) { margin: 0; }
 /* 10 déc 2026 (Jeremy) : pas de Pass pour l'instant */
 #pass-btn,.cvp-box,a[data-pass],[href*="pass=1"],#wm-dlg{display:none!important}
+
+/* 10 déc 2026 : plus de choix de pays */
+#cty,.cty{display:none!important}
