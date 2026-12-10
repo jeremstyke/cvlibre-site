@@ -1,0 +1,66 @@
+# Pages « CV [métier] » à publier sur CVLibre (blog/cv-<métier>/)
+Décision de Jeremy (10 déc 2026) : plein de pages CV par métier. 2 par jour, du lundi au samedi.
+Prendre les 2 premiers « - [ ] », publier selon tools/i18n/BLOG.md (section « Article français », modèle blog/cv-serveur/index.html),
+puis cocher « - [x] » avec la date. 900 mots minimum, exemple de profil, missions, compétences, erreurs, accroche de lettre, FAQ.
+Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Ajouter la page dans la liste « Des exemples de CV par métier » de l'accueil si elle a moins de 30 liens.
+
+- [ ] cv-boulanger
+- [ ] cv-coiffeur
+- [ ] cv-esthéticienne (slug cv-estheticienne)
+- [ ] cv-maçon (slug cv-macon)
+- [ ] cv-electricien
+- [ ] cv-plombier
+- [ ] cv-mecanicien-auto
+- [ ] cv-agent-d-accueil
+- [ ] cv-secretaire-medicale
+- [ ] cv-comptable
+- [ ] cv-assistant-comptable
+- [ ] cv-hote-de-caisse
+- [ ] cv-employe-libre-service
+- [ ] cv-magasinier
+- [ ] cv-chauffeur-poids-lourd
+- [ ] cv-chauffeur-vtc
+- [ ] cv-livreur
+- [ ] cv-agent-de-production
+- [ ] cv-operateur-de-production
+- [ ] cv-technicien-de-maintenance
+- [ ] cv-soudeur
+- [ ] cv-menuisier
+- [ ] cv-peintre-en-batiment
+- [ ] cv-jardinier-paysagiste
+- [ ] cv-agent-de-proprete
+- [ ] cv-femme-de-chambre
+- [ ] cv-receptionniste-hotel
+- [ ] cv-barman
+- [ ] cv-chef-de-rang
+- [ ] cv-plongeur
+- [ ] cv-equipier-polyvalent
+- [ ] cv-animateur
+- [ ] cv-atsem
+- [ ] cv-assistante-maternelle
+- [ ] cv-educateur-specialise
+- [ ] cv-infirmiere-liberale (slug cv-infirmier-liberal)
+- [ ] cv-pharmacien
+- [ ] cv-preparateur-en-pharmacie
+- [ ] cv-kinesitherapeute
+- [ ] cv-ambulancier
+- [ ] cv-aide-a-domicile
+- [ ] cv-agent-de-service-hospitalier
+- [ ] cv-commercial
+- [ ] cv-conseiller-clientele
+- [ ] cv-teleconseiller
+- [ ] cv-charge-de-recrutement
+- [ ] cv-assistant-rh
+- [ ] cv-developpeur-web
+- [ ] cv-technicien-informatique
+- [ ] cv-community-manager
+- [ ] cv-graphiste
+- [ ] cv-chef-de-projet
+- [ ] cv-responsable-de-magasin
+- [ ] cv-manager
+- [ ] cv-professeur
+- [ ] cv-agent-immobilier
+- [ ] cv-banque-conseiller (slug cv-conseiller-bancaire)
+- [ ] cv-logisticien
+- [ ] cv-agent-de-quai
+- [ ] cv-opticien
