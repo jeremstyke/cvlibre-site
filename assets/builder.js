@@ -34,7 +34,7 @@
 
   /* ---------- aperçu ---------- */
   var sheet = $("#sheet"), pbox = $("#pbox"), warn = $("#pages-warn"), forceWm = false;
-  function wmOn() { return forceWm || !(window.CVPASS && window.CVPASS.paid()); }
+  function wmOn() { return false; } /* 10 déc 2026 (Jeremy) : pas de Pass pour l'instant, aucun filigrane */
   var PREMIUM = { elegant: 1, bandeau: 1, chrono: 1, marge: 1, nuit: 1, cadre: 1, ruban: 1, journal: 1, bandes: 1, cartes: 1, aurore: 1, horizon: 1, minimal: 1, pastel: 1, atelier: 1, prestige: 1, standard: 1, compact: 1, diagonale: 1, bulle: 1, papier: 1, pop: 1, affiche: 1, monogramme: 1, sombre: 1, vertical: 1, retro: 1, duo: 1, geometrie: 1, editorial: 1 };
   var FONTS = { inter: '"CVF Inter", Arial, Helvetica, sans-serif', nunito: '"CVF Nunito", Arial, Helvetica, sans-serif', montserrat: '"CVF Montserrat", Arial, Helvetica, sans-serif', sourcesans: '"Source Sans 3", Arial, Helvetica, sans-serif', bricolage: '"Bricolage Grotesque", "Source Sans 3", Arial, sans-serif', lora: '"CVF Lora", Georgia, "Times New Roman", serif', playfair: '"CVF Playfair", Georgia, "Times New Roman", serif', sourceserif: '"Source Serif 4", Georgia, "Times New Roman", serif' };
   /* Mise en forme du Pass : une police par élément (n nom, i intitulé, r rubriques, p postes et diplômes, t texte), taille et espacement */
@@ -59,7 +59,7 @@
     var qs = new URLSearchParams(location.search), qm = qs.get("modele");
     if (qm && TPLS.some(function (t) { return t[0] === qm; })) { S.tpl = qm; flush(); }
   } catch (e) {}
-  function paid() { return !!(window.CVPASS && window.CVPASS.paid()); }
+  function paid() { return true; } /* 10 déc 2026 (Jeremy) : pas de Pass, tous les modèles et réglages sont gratuits */
   function paint() {
     lockName();
     sheet.className = "sheet t-" + (PREMIUM[S.tpl] && !paid() ? "moderne" : S.tpl);
@@ -242,11 +242,7 @@
   }
   $("#print").addEventListener("click", function () {
     passMsg.hidden = true; forceWm = false;
-    if (!window.CVPASS || !window.CVPASS.paid()) {
-      var wd = $("#wm-dlg");
-      if (wd && wd.showModal && !wmSeen) { wd.showModal(); return; }
-      doPrint(); return;
-    }
+    if (!window.CVPASS || !window.CVPASS.paid()) { doPrint(); return; }
     window.CVPASS.exportPdf(S.name).then(function (r) {
       forceWm = !!r.wm;
       if (r.text) { passMsg.textContent = r.text; passMsg.hidden = false; }
@@ -260,7 +256,6 @@
   }
   window.addEventListener("afterprint", function () { document.title = oldTitle; forceWm = false; paint();
     /* 13 nov 2026 : après le PDF, un mot sur le Pass (sauf si déjà pris) */
-    if (passMsg && !(window.CVP && window.CVP.paid())) { passMsg.innerHTML = 'Votre CV est prêt. Envie de l\'adapter à chaque offre, sans pub ? <a href="/mon-espace/?pass=1" data-pass>Découvrir le Pass CVLibre</a>'; passMsg.hidden = false; }
     afterAsk();
   });
   /* après le téléchargement : proposer le compte gratuit et le Pass (au plus une fois par jour) */
@@ -284,7 +279,7 @@
   /* ---------- IA : remplir le CV et reformuler ---------- */
   var AI = "https://cvlibre-ai-production.up.railway.app";
   var ERR = {
-    limit: "Vous avez utilisé vos 5 utilisations gratuites de l'IA pour aujourd'hui. Revenez demain, ou prenez le Pass CVLibre : 50 utilisations par jour.",
+    limit: "Vous avez utilisé vos 10 utilisations gratuites de l'IA pour aujourd'hui. Revenez demain.",
     busy: "Le service est très demandé en ce moment. Réessayez un peu plus tard.",
     empty: "Écrivez quelques lignes sur votre parcours ou ajoutez votre ancien CV.",
     net: "Connexion impossible. Vérifiez votre connexion et réessayez."

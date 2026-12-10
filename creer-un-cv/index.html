@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><!-- Pas de pub AdSense sur cette page (outil de travail) : tools/i18n/ads_pages.py --><script src="/assets/consent.js?v=20261113z" defer></script>
+<meta charset="utf-8"><!-- Pas de pub AdSense sur cette page (outil de travail) : tools/i18n/ads_pages.py --><script src="/assets/consent.js?v=20261210" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Créer mon CV avec l'IA, gratuit | CVLibre</title>
 <meta name="description" content="L'IA remplit votre CV depuis l'ancien, reformule vos expériences et l'adapte à une offre d'emploi. Aperçu en direct, 33 modèles gratuits, sans inscription.">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cvlibre.com/assets/og.png">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261113l">
+<link rel="stylesheet" href="/assets/style.css?v=20261210">
 <link rel="stylesheet" href="/assets/cv.css?v=20261113b">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -54,9 +54,7 @@
     <a class="brand" href="/" aria-label="CVLibre, accueil"><span class="b1">CV</span><span class="b2">libre</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="/lettre-de-motivation/">Lettre de motivation</a>
-      <a href="/courriers/">Courriers</a>
-      <a href="/offres-emploi/">Offres d'emploi</a>
-      <a href="https://pdfdemarches.fr/">PDF Démarches : compresser un PDF</a>
+      <a href="https://pdfdemarches.fr/">Modèles de lettres</a>
       <a href="/blog/">Conseils</a>
       <a href="/#questions">Questions fréquentes</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/creer-un-cv/?connexion=1" rel="nofollow">Se connecter</a>
@@ -117,7 +115,7 @@
           </div>
           <div class="fld"><label for="ai-file">Ancien CV (PDF ou photo, facultatif)</label><input type="file" id="ai-file" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
           <div class="ai-actions"><button type="button" class="btn btn-sm" id="ai-go">Remplir mon CV</button><button type="button" class="link-btn" id="ai-undo" hidden>Annuler</button></div>
-          <p class="hint" id="ai-msg" role="status" aria-live="polite">Gratuit, sans inscription : 5 utilisations par jour. L'IA ne rajoute rien : vérifiez le résultat avant d'envoyer votre CV. Ce que vous envoyez est traité par une IA (voir <a href="/confidentialite/">confidentialité</a>).</p>
+          <p class="hint" id="ai-msg" role="status" aria-live="polite">Gratuit, sans inscription : 10 utilisations par jour. L'IA ne rajoute rien : vérifiez le résultat avant d'envoyer votre CV. Ce que vous envoyez est traité par une IA (voir <a href="/confidentialite/">confidentialité</a>).</p>
         </div>
       </details>
       <details class="fs" id="tailor">
@@ -128,7 +126,7 @@
             <textarea id="tl-ad" maxlength="5000" placeholder="Collez ici le texte de l'annonce (intitulé, missions, profil recherché)."></textarea>
           </div>
           <div class="ai-actions"><button type="button" class="btn btn-sm" id="tl-go">Adapter mon CV</button><button type="button" class="link-btn" id="tl-undo" hidden>Annuler l'adaptation</button></div>
-          <p class="hint" id="tl-msg" role="status" aria-live="polite">Compte pour 1 de vos 5 utilisations gratuites du jour. Remplissez d'abord votre CV.</p>
+          <p class="hint" id="tl-msg" role="status" aria-live="polite">Compte pour 1 de vos 10 utilisations gratuites du jour. Remplissez d'abord votre CV.</p>
           <div class="tl-res" id="tl-res" hidden></div>
         </div>
       </details>
@@ -242,21 +240,12 @@
   <form method="dialog">
     <h2 id="after-title">Votre CV est prêt ✅</h2>
     <p>Bonne chance pour votre candidature !</p>
-    <div class="after-box">
-      <h3>Trouvez des offres pour ce CV</h3>
-      <p>Les offres d'emploi près de chez vous, avec l'aide pour adapter votre CV et écrire votre lettre pour chacune.</p>
-      <a class="btn btn-sm" href="/offres-emploi/" id="after-jobs">Voir les offres d'emploi</a>
-    </div>
     <div class="after-box" id="after-acc">
       <h3>Gardez votre CV en ligne</h3>
       <p>Avec un compte gratuit, retrouvez et modifiez vos CV et lettres sur tous vos appareils. Pas de mot de passe : un lien de connexion arrive par e-mail.</p>
       <button type="button" class="btn btn-sm btn-ghost" id="after-acc-go">Créer mon compte gratuit</button>
     </div>
-    <div class="after-box">
-      <h3>Passez au Pass CVLibre</h3>
-      <p>Sans pub, 50 utilisations de l'IA par jour, votre CV adapté à chaque offre, le score ATS et la traduction. 4,99 € pour 3 mois, paiement unique.</p>
-      <a class="btn btn-sm btn-ghost" href="/mon-espace/?pass=1" data-pass id="after-don">Découvrir le Pass</a>
-    </div>
+    <a id="after-don" hidden></a>
     <div class="pass-end"><button type="submit" class="btn btn-ghost btn-sm">Non merci</button></div>
   </form>
 </dialog>
@@ -289,20 +278,15 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="foot-brand"><strong>CVLibre</strong> est gratuit. Le site est financé par la publicité et par le <a href="/mon-espace/?pass=1" data-pass>Pass CVLibre</a> : sans pub, 50 IA par jour, 4,99 € pour 3 mois.</p>
-    <p class="foot-ai">CVLibre s'aide de l'intelligence artificielle : pour remplir, reformuler et adapter un CV à une offre, rédiger une lettre de motivation et des courriers emploi (vous relisez et corrigez toujours le résultat) et pour écrire une partie des guides du blog.</p>
+    <p class="foot-brand"><strong>CVLibre</strong> est gratuit. Le site est financé par la publicité.</p>
+    <p class="foot-ai">CVLibre s'aide de l'intelligence artificielle : pour remplir, reformuler et adapter un CV à une offre, rédiger une lettre de motivation (vous relisez et corrigez toujours le résultat) et pour écrire une partie des guides du blog.</p>
     <p class="foot-freres">Nos autres outils gratuits : <a href="https://hoplien.fr/?src=cvlibre">Hoplien</a>, pour raccourcir un lien (pratique pour mettre votre LinkedIn ou votre portfolio dans le CV), et <a href="https://adresse-temporaire.fr/?src=cvlibre">Adresse temporaire</a>, une adresse mail jetable pour vous inscrire sur les sites d'emploi sans recevoir de spam.</p>
     <nav aria-label="Pages légales">
       <a href="/blog/">Conseils CV</a>
       <a href="/modele-cv-word/">Modèles de CV Word</a>
-      <a href="/courriers/">Courriers emploi</a>
-      <a href="/offres-emploi/">Offres d'emploi</a>
-      <a href="/recruteurs/">Recruteurs : publier une offre</a>
-      <a href="/publicite/">Publicité et partenariats</a>
       <a href="/mentions-legales/">Mentions légales</a>
       <a href="/confidentialite/">Confidentialité</a>
       <a href="/cgv/">Conditions d'utilisation</a>
-      <a href="/mon-espace/?pass=1" data-pass>Pass CVLibre</a>
       <a href="/en/" hreflang="en" lang="en">English</a>
       <a href="https://www.linkedin.com/company/cvlibre/" rel="noopener" target="_blank">CVLibre sur LinkedIn</a>
     </nav>
@@ -314,7 +298,7 @@
 
 <script src="/assets/render.js?v=20261113b"></script>
 <script src="/assets/pass.js?v=20261113q"></script>
-<script src="/assets/builder.js?v=20261113q"></script>
+<script src="/assets/builder.js?v=121020261113q"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/assets/account.js?v=20261113p"></script>
 <script src="/assets/aibar.js?v=20261113q" defer></script>

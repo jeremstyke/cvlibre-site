@@ -590,8 +590,8 @@ text_page("/de/werbung/", "Werbung und Partnerschaften | CVLibre", "Werbetreiben
   <p class="hint">Sie stellen ein? Stellenanzeigen sind auf der Seite <a href="/de/arbeitgeber/">Arbeitgeber</a> kostenlos.</p>''')
 
 text_page("/de/impressum/", "Impressum | CVLibre", "Impressum von CVLibre, dem kostenlosen Online-Lebenslauf-Generator.", "Impressum", '''  <h2>Angaben zum Anbieter</h2>
-  <p>CVLibre wird privat betrieben von Jérémy Dacier-Jury.<br>Anschrift: 9 passage des Tisserands, 38790 Charantonnay, Frankreich<br>E-Mail: contact@cvlibre.com</p>
-  <p>Verantwortlich für den Inhalt: Jérémy Dacier-Jury, Anschrift wie oben.</p>
+  <p>CVLibre wird privat betrieben von a private individual (anonymous).<br>Anschrift: (not published)<br>E-Mail: contact@cvlibre.com</p>
+  <p>Verantwortlich für den Inhalt: a private individual (anonymous), Anschrift wie oben.</p>
   <h2>Hosting</h2>
   <p>Die Seite wird von GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (GitHub Pages) gehostet. Konten und gespeicherte Lebensläufe liegen bei Supabase (Region Europäische Union).</p>
   <h2>Urheberrecht</h2>

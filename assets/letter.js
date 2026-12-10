@@ -51,7 +51,7 @@
   var gen = $("#lt-gen"), msg = $("#lt-msg");
   var ERR = {
     pass: "Le service IA est momentanément indisponible. Réessayez dans un instant.",
-    limit: "Vous avez utilisé vos 5 utilisations gratuites de l'IA pour aujourd'hui. Revenez demain, ou prenez le Pass CVLibre : 50 utilisations par jour.",
+    limit: "Vous avez utilisé vos 10 utilisations gratuites de l'IA pour aujourd'hui. Revenez demain.",
     busy: "Le service est très demandé. Réessayez dans quelques minutes.",
     net: "Connexion impossible. Vérifiez votre connexion et réessayez.",
     parse: "L'IA n'a pas réussi cette fois. Réessayez, cette utilisation n'est pas décomptée.",
@@ -65,8 +65,8 @@
   }
   function selCv() { var id = $("#lt-cv").value; for (var i = 0; i < cvs.length; i++) if (cvs[i].id === id) return cvs[i]; return null; }
   var P = window.CVPASS, lock = $("#lt-lock");
-  function needPass(txt) { if (P && P.paid()) return false; if (txt) { msg.textContent = txt; } lock.hidden = false; var b = $("#pass-btn"); if (b) b.focus({ preventScroll: true }); lock.scrollIntoView({ behavior: "smooth", block: "center" }); return true; }
-  function syncLock() { lock.hidden = !!(P && P.paid()); }
+  function needPass(txt) { return false; /* 10 déc 2026 : pas de Pass */ if (P && P.paid()) return false; if (txt) { msg.textContent = txt; } lock.hidden = false; var b = $("#pass-btn"); if (b) b.focus({ preventScroll: true }); lock.scrollIntoView({ behavior: "smooth", block: "center" }); return true; }
+  function syncLock() { lock.hidden = true; }
   if (P) { P.onChange(syncLock); } syncLock();
   gen.addEventListener("click", function () {
     if (needPass("La rédaction par l'IA est réservée au Pass 1 an.")) return;

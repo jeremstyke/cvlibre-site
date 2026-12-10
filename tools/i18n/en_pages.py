@@ -595,8 +595,8 @@ text_page("/en/advertise/", "Advertising and partnerships | CVLibre", "Advertise
   <p class="hint">Hiring? Posting jobs is free on the <a href="/en/recruiters/">Recruiters</a> page.</p>''', fr="/publicite/")
 
 text_page("/en/legal-notice/", "Legal notice | CVLibre", "Legal notice for CVLibre, the free online CV builder.", "Legal notice", '''  <h2>Publisher</h2>
-  <p>CVLibre is published on a personal basis by Jérémy Dacier-Jury.<br>Address: 9 passage des Tisserands, 38790 Charantonnay, France<br>Contact email: contact@cvlibre.com</p>
-  <p>Publication director: Jérémy Dacier-Jury.</p>
+  <p>CVLibre is published on a personal basis by a private individual (anonymous).<br>Address: (not published)<br>Contact email: contact@cvlibre.com</p>
+  <p>Publication director: a private individual (anonymous).</p>
   <h2>Hosting</h2>
   <p>The site is hosted by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States (GitHub Pages). Accounts and saved CVs are hosted by Supabase (European Union region).</p>
   <h2>Intellectual property</h2>
