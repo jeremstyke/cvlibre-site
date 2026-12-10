@@ -536,3 +536,6 @@
   .t-pastel .cv { background: linear-gradient(90deg, #eef2fb 0 66mm, #fff 66mm); background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 11%, #fff) 0 66mm, #fff 66mm); }
   .t-chrono .cv { background: linear-gradient(90deg, #fff calc(100% - 64mm), #eef2fb calc(100% - 64mm)); background: linear-gradient(90deg, #fff calc(100% - 64mm), color-mix(in srgb, var(--acc) 10%, #fff) calc(100% - 64mm)); }
 }
+
+/* 10 déc 2026 (Jeremy) : mention discrète au lieu du gros bandeau (image, donc invisible pour les logiciels de recrutement) */
+.sheet .wm { height: 6mm !important; border-top: 0 !important; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40'%3E%3Ctext x='300' y='27' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='19' fill='%238a93a6'%3ECréé gratuitement avec cvlibre.com%3C/text%3E%3C/svg%3E") center / auto 62% no-repeat !important; }
