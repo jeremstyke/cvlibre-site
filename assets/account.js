@@ -95,7 +95,7 @@
     if (creating) {
       sb.from("cvs").select("id", { count: "exact", head: true }).then(function (c) {
         var m = maxCvs();
-        if (!c.error && (c.count || 0) >= m) { say(m === FREE_CVS ? "Le compte gratuit garde 1 CV en ligne. Le Pass CVLibre permet d'en garder jusqu'à 20. Vous pouvez modifier ou remplacer votre CV existant." : "Vous avez atteint la limite de " + m + " CV. Supprimez-en un.", true); return; }
+        if (!c.error && (c.count || 0) >= m) { say(m === FREE_CVS ? "Le compte gratuit garde 1 CV en ligne. Vous pouvez modifier ou remplacer votre CV existant." : "Vous avez atteint la limite de " + m + " CV. Supprimez-en un.", true); return; }
         doSave(asNew);
       });
       return;
