@@ -454,3 +454,14 @@ html[lang^="de"] .btn, html[lang^="de"] .nav, html[lang^="de"] .brand { -webkit-
 
 /* 10 déc 2026 : plus de choix de pays */
 #cty,.cty{display:none!important}
+/* 11 déc 2026 : nouveau logo. Sur mobile, le logo ne passe jamais sous les boutons : seule l'image reste si la place manque. */
+.brand { flex-shrink: 0; }
+@media (max-width: 520px) {
+  .brand .b0 { height: 1.45em; margin-right: .25rem; }
+}
+@media (max-width: 600px) {
+  .top-in:has(.nav.in) .brand .b1, .top-in:has(.nav.in) .brand .b2 { display: none; }
+}
+@media (max-width: 400px) {
+  .brand .b1, .brand .b2 { display: none; }
+}
