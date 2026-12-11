@@ -1,9 +1,9 @@
-/* Lettre de motivation : rédaction par l'IA, aperçu A4, PDF, enregistrement dans le compte. */
+/* Lettre de motivation : modèle à remplir (sans IA depuis le 11 déc 2026), aperçu A4, PDF, enregistrement dans le compte. */
 (function () {
   "use strict";
   var AI = "https://cvlibre-ai-production.up.railway.app", KEY = "cvlibre.letter", IDK = "cvlibre.letterid";
   var $ = function (s) { return document.querySelector(s); };
-  var F = ["job", "company", "ad", "profile", "tone", "name", "contact", "rcpt", "city", "subject", "body", "title"];
+  var F = ["job", "company", "why", "dispo", "profile", "tone", "name", "contact", "rcpt", "city", "subject", "body", "title"];
   var S = {}, curId = null, cvs = [], user = null;
   try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; curId = localStorage.getItem(IDK) || null; } catch (e) { S = {}; }
   function store() { try { localStorage.setItem(KEY, JSON.stringify(S)); if (curId) localStorage.setItem(IDK, curId); else localStorage.removeItem(IDK); } catch (e) {} }
@@ -19,7 +19,7 @@
       S.job = String(FROM.titre || "").slice(0, 100); S.company = String(FROM.entreprise || "").slice(0, 100); S.ad = String(FROM.ad || "").slice(0, 4000);
       if (S.company && !(S.rcpt || "").trim()) S.rcpt = S.company;
       S.subject = ""; S.body = ""; curId = null; store(); fillFields();
-      setTimeout(function () { var m = $("#lt-msg"); if (m) m.textContent = "L'offre « " + S.job + " » est déjà remplie. Décrivez votre parcours en quelques lignes (ou choisissez un de vos CV), puis cliquez sur Rédiger ma lettre."; var pr = $("#lt-profile"); if (pr) pr.focus(); }, 300);
+      setTimeout(function () { var m = $("#lt-msg"); if (m) m.textContent = "L'offre « " + S.job + " » est déjà remplie. Décrivez votre expérience et ce qui vous attire dans l'entreprise, puis cliquez sur Préparer ma lettre."; var pr = $("#lt-profile"); if (pr) pr.focus(); }, 300);
     } else FROM = null;
   }
 
@@ -68,32 +68,44 @@
   function needPass(txt) { return false; /* 10 déc 2026 : pas de Pass */ if (P && P.paid()) return false; if (txt) { msg.textContent = txt; } lock.hidden = false; var b = $("#pass-btn"); if (b) b.focus({ preventScroll: true }); lock.scrollIntoView({ behavior: "smooth", block: "center" }); return true; }
   function syncLock() { lock.hidden = true; }
   if (P) { P.onChange(syncLock); } syncLock();
+  function sent(t) { t = String(t || "").trim().replace(/\s+/g, " "); if (!t) return ""; t = t.charAt(0).toUpperCase() + t.slice(1); return /[.!?…]$/.test(t) ? t : t + "."; }
+  function de(x) { return (/^[aeiouyhéèêàâîôû]/i.test(x) ? "d'" : "de ") + x; }
+  function compose(o) {
+    var job = o.job.trim(), co = (o.company || "").trim(), chez = co ? de(co) : "de votre entreprise";
+    var au = co ? "au sein " + chez : "au sein de votre entreprise";
+    var tone = o.tone || "classique", P = [];
+    var open = { classique: "Votre offre pour le poste " + de(job) + " " + au + " a retenu toute mon attention. Je vous adresse ma candidature.",
+      dynamique: "C'est avec enthousiasme que je vous propose ma candidature au poste " + de(job) + " " + au + ".",
+      sobre: "Je vous adresse ma candidature au poste " + de(job) + " " + au + "." }[tone] || "";
+    P.push("Madame, Monsieur,");
+    P.push(open);
+    if ((o.profile || "").trim()) P.push(sent(o.profile));
+    if ((o.why || "").trim()) P.push(sent(o.why));
+    var end = (o.dispo || "").trim() ? "Je suis disponible " + o.dispo.trim().replace(/[.]$/, "") + ". " : "";
+    end += { classique: "Je me tiens à votre disposition pour vous présenter ma motivation lors d'un entretien.",
+      dynamique: "J'aimerais beaucoup échanger avec vous lors d'un entretien pour vous montrer ce que je peux apporter à votre équipe.",
+      sobre: "Je reste à votre disposition pour un entretien." }[tone] || "";
+    P.push(end);
+    P.push("Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.");
+    return P.join("\n\n");
+  }
   gen.addEventListener("click", function () {
-    if (needPass("La rédaction par l'IA est réservée au Pass 1 an.")) return;
     var job = (S.job || "").trim();
     if (!job) { msg.textContent = "Indiquez d'abord le poste visé."; el("job").focus(); return; }
     var cv = selCv();
-    if (!cv && (S.profile || "").trim().length < 20) { msg.textContent = "Décrivez votre parcours en quelques lignes, ou partez d'un de vos CV."; el("profile").focus(); return; }
-    gen.disabled = true; gen.textContent = "Rédaction en cours..."; msg.textContent = "";
-    var payload = { job: { title: job, company: (S.company || "").trim(), ad: (S.ad || "").slice(0, 4000) }, tone: S.tone || "classique", profile: (S.profile || "").slice(0, 2500), cv: cv ? compact(cv.data) : null };
-    var k = (window.CVP && window.CVP.tok()) || (P && P.key()) || passKey(); if (k) payload.key = k;
-    fetch(AI + "/letter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return { error: "net" }; })
-      .then(function (j) {
-        gen.disabled = false; gen.textContent = "Rédiger ma lettre avec l'IA";
-        if (j.error === "pass") { needPass(); }
-        if (j.error || !j.letter) { msg.textContent = ERR[j.error] || ERR.api; return; }
-        S.subject = j.letter.subject || S.subject || ""; S.body = j.letter.body || "";
-        if (!(S.rcpt || "").trim() && (S.company || "").trim()) S.rcpt = S.company.trim();
-        if (cv && cv.data) {
-          if (!(S.name || "").trim()) S.name = cv.data.name || "";
-          if (!(S.contact || "").trim()) S.contact = [cv.data.city, cv.data.phone, cv.data.email].filter(Boolean).join("\n");
-          if (!(S.city || "").trim()) S.city = cv.data.city || "";
-        }
-        fillFields(); store(); paint();
-        msg.textContent = "Votre lettre est prête. Relisez-la et corrigez-la : l'IA peut se tromper." + (typeof j.left === "number" ? " Il vous reste " + j.left + " utilisation" + (j.left > 1 ? "s" : "") + " aujourd'hui." : "");
-        $("#lt-result").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+    if (cv && cv.data) {
+      if (!(S.profile || "").trim() && cv.data.summary) S.profile = cv.data.summary;
+      if (!(S.name || "").trim()) S.name = cv.data.name || "";
+      if (!(S.contact || "").trim()) S.contact = [cv.data.city, cv.data.phone, cv.data.email].filter(Boolean).join("\n");
+      if (!(S.city || "").trim()) S.city = cv.data.city || "";
+    }
+    if ((S.body || "").trim() && gen.dataset.arm !== "1") { gen.dataset.arm = "1"; gen.textContent = "Remplacer mon texte actuel ?"; msg.textContent = "Cliquez encore pour remplacer le texte de la lettre par une nouvelle version."; setTimeout(function () { gen.dataset.arm = ""; gen.textContent = "Préparer ma lettre"; }, 5000); return; }
+    gen.dataset.arm = ""; gen.textContent = "Préparer ma lettre";
+    S.subject = "Candidature au poste " + de(job); S.body = compose(S);
+    if (!(S.rcpt || "").trim() && (S.company || "").trim()) S.rcpt = S.company.trim();
+    fillFields(); store(); paint();
+    msg.textContent = "Votre lettre est prête. Relisez-la et modifiez-la dans « Texte de la lettre » pour qu'elle vous ressemble.";
+    $("#lt-result").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   /* compte : PDF, enregistrement, CV */
@@ -132,8 +144,7 @@
   function confirm_() { var b = $("#lt-new"); if (b.dataset.arm === "1") { b.dataset.arm = ""; b.textContent = "Nouvelle lettre"; return true; } b.dataset.arm = "1"; b.textContent = "Confirmer : tout effacer"; setTimeout(function () { b.dataset.arm = ""; b.textContent = "Nouvelle lettre"; }, 4000); return false; }
   $("#lt-print").addEventListener("click", function () {
     if (needPass("Le téléchargement des lettres est réservé au Pass 1 an.")) return;
-    if (!(S.body || "").trim()) { say("Rédigez ou écrivez d'abord votre lettre."); return; }
-    if (!A || !A.user()) { A && A.open(); return; }
+    if (!(S.body || "").trim()) { say("Cliquez d'abord sur « Préparer ma lettre », ou écrivez votre lettre."); return; }
     var old = document.title; document.title = "Lettre de motivation" + ((S.name || "").trim() ? " " + S.name.trim() : "");
     window.print(); setTimeout(function () { document.title = old; }, 500);
   });
