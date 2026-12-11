@@ -4,9 +4,9 @@ Prendre les 2 premiers « - [ ] », publier selon tools/i18n/BLOG.md (section «
 puis cocher « - [x] » avec la date. 900 mots minimum, exemple de profil, missions, compétences, erreurs, accroche de lettre, FAQ.
 Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Ajouter la page dans la liste « Des exemples de CV par métier » de l'accueil si elle a moins de 30 liens.
 
-- [ ] cv-boulanger
-- [ ] cv-coiffeur
-- [ ] cv-esthéticienne (slug cv-estheticienne)
+- [x] cv-boulanger (11 déc 2026)
+- [x] cv-coiffeur (11 déc 2026)
+- [x] cv-esthéticienne (slug cv-estheticienne) (11 déc 2026)
 - [ ] cv-maçon (slug cv-macon)
 - [ ] cv-electricien
 - [ ] cv-plombier

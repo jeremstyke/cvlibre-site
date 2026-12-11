@@ -108,6 +108,23 @@
     $("#lt-result").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  /* 11 déc 2026 (Jeremy) : la personne écrit sa lettre, puis peut la faire reformuler par l'IA si elle veut (5 fois par jour) */
+  var rw = $("#lt-rw"), rwU = $("#lt-rw-undo"), rwM = $("#lt-rw-msg"), rwPrev = null;
+  if (rw) rw.addEventListener("click", function () {
+    var t = (S.body || "").trim();
+    if (t.length < 40) { rwM.textContent = "Écrivez d'abord votre lettre (quelques phrases au moins), puis cliquez sur Reformuler."; el("body").focus(); return; }
+    rw.disabled = true; rw.textContent = "Reformulation..."; rwM.textContent = "Cela prend quelques secondes.";
+    fetch(AI + "/rewrite", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t.slice(0, 6000), field: "lettre" }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return { error: "net" }; })
+      .then(function (j) {
+        rw.disabled = false; rw.textContent = "Reformuler avec l'IA";
+        if (j.error || !j.text) { rwM.textContent = j.error === "limit" ? "Vous avez utilisé vos 5 reformulations du jour. Revenez demain." : j.error === "net" ? "Connexion impossible. Vérifiez votre connexion et réessayez." : "La reformulation n'a pas marché cette fois. Réessayez dans un instant."; return; }
+        rwPrev = S.body; S.body = String(j.text).replace(/\u2014|\u2013/g, ","); fillFields(); store(); paint(); rwU.hidden = false;
+        rwM.textContent = "C'est reformulé. Relisez et gardez ce qui vous ressemble." + (typeof j.left === "number" ? " Il vous reste " + j.left + " utilisation" + (j.left > 1 ? "s" : "") + " aujourd'hui." : "");
+      });
+  });
+  if (rwU) rwU.addEventListener("click", function () { if (rwPrev != null) { S.body = rwPrev; rwPrev = null; fillFields(); store(); paint(); } rwU.hidden = true; rwM.textContent = "Votre texte d'avant est de retour."; });
+
   /* compte : PDF, enregistrement, CV */
   var sm = $("#lt-save-msg"), A = window.CVAUTH;
   function say(t) { sm.textContent = t; }

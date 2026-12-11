@@ -148,6 +148,8 @@ const FILL_SYS = `Tu aides a creer un CV. Reponds UNIQUEMENT par un objet JSON v
 Regles: ecris dans la langue de la personne (francais par defaut). N'invente JAMAIS d'employeur, de diplome, de date, de chiffre ou de coordonnee: si une information manque, laisse la chaine vide. Tu peux reformuler et structurer ce qui est fourni (verbes d'action, phrases courtes, resultats quand ils sont donnes).
 Schema: {"name":"","title":"","email":"","phone":"","city":"","link":"","summary":"2 a 3 phrases","exp":[{"role":"","company":"","city":"","from":"","to":"","desc":"une mission par ligne, chaque ligne commence par '- '"}],"edu":[{"degree":"","school":"","from":"","to":"","desc":""}],"skills":"competence 1, competence 2","langs":[{"name":"","level":""}],"hobbies":""}
 Experiences et formations: de la plus recente a la plus ancienne. Maximum 6 experiences, 4 formations, 12 competences.`;
+// 11 dec 2026 (Jeremy): bouton « Reformuler avec l'IA » a la fin de la lettre de motivation (CVLibre), facultatif.
+const LETTRE_REWRITE_SYS = `Tu ameliores une lettre de motivation ecrite par la personne elle-meme. Garde sa langue, son ton, sa structure en paragraphes et tous ses faits : n'ajoute aucune experience, aucun chiffre, aucun employeur, aucun diplome ni aucune qualite qui ne soient pas dans le texte. Corrige l'orthographe, la grammaire et la ponctuation, rends les phrases plus claires et plus naturelles, supprime les repetitions et les formules creuses. Garde la formule d'appel et la formule de politesse si elles y sont. Une ligne vide entre chaque paragraphe. Jamais de tiret long. Reponds UNIQUEMENT par la lettre reformulee, sans commentaire.`;
 const REWRITE_SYS = `Tu reformules un texte de CV pour le rendre clair, concret et percutant. Garde la langue du texte. N'ajoute aucun fait, chiffre ou employeur qui n'est pas dans le texte. Si le texte est une liste de missions, renvoie une mission par ligne, chacune commencant par "- ". Reponds UNIQUEMENT par le texte reformule, sans commentaire.`;
 // Version anglaise : ajoutee aux consignes quand le site envoie lang "en".
 const EN_NOTE = `
@@ -1172,7 +1174,7 @@ ${qPages}`;
         content = [{ type: "text", text: (body.field ? "Champ: " + String(body.field).slice(0, 40) + "\n" : "") + "Texte:\n" + text }];
       }
       if (pu) pu.ai = used + 1; else ips.set(ip, used + 1);
-      const sys = kind === "ats" ? ATS_SYS : kind === "translate" ? TRANSLATE_SYS : kind === "fill" ? FILL_SYS : kind === "letter" ? (en ? LETTER_SYS_EN : de ? LETTER_SYS_DE : LETTER_SYS) : kind === "tailor" ? TAILOR_SYS : kind === "courrier" ? (en ? COURRIER_SYS_EN : de ? COURRIER_SYS_DE : COURRIER_SYS) : REWRITE_SYS;
+      const sys = kind === "ats" ? ATS_SYS : kind === "translate" ? TRANSLATE_SYS : kind === "fill" ? FILL_SYS : kind === "letter" ? (en ? LETTER_SYS_EN : de ? LETTER_SYS_DE : LETTER_SYS) : kind === "tailor" ? TAILOR_SYS : kind === "courrier" ? (en ? COURRIER_SYS_EN : de ? COURRIER_SYS_DE : COURRIER_SYS) : kind === "rewrite" && body.field === "lettre" ? LETTRE_REWRITE_SYS : REWRITE_SYS;
       const note = (kind === "ats" || kind === "translate") ? "" : (kind === "letter" || kind === "courrier") ? ccNote : en ? EN_NOTE + ccNote : de ? DE_NOTE : "";
       // 13 nov 2026 (Jeremy): IA plus puissante (Sonnet) pour le Pass sur les fonctions importantes, plafonnee a PASS_STRONG_USD par compte et par jour,
       // puis retour au modele habituel sans rien bloquer. Depense du jour gardee dans ips sous "s:<hash>" (en millioniemes de dollar), donc sauvee avec le reste.
