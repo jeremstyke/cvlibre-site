@@ -9,23 +9,30 @@
 
   var LISTS = {
     exp: { el: "#exp-list", label: "Expérience", blank: { role: "", company: "", city: "", from: "", to: "", desc: "" }, fields: [
-      ["role", "Poste", "text", "full"], ["company", "Entreprise", "text", "half"], ["city", "Ville", "text", "half"],
+      ["role", "Poste", "text", "full", "Ex. Vendeur, Serveuse, Comptable"], ["company", "Entreprise", "text", "half", "Ex. Carrefour"], ["city", "Ville", "text", "half", "Ex. Lyon"],
       ["from", "Début", "text", "half", "Ex. Sept. 2022"], ["to", "Fin", "text", "half", "Ex. Aujourd'hui"],
-      ["desc", "Missions et résultats", "area", "full", "Une ligne par mission. Commence la ligne par un tiret pour faire une puce."]] },
+      ["desc", "Missions (facultatif)", "area", "full", "Une mission par ligne, par exemple : Accueil et conseil des clients"]] },
     edu: { el: "#edu-list", label: "Formation", blank: { degree: "", school: "", from: "", to: "", desc: "" }, fields: [
-      ["degree", "Diplôme ou formation", "text", "full"], ["school", "École ou université", "text", "full"],
-      ["from", "Début", "text", "half"], ["to", "Fin", "text", "half"], ["desc", "Détails (facultatif)", "area", "full"]] },
+      ["degree", "Diplôme ou formation", "text", "full", "Ex. Bac pro commerce, BTS, Licence"], ["school", "École ou université", "text", "full", "Ex. Lycée Jean Moulin, Lyon"],
+      ["from", "Début", "text", "half", "Ex. 2021"], ["to", "Fin", "text", "half", "Ex. 2023"], ["desc", "Détails (facultatif)", "area", "full"]] },
     langs: { el: "#langs-list", label: "Langue", blank: { name: "", level: "" }, fields: [
-      ["name", "Langue", "text", "half"], ["level", "Niveau", "text", "half", "Ex. Courant (C1)"]] }
+      ["name", "Langue", "text", "half", "Ex. Anglais"], ["level", "Niveau", "text", "half", "Ex. Courant, Scolaire"]] }
   };
 
+  /* 11 déc 2026 (Jeremy) : le CV part vide, il se remplit avec ce que la personne écrit (plus de CV d'exemple pré-rempli) */
+  function EMPTY() { return { tpl: "moderne", accent: CVR.sample.accent, photo: "", name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", exp: [clone(LISTS.exp.blank)], edu: [clone(LISTS.edu.blank)], skills: "", langs: [clone(LISTS.langs.blank)], hobbies: "" }; }
   var S = load(), saveT = 0;
   function load() {
     try {
       var t = localStorage.getItem(KEY);
-      if (t) { var o = JSON.parse(t); if (o && typeof o === "object") return Object.assign(clone(CVR.sample), o); }
+      if (t) { var o = JSON.parse(t); if (o && typeof o === "object") {
+        var e0 = EMPTY();
+        /* ancien brouillon resté sur l'exemple « Camille Martin » : on repart de zéro en gardant le modèle et la couleur */
+        if (o.name === CVR.sample.name && o.email === CVR.sample.email) return Object.assign(e0, { tpl: o.tpl || e0.tpl, accent: o.accent || e0.accent });
+        return Object.assign(e0, o);
+      } }
     } catch (e) {}
-    return clone(CVR.sample);
+    return EMPTY();
   }
   function flush() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function save() { clearTimeout(saveT); saveT = setTimeout(flush, 300); }
@@ -166,7 +173,7 @@
       var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card" + (S.tpl === t[0] ? " on" : ""); card.setAttribute("data-tpl", t[0]); card.setAttribute("data-locked", locked ? "1" : "0");
       var th = document.createElement("span"); th.className = "tpl-thumb";
       var sh = document.createElement("div"); sh.className = "sheet t-" + t[0]; sh.style.setProperty("--acc", S.accent); sh.setAttribute("aria-hidden", "true");
-      sh.innerHTML = CVR.render(S); th.appendChild(sh);
+      sh.innerHTML = CVR.render((S.name || "").trim() ? S : Object.assign(clone(CVR.sample), { tpl: t[0], accent: S.accent })); th.appendChild(sh);
       var nm = document.createElement("span"); nm.className = "tpl-name"; nm.textContent = t[1];
       if (locked) { var bd = document.createElement("span"); bd.className = "tpl-badge"; bd.textContent = "Pass"; nm.appendChild(bd); }
       card.appendChild(th); card.appendChild(nm);
@@ -241,7 +248,40 @@
     paint();
     window.print();
   }
-  $("#print").addEventListener("click", function () {
+  /* 11 déc 2026 (Jeremy) : avant le téléchargement, on demande un avis (note sur 5 et commentaire), table cv_avis.
+     Jamais obligatoire : « Passer » télécharge aussitôt. Une fois l'avis donné, on ne le redemande plus sur ce navigateur ; après « Passer », on redemande le lendemain. */
+  function askReview(go) {
+    var done = 0, skip = 0;
+    try { done = +localStorage.getItem("cvlibre.avis") || 0; skip = +localStorage.getItem("cvlibre.avisSkip") || 0; } catch (e) {}
+    if (done || Date.now() - skip < 864e5 || !window.HTMLDialogElement) { go(); return; }
+    var d = document.createElement("dialog"); d.className = "pass-dlg avis-dlg"; d.setAttribute("aria-labelledby", "avis-t");
+    d.innerHTML = '<div class="avis-in"><h2 id="avis-t">Votre avis avant de télécharger</h2><p>Que pensez-vous du créateur de CV ? Ça nous aide à l\'améliorer.</p>' +
+      '<div class="avis-stars" role="radiogroup" aria-label="Note sur 5">' + [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" role="radio" aria-checked="false" data-n="' + i + '" aria-label="' + i + ' étoile' + (i > 1 ? "s" : "") + '">★</button>'; }).join("") + '</div>' +
+      '<label for="avis-c">Un commentaire (facultatif)</label><textarea id="avis-c" maxlength="1000" rows="3" placeholder="Ce qui vous a plu, ce qui manque..."></textarea>' +
+      '<p class="avis-priv">Votre avis n\'est pas affiché sur le site : il sert seulement à savoir ce qui va et ce qui ne va pas.</p>' +
+      '<div class="avis-act"><button type="button" class="btn" id="avis-ok" disabled>Envoyer et télécharger</button><button type="button" class="link-btn" id="avis-skip">Passer et télécharger</button></div></div>';
+    document.body.appendChild(d);
+    var note = 0, stars = d.querySelectorAll(".avis-stars button"), ok = d.querySelector("#avis-ok");
+    function show(n) { for (var i = 0; i < stars.length; i++) { stars[i].classList.toggle("on", i < n); stars[i].setAttribute("aria-checked", String(i + 1 === note)); } }
+    Array.prototype.forEach.call(stars, function (b) {
+      b.addEventListener("click", function () { note = +b.dataset.n; show(note); ok.disabled = false; });
+      b.addEventListener("mouseenter", function () { show(+b.dataset.n); });
+      b.addEventListener("mouseleave", function () { show(note); });
+    });
+    function finish() { d.close(); d.remove(); setTimeout(go, 50); }
+    ok.addEventListener("click", function () {
+      if (!note) return;
+      var c = d.querySelector("#avis-c").value;
+      try { localStorage.setItem("cvlibre.avis", String(Date.now())); } catch (e) {}
+      try { fetch("https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/cv_avis_add", { method: "POST", keepalive: true, headers: { "content-type": "application/json", apikey: "sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr" }, body: JSON.stringify({ note_: note, commentaire_: c.slice(0, 1000), tpl_: S.tpl || "", dev_: matchMedia("(max-width: 760px)").matches ? "mobile" : "ordi" }) }).catch(function () {}); } catch (e) {}
+      finish();
+    });
+    d.querySelector("#avis-skip").addEventListener("click", function () { try { localStorage.setItem("cvlibre.avisSkip", String(Date.now())); } catch (e) {} finish(); });
+    d.addEventListener("cancel", function (e) { e.preventDefault(); });
+    d.showModal();
+  }
+  $("#print").addEventListener("click", function () { askReview(printNow); });
+  function printNow() {
     passMsg.hidden = true; forceWm = false;
     if (!window.CVPASS || !window.CVPASS.paid()) { doPrint(); return; }
     window.CVPASS.exportPdf(S.name).then(function (r) {
@@ -249,7 +289,7 @@
       if (r.text) { passMsg.textContent = r.text; passMsg.hidden = false; }
       doPrint();
     });
-  });
+  }
   var wmSeen = false, wmd = $("#wm-dlg");
   if (wmd) {
     $("#wm-go").addEventListener("click", function () { wmSeen = true; wmd.close(); doPrint(); });
