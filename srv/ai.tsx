@@ -643,8 +643,10 @@ async function alertRun(a: any, force = false): Promise<string> {
   return gone ? "gone" : st >= 200 && st < 300 ? "sent" : "err" + st;
 }
 let alertsBusy = false;
+// 11 dec 2026 (Jeremy): alertes emploi arretees (plus de page offres d'emploi sur CVLibre).
+const ALERTS_OFF = true;
 async function alertsDaily() {
-  if (alertsBusy || !vapid || !CJS) return;
+  if (ALERTS_OFF || alertsBusy || !vapid || !CJS) return;
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
   if (now.getHours() < 8) return; // every morning from 8 am, Paris time
   const ok = await rpc("job_alert_claim", { s: CJS, d: parisDay() }).catch(() => false);
@@ -994,7 +996,7 @@ ${qPages}`;
     // 14 nov 2026 (Jeremy): job alerts (add / delete). Public key for the browser: GET /alerts/key
     if (url.pathname === "/alerts/key") return out({ key: vapid ? vapid.pub : "" });
     if (url.pathname === "/alerts/add" || url.pathname === "/alerts/del") {
-      if (!vapid || !CJS) return out({ error: "off" }, 503);
+      if (!vapid || !CJS || (ALERTS_OFF && url.pathname === "/alerts/add")) return out({ error: "off" }, 503);
       const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
       const b: any = await req.json().catch(() => ({}));
       if (url.pathname === "/alerts/del") { const ok = await rpc("job_alert_del", { s: CJS, aid: Number(b.id) || 0, t: String(b.tok || "") }).catch(() => false); return out({ ok: !!ok }); }
