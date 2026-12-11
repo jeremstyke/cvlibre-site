@@ -34,7 +34,7 @@
 
   /* ---------- aperçu ---------- */
   var sheet = $("#sheet"), pbox = $("#pbox"), warn = $("#pages-warn"), forceWm = false;
-  function wmOn() { return true; } /* 10 déc 2026 (Jeremy) : petite mention discrète « Créé gratuitement avec cvlibre.com » en bas du CV ; plus tard, 2,99 € pour l'enlever */
+  function wmOn() { return false; } /* 11 déc 2026 (Jeremy) : plus aucune mention en bas du CV. Avant, 10 déc 2026 : petite mention discrète « Créé gratuitement avec cvlibre.com » en bas du CV ; plus tard, 2,99 € pour l'enlever */
   var PREMIUM = { elegant: 1, bandeau: 1, chrono: 1, marge: 1, nuit: 1, cadre: 1, ruban: 1, journal: 1, bandes: 1, cartes: 1, aurore: 1, horizon: 1, minimal: 1, pastel: 1, atelier: 1, prestige: 1, standard: 1, compact: 1, diagonale: 1, bulle: 1, papier: 1, pop: 1, affiche: 1, monogramme: 1, sombre: 1, vertical: 1, retro: 1, duo: 1, geometrie: 1, editorial: 1 };
   var FONTS = { inter: '"CVF Inter", Arial, Helvetica, sans-serif', nunito: '"CVF Nunito", Arial, Helvetica, sans-serif', montserrat: '"CVF Montserrat", Arial, Helvetica, sans-serif', sourcesans: '"Source Sans 3", Arial, Helvetica, sans-serif', bricolage: '"Bricolage Grotesque", "Source Sans 3", Arial, sans-serif', lora: '"CVF Lora", Georgia, "Times New Roman", serif', playfair: '"CVF Playfair", Georgia, "Times New Roman", serif', sourceserif: '"Source Serif 4", Georgia, "Times New Roman", serif' };
   /* Mise en forme du Pass : une police par élément (n nom, i intitulé, r rubriques, p postes et diplômes, t texte), taille et espacement */
@@ -53,7 +53,8 @@
     $$("#fmt-dlg [data-space]").forEach(function (x) { x.setAttribute("aria-pressed", String((on && S.space || "") === x.dataset.space)); });
     var fb = $("#fmt-btn"); if (fb) fb.textContent = on ? "Personnaliser" : "Personnaliser (Pass)";
   }
-  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["affiche", "Affiche"], ["duo", "Duo"], ["vertical", "Vertical"], ["editorial", "Éditorial"], ["geometrie", "Géométrie"], ["monogramme", "Monogramme"], ["sombre", "Sombre"], ["retro", "Rétro"], ["elegant", "Élégant"], ["bandeau", "Bandeau"], ["chrono", "Chronologie"], ["marge", "Marge"], ["nuit", "Nuit"], ["cadre", "Cadre"], ["ruban", "Ruban"], ["journal", "Journal"], ["bandes", "Bandes"], ["cartes", "Cartes"], ["aurore", "Aurore"], ["horizon", "Horizon"], ["minimal", "Minimal"], ["pastel", "Pastel"], ["atelier", "Atelier"], ["prestige", "Prestige"], ["standard", "Standard"], ["compact", "Compact"], ["diagonale", "Diagonale"], ["bulle", "Bulle"], ["papier", "Papier"], ["pop", "Pop"]];
+  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"], ["nuit", "Nuit"], ["pastel", "Pastel"], ["bandeau", "Bandeau"], ["elegant", "Élégant"]]; /* 11 déc 2026 (Jeremy) : 8 modèles vérifiés à l'impression au lieu de 33 */
+  if (!TPLS.some(function (t) { return t[0] === S.tpl; })) S.tpl = "moderne";
   /* modèle demandé depuis l'accueil (?modele=duo) ou galerie complète (?modeles=1) */
   try {
     var qs = new URLSearchParams(location.search), qm = qs.get("modele");
@@ -76,12 +77,12 @@
     var w = pbox.clientWidth, sw = sheet.offsetWidth;
     if (!w || !sw) return;
     var k = w / sw;
-    var cvEl = sheet.querySelector(".cv"); sheet.style.minHeight = ""; if (cvEl) cvEl.style.minHeight = "";
+    var cvEl = sheet.querySelector(".cv"); sheet.style.minHeight = ""; if (cvEl) cvEl.style.minHeight = "0px"; /* 11 déc 2026 : mesure sans le min-height hérité (comptait 2 pages pour un CV court) */
     /* à l'impression les marges haut et bas se répètent sur chaque page : on en tient compte */
     var cs = getComputedStyle(sheet), mv = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0), pg = 297 * 96 / 25.4;
     var pages = Math.max(1, Math.ceil((sheet.offsetHeight - 3 - mv) / Math.max(pg - mv, pg / 2)));
     /* la feuille remplit un nombre entier de pages : fonds et cadres vont jusqu'en bas de la dernière page */
-    if (pages > 1) { var mh = (pages * 297 - 0.4) + "mm"; sheet.style.minHeight = mh; if (cvEl) cvEl.style.minHeight = mh; }
+    if (pages > 1) sheet.style.minHeight = (pages * 297 - 0.4) + "mm"; if (cvEl) cvEl.style.minHeight = Math.floor(pages * (pg - mv) - 4) + "px"; /* 11 déc 2026 : la colonne ne déborde plus des marges (évitait une page blanche en plus) */
     sheet.style.transform = "scale(" + k + ")";
     pbox.style.height = Math.ceil(sheet.offsetHeight * k) + "px";
     if (pages > 1) { warn.hidden = false; warn.textContent = "Votre CV fait " + pages + " pages. Pour la plupart des candidatures, une page suffit : raccourcissez les descriptions ou gardez les expériences les plus récentes."; }

@@ -4,11 +4,11 @@
 <meta charset="utf-8"><!-- Pas de pub AdSense sur cette page (outil de travail) : tools/i18n/ads_pages.py --><script src="/assets/consent.js?v=20261210b" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Créer mon CV gratuit en ligne | CVLibre</title>
-<meta name="description" content="Créez votre CV gratuitement en ligne : aperçu en direct, 33 modèles gratuits, téléchargement en PDF, sans inscription.">
+<meta name="description" content="Créez votre CV gratuitement en ligne : aperçu en direct, 8 modèles gratuits, téléchargement en PDF, sans inscription.">
 <link rel="canonical" href="https://cvlibre.com/creer-un-cv/">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Créer mon CV gratuit en ligne | CVLibre">
-<meta property="og:description" content="Aperçu en direct, 33 modèles gratuits, export PDF, sans inscription.">
+<meta property="og:description" content="Aperçu en direct, 8 modèles gratuits, export PDF, sans inscription.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cvlibre.com/creer-un-cv/">
 <meta property="og:image" content="https://cvlibre.com/assets/og.png">
@@ -27,7 +27,7 @@
   @page { size: A4; margin: 0; }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .skip, .top, .foot, .app-bar, .panel, .mobile-tabs, .notice, .help, .pass-dlg { display: none !important; }
+  .skip, .top, .foot, .app-bar, .panel, .mobile-tabs, .notice, .help, .pass-dlg, .cv-crumbs, .cv-h1, .cv-lead, #cv-today, .free-note, .disclaimer, .tool-guide, .pv-hide, .pv-tab { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .app { display: block; padding: 0; }
   body .preview-col { display: block !important; position: static; }
@@ -82,7 +82,7 @@
 </div>
 
 <main id="main" class="wrap">
-  <nav class="crumbs cv-crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Créer mon CV</span></nav><h1 class="cv-h1">Créer mon CV gratuit</h1><p class="cv-lead">Remplissez vos informations, votre CV se met en page en direct. Téléchargez-le en PDF, sans inscription, avec juste une petite mention « Créé gratuitement avec cvlibre.com » en bas.</p><p id="cv-today" class="cv-lead" style="color:#17633C;font-weight:600;font-size:1rem" hidden></p>
+  <nav class="crumbs cv-crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Créer mon CV</span></nav><h1 class="cv-h1">Créer mon CV gratuit</h1><p class="cv-lead">Remplissez vos informations, votre CV se met en page en direct. Téléchargez-le en PDF, sans inscription.</p><p id="cv-today" class="cv-lead" style="color:#17633C;font-weight:600;font-size:1rem" hidden></p>
   <div class="mobile-tabs"><div class="seg" role="group" aria-label="Affichage">
     <button type="button" id="tab-edit" aria-pressed="true" data-tab="edit">Modifier</button>
     <button type="button" id="tab-view" aria-pressed="false" data-tab="view">Aperçu</button>
@@ -247,18 +247,18 @@
 
 <script src="/assets/render.js?v=20261113b"></script>
 <script src="/assets/pass.js?v=20261113q"></script>
-<script src="/assets/builder.js?v=20261211a"></script>
+<script src="/assets/builder.js?v=20261211c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/assets/account.js?v=20261113p"></script>
 <script src="/assets/push.js?v=20261114c" defer></script>
 <style>.cv-crumbs{font-size:15px;color:var(--ink-2);margin:16px 0 6px}.cv-crumbs a{color:var(--ink-2)}.cv-h1{font-family:var(--head);font-size:2rem;line-height:1.15;margin:4px 0 8px}.cv-lead{font-size:1.1rem;color:var(--ink-2);margin:0 0 14px}
-@media (max-width:960px){body[data-tab="edit"] .preview-col{display:block!important;position:fixed;top:auto!important;right:10px;bottom:92px;width:118px;height:190px;z-index:45;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(23,32,51,.28);overflow:hidden;cursor:pointer}
+@media screen and (max-width:960px){body[data-tab="edit"] .preview-col{display:block!important;position:fixed;top:auto!important;right:10px;bottom:92px;width:118px;height:190px;z-index:45;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(23,32,51,.28);overflow:hidden;cursor:pointer}
 body[data-tab="edit"] .preview-col>*:not(.preview-outer){display:none!important}body[data-tab="edit"] .preview-outer{padding:0!important;border:0!important;border-radius:0!important;max-height:168px;overflow:hidden}
 body[data-tab="edit"] .preview-col::after{content:"Aperçu";position:absolute;left:0;right:0;bottom:0;background:rgba(23,32,51,.85);color:#fff;font:700 12px/1.9 var(--body);text-align:center}}</style>
 <script>/* cv-mini : aperçu en direct en miniature pendant la saisie sur téléphone ; un appui ouvre l'aperçu complet */(function(){var c=document.querySelector(".preview-col");if(!c)return;c.addEventListener("click",function(e){if(document.body.getAttribute("data-tab")!=="edit")return;e.preventDefault();var t=document.getElementById("tab-view");if(t)t.click();window.scrollTo(0,0)},true);function r(){try{window.dispatchEvent(new Event("resize"))}catch(x){}}setTimeout(r,300);setTimeout(r,1200);document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#tab-edit,#tab-view"))setTimeout(r,60)})})();</script>
 <script>/* 10 déc 2026 (Jeremy) : nombre de CV créés aujourd'hui */(function(){var e=document.getElementById("cv-today");if(!e||!window.fetch)return;fetch("https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/cv_aujourdhui",{method:"POST",headers:{"content-type":"application/json",apikey:"sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>0){e.textContent="✓ "+n+" CV créé"+(n>1?"s":"")+" aujourd'hui sur CVLibre";e.hidden=false}}).catch(function(){})})();</script>
 <style>/* 10 déc 2026 (Jeremy) : on peut ranger l'aperçu miniature sur le côté */
-@media (max-width:960px){body[data-tab="edit"] .preview-col>.pv-hide{display:grid!important;position:absolute;top:4px;right:4px;width:28px;height:28px;place-items:center;border:0;border-radius:50%;background:rgba(23,32,51,.85);color:#fff;font:700 16px/1 var(--body);z-index:2;cursor:pointer;padding:0}
+@media screen and (max-width:960px){body[data-tab="edit"] .preview-col>.pv-hide{display:grid!important;position:absolute;top:4px;right:4px;width:28px;height:28px;place-items:center;border:0;border-radius:50%;background:rgba(23,32,51,.85);color:#fff;font:700 16px/1 var(--body);z-index:2;cursor:pointer;padding:0}
 body.pv-tucked[data-tab="edit"] .preview-col{width:30px!important;height:96px!important;right:0!important;border-radius:10px 0 0 10px!important}
 body.pv-tucked[data-tab="edit"] .preview-col .preview-outer,body.pv-tucked[data-tab="edit"] .preview-col>.pv-hide{display:none!important}
 body.pv-tucked[data-tab="edit"] .preview-col::after{content:"‹ Aperçu";top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);line-height:30px;background:#172033}}
