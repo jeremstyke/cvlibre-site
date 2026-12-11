@@ -134,7 +134,7 @@
         wrap.appendChild(lab); wrap.appendChild(inp);
         if (f[4] && f[2] === "area") { var h = document.createElement("span"); h.className = "hint"; h.textContent = f[4]; wrap.appendChild(h); }
         inp.addEventListener("input", function () { item[f[0]] = inp.value; changed(); });
-        if (f[0] === "desc") {
+        if (f[0] === "desc" && false) { /* IA retirée le 11 déc 2026 (Jeremy) */
           var rw = document.createElement("button"); rw.type = "button"; rw.className = "link-btn rw"; rw.textContent = "Reformuler avec l'IA";
           rw.addEventListener("click", function () { window.CVAI.rewrite(rw, function () { return inp.value; }, function (v) { inp.value = v; item.desc = v; changed(); }, key); });
           wrap.appendChild(rw);
@@ -331,7 +331,7 @@
       img.src = url;
     });
   }
-  aiGo.addEventListener("click", function () {
+  if (aiGo) aiGo.addEventListener("click", function () {
     var text = $("#ai-text").value.trim(), f = $("#ai-file").files && $("#ai-file").files[0];
     if (!text && !f) { aiMsg.textContent = ERR.empty; return; }
     aiGo.disabled = true; aiGo.textContent = "L'IA travaille..."; aiMsg.textContent = "Cela prend 5 à 15 secondes.";
@@ -345,7 +345,7 @@
       $("#f-name").scrollIntoView({ block: "nearest" });
     });
   });
-  aiUndo.addEventListener("click", function () { if (aiPrev) { setState(aiPrev); aiPrev = null; } aiUndo.hidden = true; aiMsg.textContent = "Votre CV d'avant est de retour."; });
+  if (aiUndo) aiUndo.addEventListener("click", function () { if (aiPrev) { setState(aiPrev); aiPrev = null; } aiUndo.hidden = true; aiMsg.textContent = "Votre CV d'avant est de retour."; });
 
   /* ---------- adapter le CV à une offre (IA) ---------- */
   var tlGo = $("#tl-go"), tlMsg = $("#tl-msg"), tlRes = $("#tl-res"), tlUndo = $("#tl-undo"), tlPrev = null;
