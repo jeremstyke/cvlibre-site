@@ -320,9 +320,9 @@
   /* ---------- IA : remplir le CV et reformuler ---------- */
   var AI = "https://cvlibre-ai-production.up.railway.app";
   var ERR = {
-    limit: "Vous avez utilisé vos 10 utilisations gratuites de l'IA pour aujourd'hui. Revenez demain.",
+    limit: "Vous avez déjà importé 5 CV aujourd'hui. Revenez demain, ou remplissez les cases à la main.",
     busy: "Le service est très demandé en ce moment. Réessayez un peu plus tard.",
-    empty: "Écrivez quelques lignes sur votre parcours ou ajoutez votre ancien CV.",
+    empty: "Choisissez d'abord votre ancien CV (PDF ou photo).",
     net: "Connexion impossible. Vérifiez votre connexion et réessayez."
   };
   function aiPost(path, payload) {
@@ -373,19 +373,20 @@
     });
   }
   if (aiGo) aiGo.addEventListener("click", function () {
-    var text = $("#ai-text").value.trim(), f = $("#ai-file").files && $("#ai-file").files[0];
-    if (!text && !f) { aiMsg.textContent = ERR.empty; return; }
-    aiGo.disabled = true; aiGo.textContent = "L'IA travaille..."; aiMsg.textContent = "Cela prend 5 à 15 secondes.";
+    var tx = $("#ai-text"), text = tx ? tx.value.trim() : "", f = $("#ai-file").files && $("#ai-file").files[0];
+    if (!text && !f) { aiMsg.textContent = "Choisissez d'abord votre ancien CV (PDF ou photo)."; return; }
+    aiGo.disabled = true; aiGo.textContent = "Lecture du CV..."; aiMsg.textContent = "Cela prend 5 à 15 secondes.";
     fileToPayload(f).then(function (file) {
       return aiPost("/fill", { text: text, file: file });
     }, function (m) { return { error: "local", msg: m }; }).then(function (j) {
-      aiGo.disabled = false; aiGo.textContent = "Remplir mon CV";
+      aiGo.disabled = false; aiGo.textContent = "Pré-remplir mon CV";
       if (j.error || !j.cv) { aiMsg.textContent = j.msg || ERR[j.error] || "L'IA n'a pas réussi cette fois. Réessayez, cette utilisation n'est pas décomptée."; return; }
       aiPrev = clone(S); setState(normCV(j.cv)); aiUndo.hidden = false;
-      aiMsg.textContent = "C'est rempli. Relisez tout et corrigez : l'IA peut se tromper." + leftTxt(j.left);
+      aiMsg.textContent = "C'est rempli. Relisez tout et corrigez : la lecture automatique peut se tromper." + leftTxt(j.left);
       $("#f-name").scrollIntoView({ block: "nearest" });
     });
   });
+  var aiF = $("#ai-file"), aiFn = $("#ai-file-name"); if (aiF && aiFn) aiF.addEventListener("change", function () { aiFn.textContent = aiF.files && aiF.files[0] ? aiF.files[0].name : ""; });
   if (aiUndo) aiUndo.addEventListener("click", function () { if (aiPrev) { setState(aiPrev); aiPrev = null; } aiUndo.hidden = true; aiMsg.textContent = "Votre CV d'avant est de retour."; });
 
   /* ---------- adapter le CV à une offre (IA) ---------- */
