@@ -35,8 +35,9 @@ a:hover { color: var(--blue-dark); }
 /* en-tête */
 .top { background: var(--paper); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; }
-.brand { font: 800 1.55rem/1 var(--head); text-decoration: none; color: var(--ink); letter-spacing: -.03em; }
-.brand .b2 { font-weight: 300; color: var(--blue); }
+.brand { font: 800 1.55rem/1 var(--head); text-decoration: none; color: #0b1f5c; letter-spacing: -.03em; display: inline-flex; align-items: center; }
+.brand .b0 { width: auto; height: 1.6em; display: block; margin-right: .35rem; }
+.brand .b2 { font-weight: 800; color: #0a6cf0; }
 .nav { display: flex; align-items: center; gap: 12px 20px; }
 .nav a:not(.btn) { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .98rem; }
 .nav a:not(.btn):hover { color: var(--ink); text-decoration: underline; }
