@@ -53,10 +53,9 @@
     $$("#fmt-dlg [data-space]").forEach(function (x) { x.setAttribute("aria-pressed", String((on && S.space || "") === x.dataset.space)); });
     var fb = $("#fmt-btn"); if (fb) fb.textContent = on ? "Personnaliser" : "Personnaliser (Pass)";
   }
-  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["affiche", "Affiche"], ["duo", "Duo"], ["vertical", "Vertical"], ["editorial", "Éditorial"], ["geometrie", "Géométrie"], ["monogramme", "Monogramme"], ["sombre", "Sombre"], ["retro", "Rétro"], ["elegant", "Élégant"], ["bandeau", "Bandeau"], ["chrono", "Chronologie"], ["marge", "Marge"], ["nuit", "Nuit"], ["cadre", "Cadre"], ["ruban", "Ruban"], ["journal", "Journal"], ["bandes", "Bandes"], ["aurore", "Aurore"], ["minimal", "Minimal"], ["pastel", "Pastel"], ["atelier", "Atelier"], ["prestige", "Prestige"], ["standard", "Standard"], ["compact", "Compact"], ["diagonale", "Diagonale"], ["bulle", "Bulle"], ["papier", "Papier"], ["pop", "Pop"]];
+  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["affiche", "Affiche"], ["duo", "Duo"], ["vertical", "Vertical"], ["editorial", "Éditorial"], ["geometrie", "Géométrie"], ["monogramme", "Monogramme"], ["sombre", "Sombre"], ["retro", "Rétro"], ["elegant", "Élégant"], ["bandeau", "Bandeau"], ["chrono", "Chronologie"], ["marge", "Marge"], ["nuit", "Nuit"], ["cadre", "Cadre"], ["ruban", "Ruban"], ["journal", "Journal"], ["bandes", "Bandes"], ["cartes", "Cartes"], ["aurore", "Aurore"], ["horizon", "Horizon"], ["minimal", "Minimal"], ["pastel", "Pastel"], ["atelier", "Atelier"], ["prestige", "Prestige"], ["standard", "Standard"], ["compact", "Compact"], ["diagonale", "Diagonale"], ["bulle", "Bulle"], ["papier", "Papier"], ["pop", "Pop"]];
   /* modèle demandé depuis l'accueil (?modele=duo) ou galerie complète (?modeles=1) */
   try {
-    if (!TPLS.some(function (t) { return t[0] === S.tpl; })) S.tpl = "moderne"; /* 10 déc 2026 : modèles retirés (impression ratée) */
     var qs = new URLSearchParams(location.search), qm = qs.get("modele");
     if (qm && TPLS.some(function (t) { return t[0] === qm; })) { S.tpl = qm; flush(); }
   } catch (e) {}
@@ -77,12 +76,12 @@
     var w = pbox.clientWidth, sw = sheet.offsetWidth;
     if (!w || !sw) return;
     var k = w / sw;
-    var cvEl = sheet.querySelector(".cv"); sheet.style.minHeight = ""; if (cvEl) cvEl.style.minHeight = "0px"; /* 10 déc 2026 : on mesure sans la hauteur minimale, sinon une page devenait 2 */
+    var cvEl = sheet.querySelector(".cv"); sheet.style.minHeight = ""; if (cvEl) cvEl.style.minHeight = "";
     /* à l'impression les marges haut et bas se répètent sur chaque page : on en tient compte */
     var cs = getComputedStyle(sheet), mv = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0), pg = 297 * 96 / 25.4;
     var pages = Math.max(1, Math.ceil((sheet.offsetHeight - 3 - mv) / Math.max(pg - mv, pg / 2)));
     /* la feuille remplit un nombre entier de pages : fonds et cadres vont jusqu'en bas de la dernière page */
-    var mh = (pages * 297 - 0.4) + "mm"; if (pages > 1) sheet.style.minHeight = mh; if (cvEl) cvEl.style.minHeight = "calc(" + mh + " - " + mv + "px)";
+    if (pages > 1) { var mh = (pages * 297 - 0.4) + "mm"; sheet.style.minHeight = mh; if (cvEl) cvEl.style.minHeight = mh; }
     sheet.style.transform = "scale(" + k + ")";
     pbox.style.height = Math.ceil(sheet.offsetHeight * k) + "px";
     if (pages > 1) { warn.hidden = false; warn.textContent = "Votre CV fait " + pages + " pages. Pour la plupart des candidatures, une page suffit : raccourcissez les descriptions ou gardez les expériences les plus récentes."; }
