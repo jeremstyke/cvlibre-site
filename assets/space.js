@@ -122,8 +122,8 @@
     if (!user) { $("#sp-who").textContent = "Vous n'êtes pas connecté."; A.open(); return; }
     $("#sp-who").textContent = "Connecté : " + (user.email || "");
     A.close();
-    fill($("#sp-cvs"), "cvs", "/creer-un-cv/?cv=", "CV");
-    fill($("#sp-letters"), "letters", "/lettre-de-motivation/?l=", "Lettre");
+    fill($("#sp-cvs"), "cvs", "#voir-cv-", "CV");
+    fill($("#sp-letters"), "letters", "#voir-lettre-", "Lettre");
     waitPay(); passes();
   });
 })();

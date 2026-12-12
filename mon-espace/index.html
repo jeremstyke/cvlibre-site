@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><!-- Pas de pub AdSense sur cette page (outil de travail) : tools/i18n/ads_pages.py --><script src="/assets/consent.js?v=20261210b" defer></script>
+<meta charset="utf-8"><!-- Pas de pub AdSense sur cette page (outil de travail) : tools/i18n/ads_pages.py --><script src="/assets/consent.js?v=20261212a" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon espace | CVLibre</title>
 <meta name="description" content="Vos CV et vos lettres de motivation enregistrés.">
@@ -10,6 +10,11 @@
 <meta name="theme-color" content="#f3f5f8">
 <link rel="stylesheet" href="/assets/style.css?v=20261211c">
 <link rel="stylesheet" href="/assets/letter.css?v=20261113b">
+<link rel="stylesheet" href="/assets/cv.css?v=20261113b">
+<style>
+#sp-view{padding:20px 0 40px}#sp-view .sv-bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}#sp-view .sheet{margin:0 auto;box-shadow:0 8px 30px rgba(20,26,77,.15);background:#fff;max-width:210mm}.sv-on main>*:not(#sp-view){display:none}.sv-letter{padding:20mm;font:11pt/1.5 "Source Sans 3",system-ui,sans-serif;color:#111;min-height:297mm;box-sizing:border-box}.sv-l-to{margin:10mm 0 6mm auto;width:60%}.sv-l-date{text-align:right;margin-bottom:8mm}.sv-l-obj{margin-bottom:6mm}.sv-l-body p{margin:0 0 4mm}.sv-l-sign{margin-top:10mm;text-align:right}
+@media print{@page{size:A4;margin:0}.sv-on .top,.sv-on .foot,.sv-on .skip,.sv-on .sv-bar,.sv-on #sv-msg,.sv-on .pass-dlg{display:none!important}.sv-on #sp-view{padding:0}.sv-on #sp-view .wrap{max-width:none;padding:0}.sv-on #sp-view .sheet{box-shadow:none;margin:0}}
+</style>
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
@@ -31,6 +36,7 @@
 </header>
 
 <main id="main" class="wrap sp">
+<section id="sp-view" hidden><div class="wrap"><div class="sv-bar"><button type="button" class="btn btn-ghost" id="sv-back">← Retour à Mon espace</button><button type="button" class="btn" id="sv-pdf">Télécharger en PDF</button></div><p class="hint" id="sv-msg"></p><div class="sheet" id="sv-sheet"></div></div></section>
   <nav class="mode-sw" hidden aria-label="Choisir mon espace"><a href="/mon-espace/" aria-current="page">👤 Candidat</a></nav>
   <h1>Mon espace</h1>
   <p class="lead" id="sp-who">Chargement...</p>
@@ -40,15 +46,15 @@
   </div>
   <div id="sp-in" hidden>
     <section class="lt-card sp-sec" id="sp-offer">
-      <div class="sp-head"><h2>CVLibre est gratuit</h2><a class="btn btn-sm" href="/mon-espace/?pass=1" data-pass>Pass CVLibre</a></div>
-      <p class="hint">Tout est ouvert : 4 modèles, la personnalisation, le PDF, les lettres de motivation avec l'IA, 1 CV et 30 lettres gardés en ligne. Le site est financé par la publicité et par le Pass CVLibre, facultatif (4,99 € pour 3 mois) : sans pub, 50 IA par jour et 20 CV gardés.</p>
+      <div class="sp-head"><h2>Vos documents de l'appli CVLibre</h2></div>
+      <p class="hint">Les CV et les lettres de motivation enregistrés dans l'appli iPhone CVLibre, avec ce compte, apparaissent ici. Touchez un document pour l'afficher et le télécharger en PDF, par exemple depuis un ordinateur.</p>
     </section>
     <section class="lt-card sp-sec">
-      <div class="sp-head"><h2>Mes CV</h2><a class="btn btn-sm" href="/creer-un-cv/">Créer un CV</a></div>
+      <div class="sp-head"><h2>Mes CV</h2></div>
       <div class="sp-list" id="sp-cvs"></div>
     </section>
     <section class="lt-card sp-sec">
-      <div class="sp-head"><h2>Mes lettres de motivation</h2><a class="btn btn-sm" href="/lettre-de-motivation/">Écrire une lettre</a></div>
+      <div class="sp-head"><h2>Mes lettres de motivation</h2></div>
       <div class="sp-list" id="sp-letters"></div>
     </section>
     <section class="lt-card sp-sec">
@@ -61,7 +67,7 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="foot-brand"><strong>CVLibre</strong> est gratuit. Le site est financé par la publicité.</p>
+    <p class="foot-brand"><strong>CVLibre</strong> : l'appli iPhone gratuite pour créer votre CV. <a href="/appli/">Aide et contact</a></p>
     
     <nav aria-label="Pages légales">
       <a href="/blog/">Conseils CV</a>
@@ -104,7 +110,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/assets/pass.js?v=20261113q"></script>
 <script src="/assets/auth.js?v=20261113h"></script>
-<script src="/assets/space.js?v=20261113k"></script>
+<script src="/assets/render.js?v=20261113b"></script>
+<script src="/assets/space.js?v=20261212a"></script>
+<script src="/assets/voir.js?v=20261212a"></script>
 <script src="/assets/push.js?v=20261114c" defer></script>
 <script src="/assets/app-ios.js?v=20261211" defer></script></body>
 </html>
