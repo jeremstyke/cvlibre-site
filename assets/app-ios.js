@@ -2,7 +2,7 @@
    DÉSACTIVÉ tant que APP_ID est vide : mettre ici l'identifiant numérique App Store le jour de la publication. */
 (function () {
   "use strict";
-  var APP_ID = "";
+  var APP_ID = "6846212912";
   if (!APP_ID) return;
   var ua = navigator.userAgent || "";
   var ios = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
