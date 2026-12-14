@@ -15,7 +15,7 @@
   var css = document.createElement("style");
   css.textContent = ".aios-f{position:fixed;inset:0;background:rgba(10,15,40,.45);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}.aios-f.on{opacity:1}"
     + ".aios-s{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));font:16px/1.45 -apple-system,system-ui,sans-serif;color:#141a3d;text-align:center;transform:translateY(30px);transition:transform .25s}.aios-f.on .aios-s{transform:none}"
-    + ".aios-s img{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 18px rgba(20,26,77,.18)}.aios-s h2{font-size:21px;margin:12px 0 4px;font-weight:800}.aios-s p{margin:0 0 16px;color:#5b6372}"
+    + ".aios-s img{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 18px rgba(20,26,77,.18)}.aios-s img.aios-h{width:100%;max-width:340px;height:auto;border-radius:0;box-shadow:none;display:block;margin:-6px auto 0}.aios-s h2{font-size:21px;margin:12px 0 4px;font-weight:800}.aios-s p{margin:0 0 16px;color:#5b6372}"
     + ".aios-b{display:block;background:#0a6cf0;color:#fff!important;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}.aios-n{display:inline-block;margin-top:12px;color:#5b6372;font-size:15px;background:none;border:0;padding:6px;cursor:pointer;text-decoration:underline}"
     + ".aios-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147482000;background:#141a3d;color:#fff;border-radius:16px;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;font:15px/1.3 -apple-system,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)}"
     + ".aios-bar img{width:36px;height:36px;border-radius:9px}.aios-bar span{flex:1}.aios-bar a{background:#fff;color:#141a3d!important;font-weight:800;padding:8px 14px;border-radius:10px;text-decoration:none}.aios-bar button{background:none;border:0;color:#aab;font-size:20px;padding:0 4px}";
@@ -23,7 +23,7 @@
   function feuille(titre, texte, raison) {
     if (document.querySelector(".aios-f")) return;
     var f = document.createElement("div"); f.className = "aios-f"; f.setAttribute("role", "dialog"); f.setAttribute("aria-modal", "true"); f.setAttribute("aria-label", titre);
-    f.innerHTML = '<div class="aios-s"><img src="/assets/appli-ios-192.png" alt=""><h2></h2><p></p><a class="aios-b" href="' + URL_APP + '">Télécharger l\'appli gratuite</a><br><button class="aios-n" type="button">Continuer sur le site</button></div>';
+    f.innerHTML = '<div class="aios-s"><img class="aios-h" src="/assets/appli-ios-hero.png" alt="Appli CVLibre sur iPhone"><h2></h2><p></p><a class="aios-b" href="' + URL_APP + '">Télécharger l\'appli gratuite</a><br><button class="aios-n" type="button">Continuer sur le site</button></div>';
     f.querySelector("h2").textContent = titre; f.querySelector("p").textContent = texte;
     document.body.appendChild(f); requestAnimationFrame(function () { f.classList.add("on"); });
     stat("vu:" + raison);
