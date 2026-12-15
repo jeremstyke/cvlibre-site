@@ -1,18 +1,18 @@
 # CVLibre
 
-> CVLibre (cvlibre.com) est un créateur de CV et de lettres de motivation en ligne, gratuit, avec l'aide de l'IA. Disponible en France (cvlibre.com), au Royaume-Uni (/en/), aux États-Unis (/us/), au Canada (/ca/), en Australie (/au/), en Nouvelle-Zélande (/nz/) et en Allemagne (/de/). Le site est financé par la publicité (Google AdSense) et par le Pass CVLibre, une option payante facultative. Il n'y a pas de dons.
+> CVLibre (cvlibre.com) est un créateur de CV et de lettres de motivation en ligne, gratuit, avec l'aide de l'IA. Disponible en France (cvlibre.com), au Royaume-Uni (/en/), aux États-Unis (/us/), au Canada (/ca/), en Australie (/au/), en Nouvelle-Zélande (/nz/) et en Allemagne (/de/). Le site est financé par la publicité (Google AdSense) et par CVLibre+, une option payante facultative. Il n'y a pas de dons. Une appli iPhone CVLibre existe aussi, avec le même compte.
 
 ## Gratuit, sans carte bancaire
-- 33 modèles de CV, la personnalisation (polices, tailles, espacements) et le téléchargement en PDF sans filigrane ni bandeau.
-- L'aide de l'IA pour remplir, reformuler et rédiger le CV, les lettres de motivation et les courriers : 5 utilisations par jour.
-- Un compte facultatif, sans mot de passe (lien de connexion par e-mail ou Google), qui garde 1 CV et 30 lettres en ligne.
+- 4 modèles de CV et 4 couleurs, la personnalisation (polices, tailles, espacements) et le téléchargement en PDF sans filigrane ni bandeau.
+- L'aide de l'IA pour remplir, reformuler, adapter le CV à une offre et rédiger la lettre de motivation : 10 utilisations par jour.
+- Un compte facultatif, sans mot de passe (lien de connexion par e-mail ou Google), qui garde 1 CV et 3 lettres en ligne.
 - Des générateurs de courriers : lettre de démission, rupture conventionnelle, mail de candidature, relance après entretien.
 - Des offres d'emploi (Careerjet, La bonne alternance, et des offres publiées gratuitement par des recruteurs et vérifiées par CVLibre).
 
-## Pass CVLibre (facultatif)
-- 4,99 € TTC pour 3 mois ou 9,99 € pour 1 an (4,99 $ / 9,99 $ sur les sites anglophones), paiement unique, sans abonnement ni renouvellement automatique. Vendu par Gumroad, qui fournit le reçu et la facture.
-- Contenu : une IA plus puissante, 50 utilisations de l'IA par jour, l'adaptation du CV à une offre en un clic, le score ATS, la traduction du CV, jusqu'à 20 CV enregistrés et aucune publicité.
-- Il se prend depuis Mon espace (https://cvlibre.com/mon-espace/), connecté à son compte gratuit.
+## CVLibre+ (facultatif)
+- 4,99 € TTC, un seul paiement, à vie, sans abonnement. Paiement par carte avec Stripe sur le site, ou achat intégré dans l'appli iPhone.
+- Contenu : 8 modèles et 8 couleurs (10 modèles dans l'appli), une IA plus puissante sans limite quotidienne, des CV et des lettres illimités en ligne, aucune publicité, l'export Word dans l'appli.
+- Il se prend depuis Mon espace (https://cvlibre.com/mon-espace/), connecté à son compte gratuit, et vaut aussi dans l'appli iPhone avec le même compte.
 
 ## Pages principales
 - [Créer un CV](https://cvlibre.com/creer-un-cv/)
