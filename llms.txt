@@ -5,7 +5,7 @@
 ## 100 % gratuit, sans carte bancaire
 - 4 modèles de CV et 4 couleurs, la personnalisation (polices, tailles, espacements) et le téléchargement en PDF sans filigrane ni bandeau.
 - L'aide de l'IA pour remplir, reformuler, adapter le CV à une offre et rédiger la lettre de motivation : 10 utilisations par jour.
-- Un compte facultatif, sans mot de passe (lien de connexion par e-mail ou Google), qui garde 1 CV et 3 lettres en ligne.
+- Un compte facultatif, sans mot de passe (lien de connexion par e-mail ou Google), qui garde 10 CV et 10 lettres en ligne.
 - Des générateurs de courriers : lettre de démission, rupture conventionnelle, mail de candidature, relance après entretien.
 - Des offres d'emploi (Careerjet, La bonne alternance, et des offres publiées gratuitement par des recruteurs et vérifiées par CVLibre).
 

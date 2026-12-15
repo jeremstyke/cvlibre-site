@@ -89,13 +89,13 @@
     });
   }
   var FREE_CVS = 1;
-  var maxCvs = function () { return window.CVP && window.CVP.paid() ? 100 : FREE_CVS; /* 15 déc 2026 : CVLibre+ = CV illimités (100) */ };
+  var maxCvs = function () { return 10; /* 16 déc 2026 : tout gratuit, 10 CV en ligne */ };
   function saveCv(asNew) {
     var creating = !curId || asNew;
     if (creating) {
       sb.from("cvs").select("id", { count: "exact", head: true }).then(function (c) {
         var m = maxCvs();
-        if (!c.error && (c.count || 0) >= m) { say(m === FREE_CVS ? "Le compte gratuit garde 1 CV en ligne. Vous pouvez modifier ou remplacer votre CV existant." : "Vous avez atteint la limite de " + m + " CV. Supprimez-en un.", true); return; }
+        if (!c.error && (c.count || 0) >= m) { say(m === 10 ? "Votre compte garde jusqu'à 10 CV en ligne. Supprimez-en un dans Mon espace pour en garder un nouveau." : "Vous avez atteint la limite de " + m + " CV. Supprimez-en un.", true); return; }
         doSave(asNew);
       });
       return;
