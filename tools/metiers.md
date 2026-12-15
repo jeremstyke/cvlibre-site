@@ -7,8 +7,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-boulanger (11 déc 2026)
 - [x] cv-coiffeur (11 déc 2026)
 - [x] cv-esthéticienne (slug cv-estheticienne) (11 déc 2026)
-- [ ] cv-maçon (slug cv-macon)
-- [ ] cv-electricien
+- [x] cv-maçon (slug cv-macon) (15 déc 2026)
+- [x] cv-electricien (15 déc 2026)
 - [ ] cv-plombier
 - [ ] cv-mecanicien-auto
 - [ ] cv-agent-d-accueil
