@@ -140,6 +140,24 @@
   var LANG = "fr";
   function syncLang() { if (!user) return; var l = (user.user_metadata || {}).lang; if (l !== LANG && !(LANG === "fr" && !l)) sb.auth.updateUser({ data: { lang: LANG } }); }
   sb.auth.onAuthStateChange(function (ev, s) { user = s && s.user ? s.user : null; if (ev === "SIGNED_IN" || ev === "INITIAL_SESSION") syncLang(); if (ev === "SIGNED_OUT") { passTried = false; if (window.CVPASS) window.CVPASS.forget(); } ui(); });
+
+  /* 15 déc 2026 : case « conseils par e-mail » (fonction cvlibre-mails). Cochée avant la connexion, le choix est envoyé une fois connecté. */
+  (function () {
+    var leg = document.querySelector(".acc-legal");
+    if (leg && !document.getElementById("acc-mails")) {
+      var l = document.createElement("label");
+      l.style.cssText = "display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:.95rem;cursor:pointer;text-align:left";
+      l.innerHTML = '<input type="checkbox" id="acc-mails" style="width:20px;height:20px;margin:2px 0 0;flex:none"> <span>Recevoir des conseils pour mon CV par e-mail (désinscription en un clic)</span>';
+      leg.parentNode.insertBefore(l, leg);
+      l.querySelector("input").addEventListener("change", function (e) { try { if (e.target.checked) localStorage.setItem("cvl_mails", "1"); else localStorage.removeItem("cvl_mails"); } catch (x) {} });
+    }
+    sb.auth.onAuthStateChange(function (ev, s) {
+      var f; try { f = localStorage.getItem("cvl_mails"); } catch (x) {}
+      if (f !== "1" || !s || !s.access_token) return;
+      try { localStorage.removeItem("cvl_mails"); } catch (x) {}
+      fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-mails", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.access_token }, body: JSON.stringify({ action: "optin", optin: true, source: "site" }) }).catch(function () {});
+    });
+  })();
   sb.auth.getSession().then(function (r) {
     user = r.data && r.data.session ? r.data.session.user : null; ui();
     /* lien « Se connecter » de l'en-tête (visiteurs qui reviennent) */
