@@ -11,7 +11,7 @@
 
 ## CVLibre+ (facultatif)
 - 4,99 € TTC, un seul paiement, à vie, sans abonnement. Paiement par carte avec Stripe sur le site, ou achat intégré dans l'appli iPhone.
-- Contenu : 8 modèles et 8 couleurs (10 modèles dans l'appli), une IA plus puissante sans limite quotidienne, des CV et des lettres illimités en ligne, aucune publicité, l'export Word dans l'appli.
+- Contenu : 16 modèles et 8 couleurs (17 modèles dans l'appli), une IA plus puissante sans limite quotidienne, des CV et des lettres illimités en ligne, aucune publicité, l'export Word dans l'appli.
 - Il se prend depuis Mon espace (https://cvlibre.com/mon-espace/), connecté à son compte gratuit, et vaut aussi dans l'appli iPhone avec le même compte.
 
 ## Pages principales

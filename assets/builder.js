@@ -61,7 +61,7 @@
     $$("#fmt-dlg [data-space]").forEach(function (x) { x.setAttribute("aria-pressed", String((on && S.space || "") === x.dataset.space)); });
     var fb = $("#fmt-btn"); if (fb) fb.textContent = on ? "Personnaliser" : "Personnaliser";
   }
-  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"], ["nuit", "Nuit"], ["pastel", "Pastel"], ["bandeau", "Bandeau"], ["elegant", "Élégant"]]; /* 15 déc 2026 (Jeremy) : 4 modèles gratuits + 4 avec CVLibre+ */
+  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"], ["nuit", "Nuit"], ["pastel", "Pastel"], ["bandeau", "Bandeau"], ["elegant", "Élégant"], ["duo", "Duo"], ["aurore", "Aurore"], ["diagonale", "Diagonale"], ["affiche", "Affiche"], ["geometrie", "Géométrie"], ["prestige", "Prestige"], ["sombre", "Sombre"], ["vertical", "Vertical"]]; /* 15 déc 2026 (Jeremy) : 4 modèles gratuits + 12 avec CVLibre+ (« des modèles plus attrayants »), chacun vérifié en PDF sur 1 page */
   if (!TPLS.some(function (t) { return t[0] === S.tpl; })) S.tpl = "moderne";
   if (!COLORS.some(function (c) { return c[0] === S.accent; })) S.accent = "#1f4fd8"; /* 12 déc 2026 : couleur retirée => bleu */
   /* modèle demandé depuis l'accueil (?modele=duo) ou galerie complète (?modeles=1) */
