@@ -1,4 +1,4 @@
-/* 15 déc 2026 (Jeremy) : CVLibre+, achat unique à vie à 4,99 €, payé par Stripe (lien de paiement), le même que l'achat dans l'appli iPhone.
+/* 15 déc 2026 (Jeremy) : CVLibre+, achat unique à vie à 4,99 €, payé par Stripe (lien de paiement), vendu seulement sur le site (l'appli iPhone n'a pas d'achat, elle débloque CVLibre+ pour les comptes qui l'ont).
    Le site envoie l'identifiant du compte (client_reference_id) ; la fonction Supabase stripe-cvlibre active CVLibre+ sur ce compte.
    Avant : 13 nov 2026, Pass CVLibre 3 mois (Gumroad, 4,99 €). Fichier autonome, chargé par consent.js sur toutes les pages,
    avec ses propres textes FR / EN / DE (il n'est pas converti par tools/i18n).
