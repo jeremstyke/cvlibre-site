@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   var KEY = "cvlibre.v1";
-  var COLORS = [["#1f4fd8", "Bleu"], ["#0f766e", "Vert"], ["#374151", "Ardoise"], ["#111827", "Noir"]]; /* 12 déc 2026 (Jeremy) : mêmes 4 couleurs que l'appli iPhone */
+  var COLORS = [["#1f4fd8", "Bleu"], ["#0f766e", "Vert"], ["#374151", "Ardoise"], ["#111827", "Noir"], ["#9d174d", "Prune"], ["#b45309", "Ambre"], ["#6d28d9", "Violet"], ["#c2410c", "Brique"]]; /* 15 déc 2026 (Jeremy) : 4 couleurs gratuites + 4 avec CVLibre+, comme l'appli iPhone */
+  var PCOL = { "#9d174d": 1, "#b45309": 1, "#6d28d9": 1, "#c2410c": 1 };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
@@ -47,20 +48,20 @@
   /* Mise en forme du Pass : une police par élément (n nom, i intitulé, r rubriques, p postes et diplômes, t texte), taille et espacement */
   var FMT_KEYS = ["n", "i", "r", "p", "t"], SIZES = { s: 1, l: 1 }, SPACES = { t: 1, a: 1 };
   function applyFmt() {
-    var f = paid() && S.fnt ? S.fnt : {};
+    var f = true && S.fnt ? S.fnt : {};
     FMT_KEYS.forEach(function (k) {
       if (f[k] && FONTS[f[k]]) { sheet.setAttribute("data-f-" + k, ""); sheet.style.setProperty("--f-" + k, FONTS[f[k]]); }
       else { sheet.removeAttribute("data-f-" + k); sheet.style.removeProperty("--f-" + k); }
     });
-    if (paid() && SIZES[S.size]) sheet.setAttribute("data-size", S.size); else sheet.removeAttribute("data-size");
-    if (paid() && SPACES[S.space]) sheet.setAttribute("data-space", S.space); else sheet.removeAttribute("data-space");
-    var on = paid();
+    if (true && SIZES[S.size]) sheet.setAttribute("data-size", S.size); else sheet.removeAttribute("data-size");
+    if (true && SPACES[S.space]) sheet.setAttribute("data-space", S.space); else sheet.removeAttribute("data-space");
+    var on = true;
     $$("#fmt-dlg select[data-f]").forEach(function (el) { el.value = on && f[el.dataset.f] && FONTS[f[el.dataset.f]] ? f[el.dataset.f] : ""; });
     $$("#fmt-dlg [data-size]").forEach(function (x) { x.setAttribute("aria-pressed", String((on && S.size || "") === x.dataset.size)); });
     $$("#fmt-dlg [data-space]").forEach(function (x) { x.setAttribute("aria-pressed", String((on && S.space || "") === x.dataset.space)); });
-    var fb = $("#fmt-btn"); if (fb) fb.textContent = on ? "Personnaliser" : "Personnaliser (Pass)";
+    var fb = $("#fmt-btn"); if (fb) fb.textContent = on ? "Personnaliser" : "Personnaliser";
   }
-  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"]]; /* 12 déc 2026 (Jeremy) : mêmes 4 modèles que l'appli iPhone (avant : 8) */
+  var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"], ["nuit", "Nuit"], ["pastel", "Pastel"], ["bandeau", "Bandeau"], ["elegant", "Élégant"]]; /* 15 déc 2026 (Jeremy) : 4 modèles gratuits + 4 avec CVLibre+ */
   if (!TPLS.some(function (t) { return t[0] === S.tpl; })) S.tpl = "moderne";
   if (!COLORS.some(function (c) { return c[0] === S.accent; })) S.accent = "#1f4fd8"; /* 12 déc 2026 : couleur retirée => bleu */
   /* modèle demandé depuis l'accueil (?modele=duo) ou galerie complète (?modeles=1) */
@@ -68,17 +69,19 @@
     var qs = new URLSearchParams(location.search), qm = qs.get("modele");
     if (qm && TPLS.some(function (t) { return t[0] === qm; })) { S.tpl = qm; flush(); }
   } catch (e) {}
-  function paid() { return true; } /* 10 déc 2026 (Jeremy) : pas de Pass, tous les modèles et réglages sont gratuits */
+  function paid() { return !!(window.CVP && window.CVP.paid()); } /* 15 déc 2026 (Jeremy) : CVLibre+ (assets/cvpass.js) débloque les modèles et couleurs premium */
+  function offerPlus() { if (window.CVP) window.CVP.offer(); }
+  (function hookPlus(n) { if (window.CVP) { window.CVP.on(function () { paint(); }); paint(); } else if (n < 40) setTimeout(function () { hookPlus(n + 1); }, 250); })(0);
   function paint() {
     lockName();
     sheet.className = "sheet t-" + (PREMIUM[S.tpl] && !paid() ? "moderne" : S.tpl);
-    sheet.style.setProperty("--acc", S.accent);
+    sheet.style.setProperty("--acc", PCOL[S.accent] && !paid() ? "#1f4fd8" : S.accent);
     applyFmt();
     sheet.innerHTML = CVR.render(S) + (wmOn() ? '<div class="wm" role="img" aria-label="CV créé gratuitement avec CVLibre"></div>' : "");
     fit();
     $$("#tpls button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tpl === S.tpl && !(PREMIUM[S.tpl] && !paid()))); b.classList.toggle("locked", !!PREMIUM[b.dataset.tpl] && !paid()); });
     var tm = $("#tpl-more"); if (tm) { var cur = PREMIUM[S.tpl] && paid(); tm.setAttribute("aria-pressed", String(!!cur)); tm.textContent = cur ? (TPLS.filter(function (t) { return t[0] === S.tpl; })[0] || ["", "Plus de modèles"])[1] : "Plus de modèles"; }
-    $$("#swatches button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.c === S.accent)); });
+    $$("#swatches button").forEach(function (b) { var lk = !!PCOL[b.dataset.c] && !paid(); b.classList.toggle("locked", lk); b.textContent = lk ? "🔒" : ""; b.setAttribute("aria-label", b.title + (lk ? ", CVLibre+" : "")); b.setAttribute("aria-pressed", String(b.dataset.c === S.accent && !lk)); });
     var tc = $("#tpl-cur"); if (tc) tc.textContent = (TPLS.filter(function (t) { return t[0] === S.tpl; })[0] || ["", "Moderne"])[1] + " ▾";
   }
   function fit() {
@@ -176,11 +179,11 @@
       var sh = document.createElement("div"); sh.className = "sheet t-" + t[0]; sh.style.setProperty("--acc", S.accent); sh.setAttribute("aria-hidden", "true");
       sh.innerHTML = CVR.render((S.name || "").trim() ? S : Object.assign(clone(CVR.sample), { tpl: t[0], accent: S.accent })); th.appendChild(sh);
       var nm = document.createElement("span"); nm.className = "tpl-name"; nm.textContent = t[1];
-      if (locked) { var bd = document.createElement("span"); bd.className = "tpl-badge"; bd.textContent = "Pass"; nm.appendChild(bd); }
+      if (locked) { var bd = document.createElement("span"); bd.className = "tpl-badge"; bd.textContent = "CVLibre+"; nm.appendChild(bd); }
       card.appendChild(th); card.appendChild(nm);
       card.addEventListener("click", function () {
         tdlg.close();
-        if (locked) { var pb = $("#pass-btn"); if (pb) pb.click(); return; }
+        if (locked) { offerPlus(); return; }
         S.tpl = t[0]; changed();
       });
       tgrid.appendChild(card);
@@ -201,13 +204,12 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && more.open) { more.open = false; more.querySelector("summary").focus(); } });
   }
   $$("#tpls button").forEach(function (b) { b.addEventListener("click", function () {
-    if (PREMIUM[b.dataset.tpl] && !paid()) { var pb = $("#pass-btn"); if (pb) pb.click(); return; }
+    if (PREMIUM[b.dataset.tpl] && !paid()) { offerPlus(); return; }
     S.tpl = b.dataset.tpl; changed();
   }); });
   var fdlg = $("#fmt-dlg"), fbtn = $("#fmt-btn");
   if (fbtn && fdlg) {
     fbtn.addEventListener("click", function () {
-      if (!paid()) { var pb = $("#pass-btn"); if (pb) pb.click(); return; }
       if (fdlg.showModal) fdlg.showModal(); else fdlg.setAttribute("open", "");
     });
     $$("#fmt-dlg select[data-f]").forEach(function (el) { el.addEventListener("change", function () { S.fnt = Object.assign({}, S.fnt || {}); S.fnt[el.dataset.f] = el.value; changed(); }); });
@@ -217,8 +219,8 @@
   }
   COLORS.forEach(function (c) {
     var b = document.createElement("button"); b.type = "button"; b.dataset.c = c[0]; b.style.background = c[0];
-    b.setAttribute("aria-label", c[1]); b.title = c[1];
-    b.addEventListener("click", function () { S.accent = c[0]; changed(); });
+    b.setAttribute("aria-label", c[1]); b.title = c[1]; b.style.fontSize = "11px";
+    b.addEventListener("click", function () { if (PCOL[c[0]] && !paid()) { offerPlus(); return; } S.accent = c[0]; changed(); });
     $("#swatches").appendChild(b);
   });
 
@@ -294,7 +296,7 @@
   var wmSeen = false, wmd = $("#wm-dlg");
   if (wmd) {
     $("#wm-go").addEventListener("click", function () { wmSeen = true; wmd.close(); doPrint(); });
-    $("#wm-remove").addEventListener("click", function () { wmd.close(); var b = $("#pass-btn"); if (b) b.click(); });
+    $("#wm-remove").addEventListener("click", function () { wmd.close(); offerPlus(); });
   }
   window.addEventListener("afterprint", function () { document.title = oldTitle; forceWm = false; paint();
     /* 13 nov 2026 : après le PDF, un mot sur le Pass (sauf si déjà pris) */
