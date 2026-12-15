@@ -3,6 +3,7 @@
   "use strict";
   var KEY = "cvlibre.v1";
   var COLORS = [["#1f4fd8", "Bleu"], ["#0f766e", "Vert"], ["#374151", "Ardoise"], ["#111827", "Noir"], ["#9d174d", "Prune"], ["#b45309", "Ambre"], ["#6d28d9", "Violet"], ["#c2410c", "Brique"], ["#1e3a8a", "Marine"], ["#4338ca", "Indigo"], ["#155e75", "Pétrole"], ["#047857", "Émeraude"], ["#14532d", "Sapin"], ["#7f1d1d", "Bordeaux"], ["#be185d", "Framboise"], ["#a16207", "Or"]]; /* 15 déc 2026 (Jeremy) : 4 couleurs gratuites + 12 avec CVLibre+, comme l'appli iPhone */
+  COLORS = COLORS.slice(0, 4); /* 15 déc 2026 (Jeremy) : retour aux 4 couleurs gratuites */
   var PCOL = { "#9d174d": 1, "#b45309": 1, "#6d28d9": 1, "#c2410c": 1, "#1e3a8a": 1, "#4338ca": 1, "#155e75": 1, "#047857": 1, "#14532d": 1, "#7f1d1d": 1, "#be185d": 1, "#a16207": 1 };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -62,6 +63,7 @@
     var fb = $("#fmt-btn"); if (fb) fb.textContent = on ? "Personnaliser" : "Personnaliser";
   }
   var TPLS = [["classique", "Classique"], ["moderne", "Moderne"], ["sobre", "Sobre"], ["chrono", "Chronologie"], ["nuit", "Nuit"], ["pastel", "Pastel"], ["bandeau", "Bandeau"], ["elegant", "Élégant"], ["duo", "Duo"], ["aurore", "Aurore"], ["diagonale", "Diagonale"], ["affiche", "Affiche"], ["geometrie", "Géométrie"], ["prestige", "Prestige"], ["sombre", "Sombre"], ["vertical", "Vertical"]]; /* 15 déc 2026 (Jeremy) : 4 modèles gratuits + 12 avec CVLibre+ (« des modèles plus attrayants »), chacun vérifié en PDF sur 1 page */
+  TPLS = TPLS.slice(0, 4); /* 15 déc 2026 (Jeremy) : retour aux 4 modèles gratuits */
   if (!TPLS.some(function (t) { return t[0] === S.tpl; })) S.tpl = "moderne";
   if (!COLORS.some(function (c) { return c[0] === S.accent; })) S.accent = "#1f4fd8"; /* 12 déc 2026 : couleur retirée => bleu */
   /* modèle demandé depuis l'accueil (?modele=duo) ou galerie complète (?modeles=1) */
@@ -69,7 +71,7 @@
     var qs = new URLSearchParams(location.search), qm = qs.get("modele");
     if (qm && TPLS.some(function (t) { return t[0] === qm; })) { S.tpl = qm; flush(); }
   } catch (e) {}
-  function paid() { return !!(window.CVP && window.CVP.paid()); } /* 15 déc 2026 (Jeremy) : CVLibre+ (assets/cvpass.js) débloque les modèles et couleurs premium */
+  function paid() { return false; /* 15 déc 2026 (Jeremy) : tout gratuit, 4 modèles et 4 couleurs */ } /* 15 déc 2026 (Jeremy) : CVLibre+ (assets/cvpass.js) débloque les modèles et couleurs premium */
   function offerPlus() { if (window.CVP) window.CVP.offer(); }
   (function hookPlus(n) { if (window.CVP) { window.CVP.on(function () { paint(); }); paint(); } else if (n < 40) setTimeout(function () { hookPlus(n + 1); }, 250); })(0);
   function paint() {

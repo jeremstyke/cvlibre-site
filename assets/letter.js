@@ -138,7 +138,7 @@
     if (!curId || asNew) {
       var mx = window.CVP && window.CVP.paid() ? 1000 : 3; /* 15 déc 2026 : 3 lettres en gratuit, illimité avec CVLibre+ */
       t.select("id", { count: "exact", head: true }).then(function (c) {
-        if (!c.error && (c.count || 0) >= mx) { say(mx === 3 ? "Le compte gratuit garde 3 lettres en ligne. Supprimez-en une dans Mon espace, ou passez à CVLibre+ pour des lettres illimitées." : "Vous avez atteint la limite de " + mx + " lettres. Supprimez-en une dans Mon espace."); if (mx === 3 && window.CVP) window.CVP.offer(); return; }
+        if (!c.error && (c.count || 0) >= mx) { say(mx === 3 ? "Le compte gratuit garde 3 lettres en ligne. Supprimez-en une dans Mon espace pour en garder une nouvelle." : "Vous avez atteint la limite de " + mx + " lettres. Supprimez-en une dans Mon espace."); if (mx === 3 && window.CVP) window.CVP.offer(); return; }
         write_(title, data, asNew);
       });
       return;
