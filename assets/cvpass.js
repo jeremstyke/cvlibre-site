@@ -14,7 +14,7 @@
   var L = CC === "fr" ? "fr" : CC === "de" ? "de" : "en";
   var DOC = CC === "us" || CC === "ca" ? "résumé" : CC === "au" ? "resume" : "CV";
   var ACC = CC === "fr" ? "/mon-espace/" : CC === "de" ? "/de/mein-konto/" : "/" + CC + "/my-account/";
-  var STRIPE = ""; /* lien de paiement Stripe de CVLibre+ (4,99 €, à vie), donné par Jeremy */
+  var STRIPE = "https://buy.stripe.com/bJe6oA1GEej7eUTbijcjS05"; /* lien de paiement Stripe de CVLibre+ (4,99 €, à vie), plink_1UmxFJ4Z3BO6ftABlqNPWdGR */
   var BUY = STRIPE;
   var PRICE = L === "en" ? "€4.99" : "4,99 €";
   /* 13 nov 2026 (Jeremy) : Pass 1 an à 9,99 € TTC (9,99 $), affiché sur le site, avec la même promo de lancement (5,99 €) jusqu'au 31/12 */
@@ -181,7 +181,7 @@
       sb.auth.getSession().then(function (r) {
         var s = r.data && r.data.session; user = s ? s.user : null; tok = s ? s.access_token : "";
         if (st && st.id && user && st.id !== user.id) save(0);
-        refresh().then(function () { ui(); var t = 0; try { t = +localStorage.getItem("cvlibre.passbuy") || 0; } catch (e) {} if (t && Date.now() - t < 3600e3 && !paid()) watch(); });
+        refresh().then(function () { ui(); var t = 0; try { t = +localStorage.getItem("cvlibre.passbuy") || 0; } catch (e) {} if (t && Date.now() - t < 3600e3 && !paid()) watch(); if (/[?&]plus=ok/.test(location.search)) { if (paid()) toast(T.done); else { toast(T.wait); watch(); } } });
       });
       document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh().then(ui); });
     };
