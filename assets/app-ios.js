@@ -29,7 +29,7 @@
   function montrer() {
     if (document.querySelector(".aios-sab")) return;
     var b = document.createElement("div"); b.className = "aios-sab"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Appli CVLibre sur l'App Store");
-    b.innerHTML = '<button type="button" aria-label="Fermer">×</button><img src="/assets/appli-ios-192.png" alt=""><div class="t"><b>CVLibre - CV et lettre</b><span>Créez votre CV sur iPhone</span><span>GRATUIT - sur l\'App Store</span></div><a href="' + URL_APP + '">Afficher</a>';
+    b.innerHTML = '<button type="button" aria-label="Fermer">×</button><img src="/assets/appli-ios-192.png" alt=""><div class="t"><b>CVLibre - CV et lettre</b><span>Plus simple que le site sur iPhone</span><span>GRATUIT - sur l\'App Store</span></div><a href="' + URL_APP + '">Afficher</a>';
     document.body.insertBefore(b, document.body.firstChild);
     stat("vu:banniere");
     b.querySelector("a").addEventListener("click", function () { stat("clic:banniere"); });
