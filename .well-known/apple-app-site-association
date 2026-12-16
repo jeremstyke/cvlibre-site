@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["UTWPPGDHB5.com.cvlibre.app"],
+        "components": [{ "/": "/candidatures", "comment": "Suivi de candidatures" }, { "/": "/candidatures/*" }]
+      }
+    ]
+  }
+}
