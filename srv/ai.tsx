@@ -1133,9 +1133,11 @@ ${qPages}`;
         if (v.ok) { isPass = true; let id = String(body.key).trim(); if (id.startsWith("eyJ")) { try { id = "u:" + JSON.parse(atob(id.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch {} } ph = await sha(id); pu = dayUse(ph); used = pu.ai; limit = lim(v.plan).ai; }
       }
       // 13 nov 2026 (Jeremy): adaptation a une offre, score ATS et traduction reserves au Pass CVLibre
-      if ((kind === "tailor" || kind === "ats" || kind === "translate") && !isPass) return out({ error: "pass" }, 402);
+      if ((kind === "ats" || kind === "translate") && !isPass) return out({ error: "pass" }, 402);
+      // 16 dec 2026 (Jeremy) : « Adapter mon CV à une offre » gratuit pour tous, sans limite par visiteur pour l'instant (le budget IA du jour reste la seule protection).
+      const sansLimite = kind === "tailor" && !isPass;
       // 13 nov 2026 (Jeremy): compteur des visiteurs gratuits qui atteignent la limite du jour (stats CVLibre, evenement ai_limit, 1 par IP et par jour)
-      if (used >= limit) { if (!isPass && !limHit.has(ip)) { limHit.add(ip); rpc("track", { p: "/ia", e: "ai_limit", x: kind }).catch(() => {}); } return out({ error: "limit", left: 0 }, 429); }
+      if (used >= limit && !sansLimite) { if (!isPass && !limHit.has(ip)) { limHit.add(ip); rpc("track", { p: "/ia", e: "ai_limit", x: kind }).catch(() => {}); } return out({ error: "limit", left: 0 }, 429); }
       if (cost >= DAY_USD && !isPass) return out({ error: "busy" }, 503);
       const text = String(body.text || "").slice(0, 8000).trim();
       let content: any[] = [];
@@ -1176,7 +1178,7 @@ ${qPages}`;
         if (text.length < 5) return out({ error: "empty" }, 400);
         content = [{ type: "text", text: (body.field ? "Champ: " + String(body.field).slice(0, 40) + "\n" : "") + (body.name ? "Prenom et nom de la personne: " + String(body.name).replace(/\s+/g, " ").slice(0, 60) + "\n" : "") + (body.genre === "h" ? "La personne est un homme: accorde au masculin.\n" : body.genre === "f" ? "La personne est une femme: accorde au feminin.\n" : "") + "Texte:\n" + text }];
       }
-      if (pu) pu.ai = used + 1; else ips.set(ip, used + 1);
+      if (pu) pu.ai = used + 1; else if (!sansLimite) ips.set(ip, used + 1);
       const sys = kind === "ats" ? ATS_SYS : kind === "translate" ? TRANSLATE_SYS : kind === "fill" ? FILL_SYS : kind === "letter" ? (en ? LETTER_SYS_EN : de ? LETTER_SYS_DE : LETTER_SYS) : kind === "tailor" ? TAILOR_SYS : kind === "courrier" ? (en ? COURRIER_SYS_EN : de ? COURRIER_SYS_DE : COURRIER_SYS) : kind === "rewrite" && body.field === "lettre" ? LETTRE_REWRITE_SYS : REWRITE_SYS;
       const note = (kind === "ats" || kind === "translate") ? "" : (kind === "letter" || kind === "courrier") ? ccNote : en ? EN_NOTE + ccNote : de ? DE_NOTE : "";
       // 13 nov 2026 (Jeremy): IA plus puissante (Sonnet) pour le Pass sur les fonctions importantes, plafonnee a PASS_STRONG_USD par compte et par jour,
@@ -1201,7 +1203,7 @@ ${qPages}`;
         catch { console.log(kind + " parse", j.stop_reason); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
       }
       if (kind === "tailor") {
-        try { const T = pj(raw); if (!T || typeof T !== "object") throw 0; return out({ tailor: T, left }); }
+        try { const T = pj(raw); if (!T || typeof T !== "object") throw 0; return out({ tailor: T, left: sansLimite ? null : left }); }
         catch { console.log("tailor parse", j.stop_reason, JSON.stringify(j.content || []).slice(0, 500)); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
       }
       if (kind === "courrier") {
