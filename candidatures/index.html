@@ -19,7 +19,10 @@
 .cd-stat b{display:block;font:700 1.6rem var(--head)}
 .cd-stat span{font-size:.9rem;color:#4a5874}
 .cd-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cd-form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.95rem}
+.cd-form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.95rem;min-width:0}
+.cd-form input,.cd-form select,.cd-form textarea{min-width:0;max-width:100%}
+.cd-form input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:2.75rem;text-align:left;line-height:1.4}
+.cd-form input[type=date]::-webkit-date-and-time-value{text-align:left}
 .cd-form .full{grid-column:1/-1}
 .cd-list{display:flex;flex-direction:column;gap:10px}
 .cd-item{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start}
