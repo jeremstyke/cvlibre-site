@@ -481,3 +481,6 @@ html[lang^="de"] .btn, html[lang^="de"] .nav, html[lang^="de"] .brand { -webkit-
 .foot-social svg { flex: 0 0 auto; }
 .foot-social .tp { color: #00b67a; font-size: 1.15rem; }
 .foot-in .freres { margin: 0 !important; font-size: .9rem !important; color: #9fabc2; }
+/* 16/12/2026 : lien Lettre de motivation visible dans l'en-tête sur mobile */
+@media (max-width: 760px) { .nav a[href="/lettre-de-motivation/"]:not(.btn) { display: inline; font-size: .9rem; white-space: nowrap; } }
+@media (max-width: 360px) { .nav a[href="/lettre-de-motivation/"]:not(.btn) { display: none; } }
