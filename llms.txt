@@ -22,6 +22,7 @@
 ## Pages principales
 - [Créer un CV](https://cvlibre.com/creer-un-cv/)
 - [Lettre de motivation](https://cvlibre.com/lettre-de-motivation/)
+- [Suivi de candidatures](https://cvlibre.com/candidatures/) : noter chaque candidature envoyée, rappel de relance après 7 jours, entretiens, export tableur ; gratuit, sans inscription, gardé dans le compte si on se connecte.
 - [Courriers](https://cvlibre.com/courriers/)
 - [Offres d'emploi](https://cvlibre.com/offres-emploi/)
 - [Recruteurs : publier une offre gratuitement](https://cvlibre.com/recruteurs/)
