@@ -465,3 +465,19 @@ html[lang^="de"] .btn, html[lang^="de"] .nav, html[lang^="de"] .brand { -webkit-
 @media (max-width: 400px) {
   .brand .b1, .brand .b2 { display: none; }
 }
+
+/* Pied de page (16/12/2026) */
+.foot:has(> .foot-in) { background: var(--ink); border-top: 0; margin-top: 48px; padding-top: 36px; }
+.foot-in { display: grid !important; grid-template-columns: 1fr; gap: 20px; }
+.foot-in p, .foot-in .foot-brand { color: #c4cde0; font-size: 1rem; line-height: 1.55; max-width: 60ch; }
+.foot-in .foot-brand strong { color: #fff; }
+.foot-in a { color: #fff; }
+.foot-in nav { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14); font-size: .95rem; }
+.foot-in nav a { color: #dce3f0; text-decoration: none; }
+.foot-in nav a:hover, .foot-in nav a:focus-visible { color: #fff; text-decoration: underline; }
+.foot-social { display: flex; flex-wrap: wrap; gap: 10px; }
+.foot-social a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; line-height: 1; }
+.foot-social a:hover, .foot-social a:focus-visible { background: rgba(255,255,255,.1); }
+.foot-social svg { flex: 0 0 auto; }
+.foot-social .tp { color: #00b67a; font-size: 1.15rem; }
+.foot-in .freres { margin: 0 !important; font-size: .9rem !important; color: #9fabc2; }
