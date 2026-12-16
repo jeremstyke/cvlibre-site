@@ -5,7 +5,7 @@
   var KEY = "cvl_cand", $ = function (s) { return document.getElementById(s); };
   var ST = [["envoyee", "Envoyée", ""], ["relancee", "Relancée", "rel"], ["entretien", "Entretien", "ent"], ["offre", "Offre reçue", "off"], ["refus", "Refusée", "ref"]];
   var LAB = {}, CLS = {}; ST.forEach(function (s) { LAB[s[0]] = s[1]; CLS[s[0]] = s[2]; });
-  var items = load(), user = null, A = null, saving = null;
+  var items = load(), user = null, A = null, saving = null, rappel = false;
 
   function load() { try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
@@ -72,8 +72,9 @@
     }, 600);
   }
   function pull() {
-    A.sb.from("candidatures").select("data").eq("user_id", user.id).maybeSingle().then(function (r) {
+    A.sb.from("candidatures").select("data,rappel").eq("user_id", user.id).maybeSingle().then(function (r) {
       if (r.error) { syncTxt("err"); return; }
+      rappel = !!(r.data && r.data.rappel); syncTxt("ok");
       var srv = r.data && Array.isArray(r.data.data) ? r.data.data : [];
       items = merge(items, srv); saveLocal(); render(); push();
     });
@@ -81,7 +82,16 @@
   function syncTxt(s) {
     var el = $("cd-sync");
     if (!user) { el.innerHTML = "Vos candidatures sont gardées sur cet appareil. <button type=\"button\" class=\"link-btn\" id=\"cd-login\">Connectez-vous</button> pour les retrouver aussi sur votre téléphone et votre ordinateur (gratuit, sans mot de passe)."; var b = $("cd-login"); if (b) b.onclick = function () { A && A.open(); }; return; }
-    el.textContent = s === "err" ? "Connecté, mais l'enregistrement en ligne n'a pas marché. Vos candidatures restent sur cet appareil." : "✓ Connecté : vos candidatures sont aussi gardées dans votre compte (" + (user.email || "") + ").";
+    if (s === "err") { el.textContent = "Connecté, mais l'enregistrement en ligne n'a pas marché. Vos candidatures restent sur cet appareil."; return; }
+    el.innerHTML = "✓ Connecté : vos candidatures sont aussi gardées dans votre compte (" + esc(user.email || "") + ")." +
+      '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="cd-rappel" style="width:20px;height:20px;margin:2px 0 0;flex:none"' + (rappel ? " checked" : "") + '> <span>📧 Me prévenir par e-mail le jour où une candidature est à relancer (arrêt en un clic)</span></label>';
+    var cb = $("cd-rappel");
+    cb.onchange = function () {
+      var on = cb.checked; cb.disabled = true;
+      A.sb.from("candidatures").upsert({ user_id: user.id, data: items, rappel: on, updated_at: new Date().toISOString() }).then(function (r) {
+        cb.disabled = false; if (r.error) { cb.checked = !on; return; } rappel = on; hit(on ? "rappel:on" : "rappel:off");
+      });
+    };
   }
 
   /* --- Formulaire --- */
