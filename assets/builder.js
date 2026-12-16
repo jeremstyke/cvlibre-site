@@ -3,8 +3,8 @@
   "use strict";
   var KEY = "cvlibre.v1";
   var COLORS = [["#1f4fd8", "Bleu"], ["#0f766e", "Vert"], ["#374151", "Ardoise"], ["#111827", "Noir"], ["#9d174d", "Prune"], ["#b45309", "Ambre"], ["#6d28d9", "Violet"], ["#c2410c", "Brique"], ["#1e3a8a", "Marine"], ["#4338ca", "Indigo"], ["#155e75", "Pétrole"], ["#047857", "Émeraude"], ["#14532d", "Sapin"], ["#7f1d1d", "Bordeaux"], ["#be185d", "Framboise"], ["#a16207", "Or"]]; /* 15 déc 2026 (Jeremy) : 4 couleurs gratuites + 12 avec CVLibre+, comme l'appli iPhone */
-  COLORS = COLORS.slice(0, 4); /* 15 déc 2026 (Jeremy) : retour aux 4 couleurs gratuites */
-  var PCOL = { "#9d174d": 1, "#b45309": 1, "#6d28d9": 1, "#c2410c": 1, "#1e3a8a": 1, "#4338ca": 1, "#155e75": 1, "#047857": 1, "#14532d": 1, "#7f1d1d": 1, "#be185d": 1, "#a16207": 1 };
+  /* 16 déc 2026 (Jeremy) : les 16 couleurs, toutes gratuites */
+  var PCOL = {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
