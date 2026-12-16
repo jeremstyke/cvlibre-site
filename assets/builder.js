@@ -356,11 +356,15 @@
     limit: "Vous avez déjà importé 5 CV aujourd'hui. Revenez demain, ou remplissez les cases à la main.",
     busy: "Le service est très demandé en ce moment. Réessayez un peu plus tard.",
     empty: "Choisissez d'abord votre ancien CV (PDF ou photo).",
-    net: "Connexion impossible. Vérifiez votre connexion et réessayez."
+    net: "Connexion impossible. Vérifiez votre connexion et réessayez.",
+    limit_tl: "Vous avez adapté votre CV 30 fois aujourd'hui. Revenez demain pour en adapter d'autres.",
+    slow: "Patientez quelques secondes avant de relancer l'adaptation."
   };
   function aiPost(path, payload) {
     /* 13 nov 2026 : Pass CVLibre (assets/cvpass.js) : 50 IA par jour, le jeton du compte sert de clé */
     var PK = window.CVP && window.CVP.tok(); if (PK) payload.key = PK; else if (window.CVPASS && window.CVPASS.key()) payload.key = window.CVPASS.key();
+    /* 16 déc 2026 : identifiant d'appareil anonyme (limite par appareil de « Adapter mon CV ») */
+    try { var DV = localStorage.getItem("cvlibre.dev"); if (!/^[a-z0-9]{16,40}$/.test(DV || "")) { DV = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 32); localStorage.setItem("cvlibre.dev", DV); } payload.dev = DV; } catch (e) {}
     return fetch(AI + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); })
       .catch(function () { return { error: "net" }; });

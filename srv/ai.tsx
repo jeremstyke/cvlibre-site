@@ -143,6 +143,8 @@ function checkName(kh: string, p: string, n: string): boolean {
 const ATS_SYS = `You are an expert recruiter who knows applicant tracking systems (ATS). You get a CV as JSON and sometimes a job advert. Judge how well the CV would pass an ATS and a recruiter's 10-second scan: clear job title, standard section names, measurable achievements, relevant keywords (from the advert if given), consistent dates, no gaps in essential information, readable length. Never invent facts about the person. Reply with JSON only, no markdown: {"score": integer 0-100, "good": [2 to 4 short strengths], "fix": [3 to 6 short, concrete fixes, most important first], "keywords": [up to 8 important keywords from the advert that are missing from the CV, empty array if no advert]}. Write every string in the reply language requested by the user, addressing the person as "you" (vous in French, Sie in German). Never use em dashes.`;
 const TRANSLATE_SYS = `You translate a CV given as JSON into the target language. Keep exactly the same JSON structure, keys and array lengths; translate only human-readable text values (job titles, descriptions, section content, skills, languages names, interests, degree names when a common equivalent exists). Do not translate: person names, company names, school names, email, phone, URLs, dates format digits. Adapt month abbreviations and words like "Present"/"aujourd'hui"/"heute" to the target language. Use natural professional CV wording, not word-for-word translation. Never add or remove information. Never use em dashes. Reply with the translated JSON only, no markdown.`;
 const ips = new Map<string, number>(); let day = "", cost = 0, uses = 0;
+// 16 dec 2026 (Jeremy) : « Adapter mon CV à une offre » gratuit et généreux, limité seulement par visiteur (adresse IP et appareil), 3 s minimum entre deux demandes.
+const TL_JOUR = 30, tlIp = new Map<string, number>(), tlDev = new Map<string, number>(), tlLast = new Map<string, number>(); let coutAlerte = 0;
 const parisDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
 const FILL_SYS = `Tu aides a creer un CV. Reponds UNIQUEMENT par un objet JSON valide, sans texte autour ni balises.
 Regles: ecris dans la langue de la personne (francais par defaut). N'invente JAMAIS d'employeur, de diplome, de date, de chiffre ou de coordonnee: si une information manque, laisse la chaine vide. Tu peux reformuler et structurer ce qui est fourni (verbes d'action, phrases courtes, resultats quand ils sont donnes).
@@ -1124,7 +1126,7 @@ ${qPages}`;
     try {
       const body: any = await req.json().catch(() => ({}));
       const en = body.lang === "en", de = body.lang === "de", ccNote = en && CC_EN[String(body.cc || "")] ? CC_EN[String(body.cc)].note : "";
-      const d = parisDay(); if (d !== day) { day = d; cost = 0; uses = 0; ips.clear(); limHit.clear(); }
+      const d = parisDay(); if (d !== day) { day = d; cost = 0; uses = 0; ips.clear(); limHit.clear(); tlIp.clear(); tlDev.clear(); tlLast.clear(); coutAlerte = 0; }
       const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
       let used = ips.get(ip) || 0, limit = IP_DAILY, pu: { pdf: number; ai: number } | null = null, isPass = false, ph = "";
       if (body.key) {
@@ -1134,11 +1136,23 @@ ${qPages}`;
       }
       // 13 nov 2026 (Jeremy): adaptation a une offre, score ATS et traduction reserves au Pass CVLibre
       if ((kind === "ats" || kind === "translate") && !isPass) return out({ error: "pass" }, 402);
-      // 16 dec 2026 (Jeremy) : « Adapter mon CV à une offre » gratuit pour tous, sans limite par visiteur pour l'instant (le budget IA du jour reste la seule protection).
+      // 16 dec 2026 (Jeremy) : « Adapter mon CV à une offre » gratuit, sans blocage général : limite par adresse IP et par appareil (TL_JOUR par jour).
       const sansLimite = kind === "tailor" && !isPass;
+      let tlLeft: number | null = null, devId = "";
+      if (sansLimite) {
+        devId = /^[a-z0-9]{16,40}$/.test(String(body.dev || "")) ? String(body.dev) : "";
+        const now = Date.now();
+        if (now - (tlLast.get(ip) || 0) < 3000) return out({ error: "slow" }, 429);
+        const nIp = tlIp.get(ip) || 0, nDev = devId ? tlDev.get(devId) || 0 : 0;
+        if (nIp >= TL_JOUR || nDev >= TL_JOUR) { if (!limHit.has(ip)) { limHit.add(ip); rpc("track", { p: "/ia", e: "ai_limit", x: kind }).catch(() => {}); } return out({ error: "limit_tl", left: 0 }, 429); }
+        tlLast.set(ip, now); tlIp.set(ip, nIp + 1); if (devId) tlDev.set(devId, nDev + 1);
+        tlLeft = TL_JOUR - Math.max(nIp, nDev) - 1;
+      }
+      const rendreTl = () => { if (!sansLimite) return; tlIp.set(ip, Math.max(0, (tlIp.get(ip) || 1) - 1)); if (devId) tlDev.set(devId, Math.max(0, (tlDev.get(devId) || 1) - 1)); };
       // 13 nov 2026 (Jeremy): compteur des visiteurs gratuits qui atteignent la limite du jour (stats CVLibre, evenement ai_limit, 1 par IP et par jour)
       if (used >= limit && !sansLimite) { if (!isPass && !limHit.has(ip)) { limHit.add(ip); rpc("track", { p: "/ia", e: "ai_limit", x: kind }).catch(() => {}); } return out({ error: "limit", left: 0 }, 429); }
-      if (cost >= DAY_USD && !isPass) return out({ error: "busy" }, 503);
+      if (cost >= DAY_USD && !isPass && !sansLimite) return out({ error: "busy" }, 503);
+      if (cost >= 5 * (coutAlerte + 1)) { coutAlerte++; console.log("ALERTE cout IA gratuite du jour", cost.toFixed(2), "$"); }
       const text = String(body.text || "").slice(0, 8000).trim();
       let content: any[] = [];
       if (kind === "fill") {
@@ -1190,7 +1204,7 @@ ${qPages}`;
         method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
         body: JSON.stringify({ model, thinking: { type: model.includes("sonnet") ? "between_tools" : "disabled" }, max_tokens: kind === "translate" ? 4000 : kind === "ats" ? 1200 : kind === "fill" ? 2500 : kind === "letter" ? 1300 : kind === "tailor" ? 2200 : kind === "courrier" ? 2500 : 900, system: sys + note, messages: [{ role: "user", content }] }),
       });
-      if (!r.ok) { console.log("anthropic", r.status, (await r.text()).slice(0, 300)); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "api" }, 502); }
+      if (!r.ok) { console.log("anthropic", r.status, (await r.text()).slice(0, 300)); rendreTl(); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "api" }, 502); }
       const j: any = await r.json();
       const it = j.usage?.input_tokens || 0, ot = j.usage?.output_tokens || 0;
       if (strong) ips.set(sk, (ips.get(sk) || 0) + Math.round(it * 2 + ot * 10));
@@ -1203,8 +1217,8 @@ ${qPages}`;
         catch { console.log(kind + " parse", j.stop_reason); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
       }
       if (kind === "tailor") {
-        try { const T = pj(raw); if (!T || typeof T !== "object") throw 0; return out({ tailor: T, left: sansLimite ? null : left }); }
-        catch { console.log("tailor parse", j.stop_reason, JSON.stringify(j.content || []).slice(0, 500)); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
+        try { const T = pj(raw); if (!T || typeof T !== "object") throw 0; return out({ tailor: T, left: sansLimite ? tlLeft : left }); }
+        catch { console.log("tailor parse", j.stop_reason, JSON.stringify(j.content || []).slice(0, 500)); rendreTl(); if (pu) pu.ai = used; else ips.set(ip, used); return out({ error: "parse" }, 502); }
       }
       if (kind === "courrier") {
         try { const L = pj(raw); if (typeof L.body !== "string" || L.body.trim().length < 40) throw 0; return out({ letter: { subject: String(L.subject || "").slice(0, 150), body: L.body.trim().slice(0, 4000) }, left }); }
