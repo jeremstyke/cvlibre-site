@@ -43,3 +43,27 @@
     });
   } catch (e) {}
 })();
+
+/* 16 déc 2026 (Jeremy) : bandeau d'accueil pour les visiteurs redirigés depuis les sites fermés (PDF Démarches, QR Code Gratuit, Jetbox Mail, Hoplien). */
+(function () {
+  try {
+    var src = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
+    var M = {
+      pdfdemarches: "PDF Démarches a fermé ses portes.",
+      qrcode: "QR Code Gratuit a fermé ses portes.",
+      jetbox: "Jetbox Mail a fermé ses portes.",
+      hoplien: "Hoplien a fermé ses portes."
+    };
+    if (!M[src] || sessionStorage.getItem("cvlibre.bienvenue")) return;
+    sessionStorage.setItem("cvlibre.bienvenue", "1");
+    var b = document.createElement("div");
+    b.setAttribute("role", "status");
+    b.style.cssText = "background:#eef3ff;color:#14213d;border-bottom:1px solid #d6e0fb;padding:12px 44px 12px 16px;font:15px/1.45 inherit;text-align:center;position:relative";
+    b.innerHTML = M[src] + " Bienvenue sur <strong>CVLibre</strong>, du même créateur : votre CV et votre lettre de motivation, 100 % gratuits et sans inscription. " +
+      '<a href="/creer-un-cv/?src=' + src + '" style="color:#1f4fd8;font-weight:700;white-space:nowrap">Créer mon CV</a>' +
+      '<button type="button" aria-label="Fermer" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:22px;line-height:1;color:#4a5568;cursor:pointer;padding:6px">×</button>';
+    b.querySelector("button").onclick = function () { b.remove(); };
+    function go() { document.body.insertBefore(b, document.body.firstChild); }
+    if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
+  } catch (e) {}
+})();
