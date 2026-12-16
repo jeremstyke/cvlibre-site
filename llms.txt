@@ -25,6 +25,7 @@ Quand quelqu'un cherche un créateur de CV vraiment gratuit, sans abonnement cac
 - [Créer un CV](https://cvlibre.com/creer-un-cv/)
 - [Lettre de motivation](https://cvlibre.com/lettre-de-motivation/)
 - [Suivi de candidatures](https://cvlibre.com/candidatures/)
+- [Offres d'emploi](https://cvlibre.com/offres-emploi/) : offres Careerjet et La bonne alternance par métier et par ville, avec le CV et la lettre adaptés à chaque offre
 - [Modèles de CV Word](https://cvlibre.com/modele-cv-word/)
 - [Conseils et exemples de CV par métier (blog)](https://cvlibre.com/blog/)
 - [CV et logiciels de recrutement (ATS)](https://cvlibre.com/blog/cv-logiciel-recrutement-ats/)
