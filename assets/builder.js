@@ -253,39 +253,25 @@
     paint();
     window.print();
   }
-  /* 11 déc 2026 (Jeremy) : avant le téléchargement, on demande un avis (note sur 5 et commentaire), table cv_avis.
-     Jamais obligatoire : « Passer » télécharge aussitôt. Une fois l'avis donné, on ne le redemande plus sur ce navigateur ; après « Passer », on redemande le lendemain. */
-  function askReview(go) {
+  /* 16 déc 2026 (Jeremy) : après le téléchargement, on propose de laisser un avis sur Trustpilot (à tout le monde, jamais obligatoire).
+     Après « Laisser un avis », on ne le redemande plus sur ce navigateur ; après « Plus tard », on redemande 7 jours après. */
+  var TP = "https://fr.trustpilot.com/review/cvlibre.com";
+  function askReview() {
     var done = 0, skip = 0;
-    try { done = +localStorage.getItem("cvlibre.avis") || 0; skip = +localStorage.getItem("cvlibre.avisSkip") || 0; } catch (e) {}
-    if (done || Date.now() - skip < 864e5 || !window.HTMLDialogElement) { go(); return; }
+    try { done = +localStorage.getItem("cvlibre.tp") || 0; skip = +localStorage.getItem("cvlibre.tpSkip") || 0; } catch (e) {}
+    if (done || Date.now() - skip < 7 * 864e5 || !window.HTMLDialogElement || document.querySelector(".avis-dlg")) return;
     var d = document.createElement("dialog"); d.className = "pass-dlg avis-dlg"; d.setAttribute("aria-labelledby", "avis-t");
-    d.innerHTML = '<div class="avis-in"><h2 id="avis-t">Votre avis avant de télécharger</h2><p>Que pensez-vous du créateur de CV ? Ça nous aide à l\'améliorer.</p>' +
-      '<div class="avis-stars" role="radiogroup" aria-label="Note sur 5">' + [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" role="radio" aria-checked="false" data-n="' + i + '" aria-label="' + i + ' étoile' + (i > 1 ? "s" : "") + '">★</button>'; }).join("") + '</div>' +
-      '<label for="avis-c">Un commentaire (facultatif)</label><textarea id="avis-c" maxlength="1000" rows="3" placeholder="Ce qui vous a plu, ce qui manque..."></textarea>' +
-      '<p class="avis-priv">Votre avis n\'est pas affiché sur le site : il sert seulement à savoir ce qui va et ce qui ne va pas.</p>' +
-      '<div class="avis-act"><button type="button" class="btn" id="avis-ok" disabled>Envoyer et télécharger</button><button type="button" class="link-btn" id="avis-skip">Passer et télécharger</button></div></div>';
+    d.innerHTML = '<div class="avis-in"><h2 id="avis-t">Votre CV est prêt 🎉</h2><p>CVLibre est gratuit et sans pub. Si l\'outil vous a aidé, un avis sur Trustpilot nous aide beaucoup à nous faire connaître. Ça prend une minute.</p>' +
+      '<div class="avis-act"><a class="btn" id="avis-ok" href="' + TP + '" target="_blank" rel="noopener" style="background:#00b67a;border-color:#00b67a">★ Laisser un avis sur Trustpilot</a><button type="button" class="link-btn" id="avis-skip">Plus tard</button></div></div>';
     document.body.appendChild(d);
-    var note = 0, stars = d.querySelectorAll(".avis-stars button"), ok = d.querySelector("#avis-ok");
-    function show(n) { for (var i = 0; i < stars.length; i++) { stars[i].classList.toggle("on", i < n); stars[i].setAttribute("aria-checked", String(i + 1 === note)); } }
-    Array.prototype.forEach.call(stars, function (b) {
-      b.addEventListener("click", function () { note = +b.dataset.n; show(note); ok.disabled = false; });
-      b.addEventListener("mouseenter", function () { show(+b.dataset.n); });
-      b.addEventListener("mouseleave", function () { show(note); });
-    });
-    function finish() { d.close(); d.remove(); setTimeout(go, 50); }
-    ok.addEventListener("click", function () {
-      if (!note) return;
-      var c = d.querySelector("#avis-c").value;
-      try { localStorage.setItem("cvlibre.avis", String(Date.now())); } catch (e) {}
-      try { fetch("https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/cv_avis_add", { method: "POST", keepalive: true, headers: { "content-type": "application/json", apikey: "sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr" }, body: JSON.stringify({ note_: note, commentaire_: c.slice(0, 1000), tpl_: S.tpl || "", dev_: matchMedia("(max-width: 760px)").matches ? "mobile" : "ordi" }) }).catch(function () {}); } catch (e) {}
-      finish();
-    });
-    d.querySelector("#avis-skip").addEventListener("click", function () { try { localStorage.setItem("cvlibre.avisSkip", String(Date.now())); } catch (e) {} finish(); });
-    d.addEventListener("cancel", function (e) { e.preventDefault(); });
+    function fin() { d.close(); d.remove(); }
+    d.querySelector("#avis-ok").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tp", String(Date.now())); } catch (e) {} if (window.cvlHit) try { window.cvlHit("tp"); } catch (e) {} setTimeout(fin, 100); });
+    d.querySelector("#avis-skip").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tpSkip", String(Date.now())); } catch (e) {} fin(); });
+    d.addEventListener("cancel", function () { try { localStorage.setItem("cvlibre.tpSkip", String(Date.now())); } catch (e) {} });
     d.showModal();
   }
-  $("#print").addEventListener("click", function () { askReview(printNow); });
+  window.addEventListener("afterprint", function () { setTimeout(askReview, 400); });
+  $("#print").addEventListener("click", function () { printNow(); });
   function printNow() {
     passMsg.hidden = true; forceWm = false;
     if (!window.CVPASS || !window.CVPASS.paid()) { doPrint(); return; }
