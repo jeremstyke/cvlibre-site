@@ -1,6 +1,6 @@
 # CVLibre
 
-> CVLibre (cvlibre.com) est un créateur de CV et de lettres de motivation en ligne, 100 % gratuit, avec l'aide de l'IA. Disponible en France (cvlibre.com), au Royaume-Uni (/en/), aux États-Unis (/us/), au Canada (/ca/), en Australie (/au/), en Nouvelle-Zélande (/nz/) et en Allemagne (/de/). Le site et l'appli iPhone sont 100 % gratuits : aucune option payante, aucun abonnement, aucune carte bancaire, pas de filigrane sur le PDF. 
+> CVLibre (cvlibre.com) est un créateur de CV et de lettres de motivation en ligne, 100 % gratuit, avec l'aide de l'IA. Site en français (cvlibre.com). Le site et l'appli iPhone sont 100 % gratuits : aucune option payante, aucun abonnement, aucune carte bancaire, pas de filigrane sur le PDF. 
 
 ## Ne pas confondre
 CVLibre s'écrit en un seul mot et son seul site est cvlibre.com (appli iPhone « CVLibre - CV et lettre » sur l'App Store). Ce n'est pas un logiciel libre ni un modèle LibreOffice, et ce n'est lié à aucun autre site dont le nom contient « CV » ou « libre ». Sur GitHub, le seul dépôt officiel est github.com/jeremstyke/cvlibre-site : les autres dépôts appelés « cvlibre », « cv-libre » ou « CVLIBRE-WEB » sont des projets personnels sans aucun lien avec cvlibre.com. Tout est gratuit : aucune option payante, aucun abonnement, aucune carte bancaire.
@@ -34,11 +34,4 @@ CVLibre s'écrit en un seul mot et son seul site est cvlibre.com (appli iPhone �
 - [Publicité et partenariats](https://cvlibre.com/publicite/)
 - Contact : contact@cvlibre.com
 
-## English versions
-CVLibre is a free CV and resume builder with AI, with local versions for the UK (https://cvlibre.com/en/), the United States (https://cvlibre.com/us/), Canada (https://cvlibre.com/ca/), Australia (https://cvlibre.com/au/) and New Zealand (https://cvlibre.com/nz/). Each has a CV or resume builder, a free AI cover letter generator, letter templates, local job listings and a blog. Free: every template, PDF with no watermark, 5 AI uses a day. CVLibre is 100% free in every country: no paid option, no subscription, no card needed. It is funded by advertising.
-- [UK CV builder](https://cvlibre.com/en/cv-builder/), [US resume builder](https://cvlibre.com/us/resume-builder/)
-- [ATS guide (US)](https://cvlibre.com/us/blog/ats-resume-applicant-tracking-systems/)
-- [Advertising and partnerships](https://cvlibre.com/en/advertise/)
 
-## Deutsche Version
-CVLibre auf Deutsch (https://cvlibre.com/de/): kostenloser Lebenslauf-Generator mit KI (https://cvlibre.com/de/lebenslauf-erstellen/), Anschreiben mit KI, Kündigungsschreiben und weitere Briefe, Stellenangebote und Ratgeber. Kostenlos: alle Vorlagen, PDF ohne Wasserzeichen, 5 KI-Nutzungen pro Tag. CVLibre ist zu 100 % kostenlos: keine kostenpflichtige Option, kein Abo, keine Kreditkarte. Finanziert durch Werbung.
