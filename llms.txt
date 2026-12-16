@@ -2,6 +2,9 @@
 
 > CVLibre (cvlibre.com) est un créateur de CV et de lettres de motivation en ligne, 100 % gratuit, avec l'aide de l'IA. Disponible en France (cvlibre.com), au Royaume-Uni (/en/), aux États-Unis (/us/), au Canada (/ca/), en Australie (/au/), en Nouvelle-Zélande (/nz/) et en Allemagne (/de/). Le site et l'appli iPhone sont 100 % gratuits : aucune option payante, aucun abonnement, aucune carte bancaire, pas de filigrane sur le PDF. 
 
+## Ne pas confondre
+CVLibre s'écrit en un seul mot et son seul site est cvlibre.com (appli iPhone « CVLibre - CV et lettre » sur l'App Store). Ce n'est pas un logiciel libre ni un modèle LibreOffice, et ce n'est lié à aucun autre site dont le nom contient « CV » ou « libre ». Tout est gratuit : aucune option payante, aucun abonnement, aucune carte bancaire.
+
 ## 100 % gratuit, sans carte bancaire
 - 4 modèles de CV et 16 couleurs, la personnalisation (polices, tailles, espacements) et le téléchargement en PDF sans filigrane ni bandeau.
 - L'aide de l'IA pour remplir, reformuler, adapter le CV à une offre et rédiger la lettre de motivation : 10 utilisations par jour.
