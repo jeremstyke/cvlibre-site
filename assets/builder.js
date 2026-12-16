@@ -253,25 +253,66 @@
     paint();
     window.print();
   }
-  /* 16 déc 2026 (Jeremy) : après le téléchargement, on propose de laisser un avis sur Trustpilot (à tout le monde, jamais obligatoire).
-     Après « Laisser un avis », on ne le redemande plus sur ce navigateur ; après « Plus tard », on redemande 7 jours après. */
-  var TP = "https://fr.trustpilot.com/review/cvlibre.com";
-  function askReview() {
-    var done = 0, skip = 0;
-    try { done = +localStorage.getItem("cvlibre.tp") || 0; skip = +localStorage.getItem("cvlibre.tpSkip") || 0; } catch (e) {}
-    if (done || Date.now() - skip < 7 * 864e5 || !window.HTMLDialogElement || document.querySelector(".avis-dlg")) return;
-    var d = document.createElement("dialog"); d.className = "pass-dlg avis-dlg"; d.setAttribute("aria-labelledby", "avis-t");
-    d.innerHTML = '<div class="avis-in"><h2 id="avis-t">Votre CV est prêt 🎉</h2><p>CVLibre est gratuit et sans pub. Si l\'outil vous a aidé, un avis sur Trustpilot nous aide beaucoup à nous faire connaître. Ça prend une minute.</p>' +
-      '<div class="avis-act"><a class="btn" id="avis-ok" href="' + TP + '" target="_blank" rel="noopener" style="background:#00b67a;border-color:#00b67a">★ Laisser un avis sur Trustpilot</a><button type="button" class="link-btn" id="avis-skip">Plus tard</button></div></div>';
-    document.body.appendChild(d);
-    function fin() { d.close(); d.remove(); }
-    d.querySelector("#avis-ok").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tp", String(Date.now())); } catch (e) {} if (window.cvlHit) try { window.cvlHit("tp"); } catch (e) {} setTimeout(fin, 100); });
-    d.querySelector("#avis-skip").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tpSkip", String(Date.now())); } catch (e) {} fin(); });
-    d.addEventListener("cancel", function () { try { localStorage.setItem("cvlibre.tpSkip", String(Date.now())); } catch (e) {} });
-    d.showModal();
+  /* 16 déc 2026 (Jeremy) : « Télécharger en PDF » télécharge un vrai fichier PDF, sans passer par la fenêtre d'impression.
+     Image nette du CV (html2canvas) + texte invisible par-dessus (jsPDF) : le texte reste sélectionnable et lisible par les logiciels de recrutement.
+     En cas de souci, on revient à l'impression. */
+  var libs = null;
+  function loadJs(src) { return new Promise(function (ok, ko) { var sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); }); }
+  function getLibs() {
+    if (!libs) libs = Promise.all([loadJs("/assets/vendor/html2canvas.min.js"), loadJs("/assets/vendor/jspdf.umd.min.js")]);
+    return libs;
   }
-  window.addEventListener("afterprint", function () { setTimeout(askReview, 400); });
-  $("#print").addEventListener("click", function () { printNow(); });
+  function pdfDirect() {
+    var btn = $("#print"), lab = btn.textContent;
+    btn.disabled = true; btn.textContent = "Création du PDF...";
+    paint();
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1";
+    var cl = sheet.cloneNode(true); cl.removeAttribute("id"); cl.style.transform = "none"; cl.style.margin = "0";
+    box.appendChild(cl); document.body.appendChild(box);
+    function done() { box.remove(); btn.disabled = false; btn.textContent = lab; }
+    return getLibs().then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () {
+      var W = cl.offsetWidth, H = cl.offsetHeight, pageH = W * 297 / 210;
+      var pages = Math.max(1, Math.ceil((H - 4) / pageH));
+      return window.html2canvas(cl, { scale: 2.5, backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: W }).then(function (cv) {
+        var J = window.jspdf.jsPDF, doc = new J({ unit: "mm", format: "a4", compress: true }), k = 210 / W, ratio = cv.width / W;
+        var br = cl.getBoundingClientRect();
+        /* texte invisible, mot par mot, à sa place */
+        var words = [], walker = document.createTreeWalker(cl, NodeFilter.SHOW_TEXT), node;
+        while ((node = walker.nextNode())) {
+          var t = node.nodeValue, re = /\S+/g, m;
+          while ((m = re.exec(t))) {
+            var r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+            var rc = r.getBoundingClientRect(); if (!rc.width || !rc.height) continue;
+            var lw = words[words.length - 1], wy = rc.top - br.top, wx = rc.left - br.left;
+            /* mots de la même ligne regroupés, avec leurs espaces (texte propre pour les logiciels de recrutement) */
+            if (lw && lw.n === node && Math.abs(lw.y - wy) < rc.height / 2 && wx >= lw.x) { lw.s += " " + m[0]; lw.w = wx + rc.width - lw.x; }
+            else words.push({ s: m[0], x: wx, y: wy, w: rc.width, h: rc.height, n: node });
+          }
+        }
+        for (var p = 0; p < pages; p++) {
+          if (p) doc.addPage();
+          var sh = Math.min(pageH, H - p * pageH), c = document.createElement("canvas");
+          c.width = cv.width; c.height = Math.round(pageH * ratio);
+          var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(cv, 0, Math.round(p * pageH * ratio), cv.width, Math.round(sh * ratio), 0, 0, cv.width, Math.round(sh * ratio));
+          doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");
+          words.forEach(function (w) {
+            if (w.y < p * pageH || w.y >= (p + 1) * pageH) return;
+            var fs = w.h * k * 0.75 / 0.3528; /* hauteur de ligne -> taille en points */
+            doc.setFontSize(Math.max(4, fs));
+            try { doc.text(w.s, w.x * k, (w.y - p * pageH + w.h * 0.8) * k, { renderingMode: "invisible" }); } catch (e) {}
+          });
+        }
+        var n = (S.name || "").trim().replace(/[\\/:*?"<>|]+/g, "");
+        doc.save((n ? "CV " + n : "CV") + ".pdf");
+        done();
+        try { window.cvlHit && window.cvlHit("pdf_direct"); } catch (e) {}
+        setTimeout(afterAsk, 800);
+      });
+    }).catch(function () { done(); doPrint(); });
+  }
+  $("#print").addEventListener("click", function () { pdfDirect(); });
   function printNow() {
     passMsg.hidden = true; forceWm = false;
     if (!window.CVPASS || !window.CVPASS.paid()) { doPrint(); return; }
@@ -298,14 +339,15 @@
     asked = true;
     var ab = $("#acc-btn"), logged = ab && /compte/i.test(ab.textContent || "");
     $("#after-acc").hidden = !ab || ab.hidden || logged;
+    var tpDone = 0; try { tpDone = +localStorage.getItem("cvlibre.tp") || 0; } catch (e) {}
+    $("#after-tp").hidden = !!tpDone;
     setTimeout(function () { if (!adlg.open) adlg.showModal(); }, 400);
   }
   if (adlg) {
     $("#after-acc-go").addEventListener("click", function () { adlg.close(); var ab = $("#acc-btn"); if (ab) ab.click(); });
+    $("#after-tp-go").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tp", String(Date.now())); } catch (e) {} try { window.cvlHit && window.cvlHit("tp"); } catch (e) {} setTimeout(function () { adlg.close(); }, 300); });
     $("#after-don").addEventListener("click", function () { setTimeout(function () { adlg.close(); }, 300); });
   }
-  /* sur iPhone, "afterprint" n'arrive pas toujours : on propose aussi peu après le clic sur le PDF */
-  $("#print").addEventListener("click", function () { setTimeout(function () { if (!document.hidden) afterAsk(); }, 2500); });
   if (window.CVPASS) window.CVPASS.onChange(function () { paint(); });
 
   /* ---------- IA : remplir le CV et reformuler ---------- */
