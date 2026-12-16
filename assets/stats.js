@@ -65,6 +65,8 @@
     if ((el = t.closest("#ct-copy, #ct-mail, #ct-print"))) return send("courrier_export", CT);
     if (t.closest("#after-jobs")) return send("after_jobs");
     if (t.closest("#after-acc-go")) return send("after_account");
+    if (t.closest("#after-tp-go")) return send("avis_tp", "apres_pdf");
+    if (t.closest('a[href*="trustpilot.com/review/cvlibre.com"]')) return send("avis_tp", "bas_de_page");
     if (t.closest("#after-don")) return send("after_don");
     if (t.closest("#acc-google")) return send("login_google");
     if (t.closest("#acc-mail-go")) return send("login_mail");
