@@ -11,6 +11,17 @@
   function fillFields() { F.forEach(function (id) { var e = el(id); if (e) e.value = S[id] || (id === "tone" ? "classique" : ""); }); }
   F.forEach(function (id) { var e = el(id); if (e) e.addEventListener("input", function () { S[id] = e.value; store(); paint(); }); });
   fillFields();
+  /* 17 déc 2026 : arrivée depuis le CV (?cv=1) ou lettre vide : nom, coordonnées, ville et poste repris du CV */
+  try {
+    var cv0 = JSON.parse(localStorage.getItem("cvlibre.v1") || "null");
+    if (cv0 && (cv0.name || "").trim() && (/[?&]cv=1/.test(location.search) || !(S.name || "").trim())) {
+      if (!(S.name || "").trim()) S.name = cv0.name.trim();
+      if (!(S.contact || "").trim()) S.contact = [cv0.city, cv0.phone, cv0.email].filter(function (v) { return v && String(v).trim(); }).join("\n");
+      if (!(S.city || "").trim() && cv0.city) S.city = String(cv0.city).trim().slice(0, 60);
+      if (!(S.job || "").trim() && cv0.title) S.job = String(cv0.title).trim().slice(0, 100);
+      store(); fillFields();
+    }
+  } catch (e) {}
   /* Arrivée depuis une offre d'emploi (/offres-emploi/) : poste, entreprise et annonce pré-remplis. */
   var FROM = null;
   if (/[?&]offre=1/.test(location.search)) {

@@ -337,6 +337,8 @@
     if (!adlg || asked || !adlg.showModal) return;
     try { var t = +localStorage.getItem("cvlibre.afterAsk") || 0; if (Date.now() - t < 864e5) return; localStorage.setItem("cvlibre.afterAsk", String(Date.now())); } catch (e) {}
     asked = true;
+    /* 17 déc 2026 (Jeremy) : après le CV, proposer la lettre et les offres d'emploi (titre et ville du CV) */
+    var ao = $("#after-offres"); if (ao) { var qs = new URLSearchParams(); if ((S.title || "").trim()) qs.set("q", S.title.trim()); if ((S.city || "").trim()) qs.set("ville", S.city.trim()); ao.href = "/offres-emploi/" + (qs.toString() ? "?" + qs.toString() : ""); }
     var ab = $("#acc-btn"), logged = ab && /compte/i.test(ab.textContent || "");
     $("#after-acc").hidden = !ab || ab.hidden || logged;
     var tpDone = 0; try { tpDone = +localStorage.getItem("cvlibre.tp") || 0; } catch (e) {}
@@ -346,6 +348,7 @@
   if (adlg) {
     $("#after-acc-go").addEventListener("click", function () { adlg.close(); var ab = $("#acc-btn"); if (ab) ab.click(); });
     $("#after-tp-go").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tp", String(Date.now())); } catch (e) {} try { window.cvlHit && window.cvlHit("tp"); } catch (e) {} setTimeout(function () { adlg.close(); }, 300); });
+    ["lettre", "offres"].forEach(function (k) { var e = $("#after-" + k); if (e) e.addEventListener("click", function () { try { window.cvlHit && window.cvlHit("after_" + k); } catch (er) {} }); });
     $("#after-don").addEventListener("click", function () { setTimeout(function () { adlg.close(); }, 300); });
   }
   if (window.CVPASS) window.CVPASS.onChange(function () { paint(); });
