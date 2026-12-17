@@ -6,7 +6,7 @@ import os, re, glob, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
-V = "20261218b"
+V = "20261218c"
 
 src = open("creer-un-cv/index.html", encoding="utf-8").read()
 LOGO = src[src.index('<a class="logo"'):src.index("<span>CVLibre<small>")]
@@ -98,8 +98,11 @@ LIGHT_FOOTER = """<footer class="foot">
 <script src="/assets/stats.js?v=20261218" defer></script>
 """ + NAVJS
 DARK = ("/en/resume-builder/", "/en/cover-letter/")
+MOBNAV = '<style>@media (max-width:760px){.nav a[href="/en/cover-letter/"]:not(.btn){display:inline;font-size:.9rem;white-space:nowrap}}@media (max-width:360px){.nav a[href="/en/cover-letter/"]:not(.btn){display:none}}</style>'
 
 def head(path, title, desc, fr):
+    MN = '' if path in DARK else MOBNAV
+    DMCSS = '<link rel="stylesheet" href="/assets/dm-site.css?v=1">\n<style>#cty,.mode-sw,.ai-budget{display:none!important}.dm-site #nav-acc{font-size:0!important;width:40px;height:40px;padding:0!important;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Ccircle cx=\'12\' cy=\'8\' r=\'4\' fill=\'none\' stroke=\'white\' stroke-width=\'2\'/%3E%3Cpath d=\'M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\' fill=\'none\' stroke=\'white\' stroke-width=\'2\' stroke-linecap=\'round\'/%3E%3C/svg%3E")}.dm-site #nav-acc svg,.dm-site #nav-acc span{display:none}</style>' if path in DARK else ''
     alt = f'\n<link rel="alternate" hreflang="en" href="https://cvlibre.com{path}">\n<link rel="alternate" hreflang="fr" href="https://cvlibre.com{fr}">\n<link rel="alternate" hreflang="x-default" href="https://cvlibre.com{fr}">' if fr else ""
     return f'''<!doctype html>
 <html lang="en-US">
@@ -124,8 +127,7 @@ def head(path, title, desc, fr):
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/dm-site.css?v=1">
-<style>#cty,.mode-sw,.ai-budget{{display:none!important}}.dm-site #nav-acc{{font-size:0!important;width:40px;height:40px;padding:0!important;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}}.dm-site #nav-acc svg,.dm-site #nav-acc span{{display:none}}</style>'''
+{DMCSS}{MN}'''
 
 FRWORD = re.compile(r">[^<>]*[éèàçù][^<>]*<")
 for t in sorted(glob.glob("tools/en/tpl/*.html")):

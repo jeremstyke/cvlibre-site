@@ -72,3 +72,8 @@ SPACE = [
     ('/* Liste des pass du compte : un pass par personne, un pass par personne. */', ''),
     ('/* Retour de Stripe : le pass est créé quelques secondes après le paiement. */', ''),
 ]
+
+# 18 déc 2026 : le lien de connexion anglais part de cvlibre-mails (e-mail en anglais, même design que les autres e-mails CVLibre)
+FN_LIEN = 'fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-mails", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "lien", lang: "en", email: m, redirect: %s }) }).then(function (x) { return x.json().then(function (j) { return { error: j.ok ? null : j }; }); }, function () { return { error: "net" }; })'
+ACCOUNT.append(('sb.auth.signInWithOtp({ email: m, options: { data: { lang: LANG }, emailRedirectTo: location.origin + location.pathname } })', FN_LIEN % 'location.origin + location.pathname'))
+AUTH.append(('sb.auth.signInWithOtp({ email: m, options: { data: { lang: LANG }, emailRedirectTo: location.origin + location.pathname + location.search.replace(/[?&]connexion=1/, "") } })', FN_LIEN % 'location.origin + location.pathname + location.search.replace(/[?&]connexion=1/, "")'))
