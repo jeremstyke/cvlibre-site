@@ -171,3 +171,7 @@ if os.path.exists("tools/en/letter_pairs.py"):
 if os.path.exists("tools/en/offres_pairs.py"):
     from offres_pairs import OFFRES
     build("assets/offres.js", "assets/en/offres.js", OFFRES)
+
+if os.path.exists("tools/en/cand_pairs.py"):
+    from cand_pairs import CAND
+    build("assets/candidatures.js", "assets/en/candidatures.js", CAND)

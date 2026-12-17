@@ -26,11 +26,11 @@ for a, b in [('content:"Aperçu"', 'content:"Preview"'), ('content:"‹ Aperçu"
 
 HEADER = f'''<div class="dm-site"><header class="top"><div class="wrap">
 {LOGO}<span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a></nav>
+<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
 </div></header></div>'''
 
 FOOTER = '''<div class="dm-site"><footer class="foot"><div class="wrap">
-<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a></nav>
+<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Application tracker</a></nav>
 <nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
 <p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
 </div></footer></div>
