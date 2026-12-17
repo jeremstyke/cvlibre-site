@@ -13,22 +13,36 @@
   var autre = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|Instagram|FBAN|FBAV|LinkedInApp|Snapchat|TikTok|Twitter|Line\//.test(ua);
   var safari = /Safari\//.test(ua) && !autre;
   var URL_APP = "https://apps.apple.com/fr/app/id" + APP_ID;
-  /* Encart dans les articles du blog (17 déc 2026), sur iPhone et iPad seulement, Safari compris */
+  /* 17 déc 2026 (Jeremy) : encart de l'appli comme sur Qui offre à qui (carte blanche, icône, bouton noir App Store),
+     sur iPhone et iPad seulement : accueil (sous les boutons), créateur de CV (sous l'intro), articles du blog (avant la FAQ). */
+  var IPAD = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var POMME = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>';
+  function carte(src, petit) {
+    var a = document.createElement("a"); a.className = "appli" + (petit ? " appli-p" : ""); a.href = URL_APP; a.rel = "noopener";
+    a.innerHTML = '<img src="/assets/appli-ios-192.png" alt="" width="56" height="56"><span class="ap-t"><b>Nouveau : l\'appli ' + (IPAD ? "iPad" : "iPhone") + '</b><span>CV et lettre gratuits, sans inscription</span></span><span class="ap-b">' + POMME + 'App Store</span>';
+    a.addEventListener("click", function () { stat("clic:" + src); });
+    stat("vu:" + src);
+    return a;
+  }
   function encart() {
-    if (!/^\/blog\/[^\/]+\/$/.test(location.pathname)) return;
-    var art = document.querySelector("article.prose"); if (!art || art.querySelector(".aios-enc")) return;
+    if (document.querySelector(".appli")) return;
     var st = document.createElement("style");
-    st.textContent = ".aios-enc{display:flex;align-items:center;gap:12px;margin:28px 0;padding:14px 16px;border:1px solid #dbe1ec;border-radius:14px;background:#f4f7fe}" +
-      ".aios-enc img{flex:none;width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}.aios-enc .t{flex:1;min-width:0;font-size:15px;line-height:1.35}" +
-      ".aios-enc .t b{display:block}.aios-enc a{flex:none;background:#1f4fd8;color:#fff!important;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px}";
+    st.textContent = ".appli{display:flex;align-items:center;gap:14px;margin:18px 0 0;max-width:560px;padding:12px 14px;border-radius:18px;background:#fff;color:#14213d;text-decoration:none;box-shadow:0 8px 26px rgba(15,27,61,.16);text-align:left}" +
+      ".appli img{flex:none;width:56px;height:56px;border-radius:13px;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}.appli .ap-t{flex:1;min-width:0;line-height:1.3}" +
+      ".appli .ap-t b{display:block;font-size:17px}.appli .ap-t span{display:block;font-size:14px;color:#4a5878}" +
+      ".appli .ap-b{flex:none;display:inline-flex;align-items:center;gap:5px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:9px 13px;border-radius:12px}" +
+      ".appli:hover .ap-b{background:#222}.appli-p{margin:26px 0;border:1.5px solid #d6deef;box-shadow:none}" +
+      "@media(max-width:480px){.appli{gap:10px;padding:10px 12px}.appli img{width:48px;height:48px;border-radius:11px}.appli .ap-t b{font-size:15px}.appli .ap-t span{font-size:13px}.appli .ap-b{padding:8px 10px;font-size:13px}}";
     document.head.appendChild(st);
-    var d = document.createElement("div"); d.className = "aios-enc";
-    d.innerHTML = '<img src="/assets/appli-ios-192.png" alt=""><div class="t"><b>Sur iPhone, faites votre CV dans l\'appli</b>CVLibre est aussi une appli gratuite, plus pratique sur téléphone.</div><a href="' + URL_APP + '">Installer</a>';
-    var h = null, hs = art.querySelectorAll("h2");
-    for (var i = 0; i < hs.length; i++) if (/questions fr/i.test(hs[i].textContent)) h = hs[i];
-    if (h) art.insertBefore(d, h); else art.appendChild(d);
-    stat("vu:encart");
-    d.querySelector("a").addEventListener("click", function () { stat("clic:encart"); });
+    var p = location.pathname, x;
+    if (p === "/") { x = document.querySelector(".hero .hero-cta"); if (x) x.parentNode.insertBefore(carte("accueil"), x.nextSibling); }
+    else if (p === "/creer-un-cv/") { x = document.querySelector(".cv-lead"); if (x) x.parentNode.insertBefore(carte("createur"), x.nextSibling); }
+    else if (/^\/blog\/[^\/]+\/$/.test(p)) {
+      var art = document.querySelector("article.prose"); if (!art) return;
+      var h = null, hs = art.querySelectorAll("h2");
+      for (var i = 0; i < hs.length; i++) if (/questions fr/i.test(hs[i].textContent)) h = hs[i];
+      var c = carte("encart", true); if (h) art.insertBefore(c, h); else art.appendChild(c);
+    }
   }
   function stat(x) { try { window.CVSTAT && window.CVSTAT("app_ios", x); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", encart); else encart();
