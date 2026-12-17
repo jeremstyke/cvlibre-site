@@ -11,8 +11,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-electricien (15 déc 2026)
 - [x] cv-plombier (15 déc 2026)
 - [x] cv-mecanicien-auto (15 déc 2026)
-- [ ] cv-agent-d-accueil
-- [ ] cv-secretaire-medicale
+- [x] cv-agent-d-accueil (17 déc 2026)
+- [x] cv-secretaire-medicale (17 déc 2026)
 - [ ] cv-comptable
 - [ ] cv-assistant-comptable
 - [ ] cv-hote-de-caisse
