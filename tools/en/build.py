@@ -118,6 +118,15 @@ BUILDER = [
     ('"Repartir de zéro"', '"Start over"'),
     ('"Ce fichier est trop volumineux pour être un CV CVLibre."', '"This file is too large to be a CVLibre resume."'),
     ('"Ce fichier n\'est pas un CV exporté depuis CVLibre."', '"This file is not a resume exported from CVLibre."'),
+    # format Letter américain (8,5 x 11 pouces = 215,9 x 279,4 mm) au lieu de l'A4
+    ('pg = 297 * 96 / 25.4', 'pg = 279.4 * 96 / 25.4'),
+    ('sheet.style.minHeight = (pages * 297 - 0.4) + "mm"', 'sheet.style.minHeight = (pages * 279.4 - 0.4) + "mm"'),
+    ('box.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1";', 'box.style.cssText = "position:fixed;left:-10000px;top:0;width:215.9mm;background:#fff;z-index:-1";'),
+    ('pageH = W * 297 / 210;', 'pageH = W * 279.4 / 215.9;'),
+    ('new J({ unit: "mm", format: "a4", compress: true }), k = 210 / W', 'new J({ unit: "mm", format: "letter", compress: true }), k = 215.9 / W'),
+    ('doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");', 'doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 215.9, 279.4, undefined, "FAST");'),
+    # aux États-Unis, CV sur une colonne par défaut (mieux lu par les logiciels de recrutement)
+    ('function EMPTY() { return { tpl: "moderne"', 'function EMPTY() { return { tpl: "classique"'),
     # l'IA répond en anglais américain (srv/ai.tsx : lang "en" + cc "US")
     ('payload.dev = DV; } catch (e) {}', 'payload.dev = DV; } catch (e) {}\n    payload.lang = "en"; payload.cc = "US";'),
 ]

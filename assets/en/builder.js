@@ -22,7 +22,7 @@
   };
 
   /* 11 déc 2026 (Jeremy) : le CV part vide, il se remplit avec ce que la personne écrit (plus de CV d'exemple pré-rempli) */
-  function EMPTY() { return { tpl: "moderne", accent: CVR.sample.accent, photo: "", name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", exp: [clone(LISTS.exp.blank)], edu: [clone(LISTS.edu.blank)], skills: "", langs: [clone(LISTS.langs.blank)], hobbies: "" }; }
+  function EMPTY() { return { tpl: "classique", accent: CVR.sample.accent, photo: "", name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", exp: [clone(LISTS.exp.blank)], edu: [clone(LISTS.edu.blank)], skills: "", langs: [clone(LISTS.langs.blank)], hobbies: "" }; }
   var S = load(), saveT = 0;
   function load() {
     try {
@@ -92,10 +92,10 @@
     var k = w / sw;
     var cvEl = sheet.querySelector(".cv"); sheet.style.minHeight = ""; if (cvEl) cvEl.style.minHeight = "0px"; /* 11 déc 2026 : mesure sans le min-height hérité (comptait 2 pages pour un CV court) */
     /* à l'impression les marges haut et bas se répètent sur chaque page : on en tient compte */
-    var cs = getComputedStyle(sheet), mv = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0), pg = 297 * 96 / 25.4;
+    var cs = getComputedStyle(sheet), mv = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0), pg = 279.4 * 96 / 25.4;
     var pages = Math.max(1, Math.ceil((sheet.offsetHeight - 3 - mv) / Math.max(pg - mv, pg / 2)));
     /* la feuille remplit un nombre entier de pages : fonds et cadres vont jusqu'en bas de la dernière page */
-    if (pages > 1) sheet.style.minHeight = (pages * 297 - 0.4) + "mm"; if (cvEl) cvEl.style.minHeight = Math.floor(pages * (pg - mv) - 4) + "px"; /* 11 déc 2026 : la colonne ne déborde plus des marges (évitait une page blanche en plus) */
+    if (pages > 1) sheet.style.minHeight = (pages * 279.4 - 0.4) + "mm"; if (cvEl) cvEl.style.minHeight = Math.floor(pages * (pg - mv) - 4) + "px"; /* 11 déc 2026 : la colonne ne déborde plus des marges (évitait une page blanche en plus) */
     sheet.style.transform = "scale(" + k + ")";
     pbox.style.height = Math.ceil(sheet.offsetHeight * k) + "px";
     if (pages > 1) { warn.hidden = false; warn.textContent = "Your resume is " + pages + " pages long. For most US jobs, one page is best: shorten the descriptions or keep your most recent jobs."; }
@@ -267,15 +267,15 @@
     btn.disabled = true; btn.textContent = "Creating PDF...";
     paint();
     var box = document.createElement("div");
-    box.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1";
+    box.style.cssText = "position:fixed;left:-10000px;top:0;width:215.9mm;background:#fff;z-index:-1";
     var cl = sheet.cloneNode(true); cl.removeAttribute("id"); cl.style.transform = "none"; cl.style.margin = "0";
     box.appendChild(cl); document.body.appendChild(box);
     function done() { box.remove(); btn.disabled = false; btn.textContent = lab; }
     return getLibs().then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () {
-      var W = cl.offsetWidth, H = cl.offsetHeight, pageH = W * 297 / 210;
+      var W = cl.offsetWidth, H = cl.offsetHeight, pageH = W * 279.4 / 215.9;
       var pages = Math.max(1, Math.ceil((H - 4) / pageH));
       return window.html2canvas(cl, { scale: 2.5, backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: W }).then(function (cv) {
-        var J = window.jspdf.jsPDF, doc = new J({ unit: "mm", format: "a4", compress: true }), k = 210 / W, ratio = cv.width / W;
+        var J = window.jspdf.jsPDF, doc = new J({ unit: "mm", format: "letter", compress: true }), k = 215.9 / W, ratio = cv.width / W;
         var br = cl.getBoundingClientRect();
         /* texte invisible, mot par mot, à sa place */
         var words = [], walker = document.createTreeWalker(cl, NodeFilter.SHOW_TEXT), node;
@@ -296,7 +296,7 @@
           c.width = cv.width; c.height = Math.round(pageH * ratio);
           var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
           g.drawImage(cv, 0, Math.round(p * pageH * ratio), cv.width, Math.round(sh * ratio), 0, 0, cv.width, Math.round(sh * ratio));
-          doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");
+          doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 215.9, 279.4, undefined, "FAST");
           words.forEach(function (w) {
             if (w.y < p * pageH || w.y >= (p + 1) * pageH) return;
             var fs = w.h * k * 0.75 / 0.3528; /* hauteur de ligne -> taille en points */

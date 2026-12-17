@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US">
 <head>
-<meta charset="utf-8"><script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script><script src="/assets/en/consent.js?v=20261218a" defer></script>
+<meta charset="utf-8"><script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script><script src="/assets/en/consent.js?v=20261218b" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Resume Builder, Download as PDF | CVLibre</title>
 <meta name="description" content="Make your resume for free online: live preview, free templates, 16 colors, PDF download with no watermark and no sign-up. AI can import your old resume or tailor it to a job.">
@@ -26,9 +26,10 @@
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/dm-site.css?v=1">
 <link rel="stylesheet" href="/assets/cv.css?v=20261210z">
+<link rel="stylesheet" href="/assets/en/us-letter.css?v=20261218b">
 <style>
 @media print {
-  @page { size: A4; margin: 0; }
+  @page { size: letter; margin: 0; }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .skip, .top, .foot, .app-bar, .panel, .mobile-tabs, .notice, .help, .pass-dlg, .cv-crumbs, .cv-h1, .cv-lead, #cv-today, .free-note, .disclaimer, .tool-guide, .pv-hide, .pv-tab { display: none !important; }
@@ -38,7 +39,7 @@
   body .panel { display: none !important; }
   .preview-outer { border: 0; padding: 0; background: #fff; border-radius: 0; overflow: visible; }
   .preview-box { height: auto !important; }
-  .preview-box .sheet { transform: none !important; position: relative !important; min-height: 296mm; }
+  .preview-box .sheet { transform: none !important; position: relative !important; min-height: 278.4mm; }
 }
 #cty,.mode-sw,.ai-budget{display:none!important}
 @media screen and (max-width:960px){.app-bar-in>.grp[aria-label="Formatting"]{order:2}.app-bar-in>.grp[aria-label="Color"]{order:4;width:100%}}
@@ -51,7 +52,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="dm-site"><header class="top"><div class="wrap">
 <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2.5" width="20" height="26" rx="2.5" fill="#fff" stroke="#172033" stroke-width="1.6"/><circle cx="11.2" cy="9.5" r="2.6" fill="#E8C77A" stroke="#172033" stroke-width="1.3"/><path d="M15.5 8.3h6M15.5 11h4.2M9 16h12M9 19.2h12M9 22.4h8" stroke="#172033" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.4" cy="24.2" r="6" fill="#17784A" stroke="#fff" stroke-width="1.6"/><path d="M21.8 24.3l1.9 1.9 3.4-3.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
+<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
 </div></header></div>
 
 <div class="app-bar" role="region" aria-label="Resume settings">
@@ -119,14 +120,6 @@
       <details class="fs" open>
         <summary>1. Contact details</summary>
         <div class="fs-body">
-          <div class="fld"><span class="lab">Photo (optional)</span>
-            <div class="photo-row">
-              <div class="photo-prev" id="photo-prev" aria-hidden="true"></div>
-              <input type="file" id="photo-file" accept="image/*" aria-label="Choose a photo" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><label for="photo-file" class="btn btn-ghost btn-sm" style="cursor:pointer">Add a photo</label>
-              <button type="button" class="link-btn" id="photo-del" hidden>Remove photo</button>
-            </div>
-            <span class="hint">In the US, most resumes have no photo. Leave it out unless the job asks for one.</span>
-          </div>
           <div class="fld"><label for="f-name">Full name</label><input id="f-name" data-k="name" autocomplete="name" placeholder="E.g. Jordan Taylor"></div>
           <p class="hint" id="name-lock" hidden></p>
           <div class="fld"><label for="f-title">Job title you want</label><input id="f-title" data-k="title" placeholder="E.g. Cashier, Accountant, Forklift Operator"></div>
@@ -174,6 +167,19 @@
         <summary>7. Interests (optional)</summary>
         <div class="fs-body">
           <div class="fld"><label for="f-hobbies">Your interests</label><textarea id="f-hobbies" data-k="hobbies" placeholder="E.g. Soccer, cooking, volunteering" style="min-height:70px"></textarea></div>
+        </div>
+      </details>
+      <details class="fs">
+        <summary>8. Photo (not recommended in the US)</summary>
+        <div class="fs-body">
+          <p class="hint" style="margin-top:0">Most US employers prefer resumes without a photo, to avoid bias in hiring. Only add one if the job posting asks for it (acting or modeling, for example).</p>
+          <div class="fld">
+            <div class="photo-row">
+              <div class="photo-prev" id="photo-prev" aria-hidden="true"></div>
+              <input type="file" id="photo-file" accept="image/*" aria-label="Choose a photo" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><label for="photo-file" class="btn btn-ghost btn-sm" style="cursor:pointer">Add a photo</label>
+              <button type="button" class="link-btn" id="photo-del" hidden>Remove photo</button>
+            </div>
+          </div>
         </div>
       </details>
     </div>
@@ -238,13 +244,13 @@
 </dialog>
 
 <div class="dm-site"><footer class="foot"><div class="wrap">
-<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Application tracker</a></nav>
+<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Resume examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Application tracker</a></nav>
 <nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
 <p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
 </div></footer></div>
 <script src="/assets/stats.js?v=20261218" defer></script>
-<script src="/assets/en/render.js?v=20261218a"></script>
-<script src="/assets/en/builder.js?v=20261218a"></script>
+<script src="/assets/en/render.js?v=20261218b"></script>
+<script src="/assets/en/builder.js?v=20261218b"></script>
 <style>.panel,.panel .fld,.panel .fs-body{min-width:0;max-width:100%}.panel .hint{overflow-wrap:anywhere}.avis-dlg{max-width:440px}.avis-in{padding:22px}.avis-in h2{margin:0 0 6px;font-size:1.3rem}.avis-in p{margin:0 0 12px;color:var(--ink-2)}.avis-in p.avis-priv{font-size:.9rem;margin:12px 0 0}.avis-stars{display:flex;gap:6px;margin:0 0 14px}.avis-stars button{font-size:2.2rem;line-height:1;background:none;border:0;color:#cfd6e2;cursor:pointer;padding:2px}.avis-stars button.on{color:#f5b400}.avis-in label{display:block;font-weight:700;margin:0 0 6px}.avis-in textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--rule);border-radius:10px}.avis-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.cv-crumbs{font-size:15px;color:var(--ink-2);margin:16px 0 6px}.cv-crumbs a{color:var(--ink-2)}.cv-h1{font-family:var(--head);font-size:2rem;line-height:1.15;margin:4px 0 8px}.cv-lead{font-size:1.1rem;color:var(--ink-2);margin:0 0 14px}
 @media screen and (max-width:960px){body[data-tab="edit"] .preview-col{display:block!important;position:fixed;top:auto!important;right:8px;bottom:92px;width:84px;height:136px;z-index:45;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(23,32,51,.28);overflow:hidden;cursor:pointer}
 body[data-tab="edit"] .preview-col>*:not(.preview-outer){display:none!important}body[data-tab="edit"] .preview-outer{padding:0!important;border:0!important;border-radius:0!important;max-height:114px;overflow:hidden}

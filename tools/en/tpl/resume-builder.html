@@ -1,9 +1,10 @@
 /en/resume-builder/|Free Resume Builder, Download as PDF | CVLibre|Make your resume for free online: live preview, free templates, 16 colors, PDF download with no watermark and no sign-up. AI can import your old resume or tailor it to a job.|/creer-un-cv/
 {{HEAD}}
 <link rel="stylesheet" href="/assets/cv.css?v=20261210z">
+<link rel="stylesheet" href="/assets/en/us-letter.css?v={{V}}">
 <style>
 @media print {
-  @page { size: A4; margin: 0; }
+  @page { size: letter; margin: 0; }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .skip, .top, .foot, .app-bar, .panel, .mobile-tabs, .notice, .help, .pass-dlg, .cv-crumbs, .cv-h1, .cv-lead, #cv-today, .free-note, .disclaimer, .tool-guide, .pv-hide, .pv-tab { display: none !important; }
@@ -13,7 +14,7 @@
   body .panel { display: none !important; }
   .preview-outer { border: 0; padding: 0; background: #fff; border-radius: 0; overflow: visible; }
   .preview-box { height: auto !important; }
-  .preview-box .sheet { transform: none !important; position: relative !important; min-height: 296mm; }
+  .preview-box .sheet { transform: none !important; position: relative !important; min-height: 278.4mm; }
 }
 #cty,.mode-sw,.ai-budget{display:none!important}
 @media screen and (max-width:960px){.app-bar-in>.grp[aria-label="Formatting"]{order:2}.app-bar-in>.grp[aria-label="Color"]{order:4;width:100%}}
@@ -91,14 +92,6 @@
       <details class="fs" open>
         <summary>1. Contact details</summary>
         <div class="fs-body">
-          <div class="fld"><span class="lab">Photo (optional)</span>
-            <div class="photo-row">
-              <div class="photo-prev" id="photo-prev" aria-hidden="true"></div>
-              <input type="file" id="photo-file" accept="image/*" aria-label="Choose a photo" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><label for="photo-file" class="btn btn-ghost btn-sm" style="cursor:pointer">Add a photo</label>
-              <button type="button" class="link-btn" id="photo-del" hidden>Remove photo</button>
-            </div>
-            <span class="hint">In the US, most resumes have no photo. Leave it out unless the job asks for one.</span>
-          </div>
           <div class="fld"><label for="f-name">Full name</label><input id="f-name" data-k="name" autocomplete="name" placeholder="E.g. Jordan Taylor"></div>
           <p class="hint" id="name-lock" hidden></p>
           <div class="fld"><label for="f-title">Job title you want</label><input id="f-title" data-k="title" placeholder="E.g. Cashier, Accountant, Forklift Operator"></div>
@@ -146,6 +139,19 @@
         <summary>7. Interests (optional)</summary>
         <div class="fs-body">
           <div class="fld"><label for="f-hobbies">Your interests</label><textarea id="f-hobbies" data-k="hobbies" placeholder="E.g. Soccer, cooking, volunteering" style="min-height:70px"></textarea></div>
+        </div>
+      </details>
+      <details class="fs">
+        <summary>8. Photo (not recommended in the US)</summary>
+        <div class="fs-body">
+          <p class="hint" style="margin-top:0">Most US employers prefer resumes without a photo, to avoid bias in hiring. Only add one if the job posting asks for it (acting or modeling, for example).</p>
+          <div class="fld">
+            <div class="photo-row">
+              <div class="photo-prev" id="photo-prev" aria-hidden="true"></div>
+              <input type="file" id="photo-file" accept="image/*" aria-label="Choose a photo" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><label for="photo-file" class="btn btn-ghost btn-sm" style="cursor:pointer">Add a photo</label>
+              <button type="button" class="link-btn" id="photo-del" hidden>Remove photo</button>
+            </div>
+          </div>
         </div>
       </details>
     </div>

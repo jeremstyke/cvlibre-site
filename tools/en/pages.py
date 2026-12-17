@@ -1,12 +1,12 @@
 # Pages anglaises de cvlibre.com/en/ (18 déc 2026, Jeremy).
 # Chaque page est un modèle dans tools/en/tpl/*.html. Première ligne : chemin|titre|description|page française équivalente
 # Repères remplacés : {{HEAD}} {{HEADER}} {{FOOTER}} {{FMT}} {{TAIL}} {{V}}
-#   python3 tools/en/build.py && python3 tools/en/pages.py
+#   python3 tools/en/build.py && python3 tools/en/pages.py && python3 tools/en/examples.py
 import os, re, glob, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
-V = "20261218a"
+V = "20261218b"
 
 src = open("creer-un-cv/index.html", encoding="utf-8").read()
 LOGO = src[src.index('<a class="logo"'):src.index("<span>CVLibre<small>")]
@@ -26,11 +26,11 @@ for a, b in [('content:"Aperçu"', 'content:"Preview"'), ('content:"‹ Aperçu"
 
 HEADER = f'''<div class="dm-site"><header class="top"><div class="wrap">
 {LOGO}<span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
+<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
 </div></header></div>'''
 
 FOOTER = '''<div class="dm-site"><footer class="foot"><div class="wrap">
-<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Application tracker</a></nav>
+<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Resume examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Application tracker</a></nav>
 <nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
 <p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
 </div></footer></div>

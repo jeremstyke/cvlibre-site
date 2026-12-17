@@ -1,0 +1,9 @@
+/* Version anglaise (US) : feuille au format Letter (8,5 x 11 pouces) au lieu de l'A4. Chargé après cv.css et letter.css. */
+.sheet { width: 215.9mm; min-height: 279.4mm; }
+.sheet .cv { min-height: 279.4mm; }
+.lt-sheet { width: 816px; min-height: 1056px; }
+@media print {
+  @page { size: letter; margin: 0; }
+  .preview-box .sheet { min-height: 278.4mm !important; }
+  .lt-sheet { min-height: 278.4mm !important; }
+}

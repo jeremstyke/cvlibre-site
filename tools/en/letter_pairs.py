@@ -1,6 +1,8 @@
 # Traduction de assets/letter.js vers assets/en/letter.js (lettre de motivation américaine). Utilisé par tools/en/build.py.
 COMPOSE_FR_START = "  function sent(t) {"
 LETTER = [
+    ('var w = box.clientWidth || 360, k = Math.min(1, w / 794);', 'var w = box.clientWidth || 360, k = Math.min(1, w / 816);'),
+    ('Math.max(sheet.offsetHeight, 1123)', 'Math.max(sheet.offsetHeight, 1056)'),
     ("/* Lettre de motivation : modèle à remplir (sans IA depuis le 11 déc 2026), aperçu A4, PDF, enregistrement dans le compte. */", "/* English (US) copy, made by tools/en/build.py from assets/letter.js. Do not edit by hand. */"),
     ('KEY = "cvlibre.letter", IDK = "cvlibre.letterid"', 'KEY = "cvlibre.en.letter", IDK = "cvlibre.en.letterid"'),
     ('setTimeout(function () { var m = $("#lt-msg"); if (m) m.textContent = "L\'offre « " + S.job + " » est déjà remplie. Décrivez votre expérience et ce qui vous attire dans l\'entreprise, puis cliquez sur Préparer ma lettre."',

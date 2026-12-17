@@ -51,8 +51,8 @@
     fit();
   }
   function fit() {
-    var w = box.clientWidth || 360, k = Math.min(1, w / 794);
-    sheet.style.transform = "scale(" + k + ")"; box.style.height = Math.ceil(Math.max(sheet.offsetHeight, 1123) * k) + "px";
+    var w = box.clientWidth || 360, k = Math.min(1, w / 816);
+    sheet.style.transform = "scale(" + k + ")"; box.style.height = Math.ceil(Math.max(sheet.offsetHeight, 1056) * k) + "px";
   }
   window.addEventListener("resize", fit);
   window.addEventListener("beforeprint", function () { sheet.style.transform = "none"; box.style.height = "auto"; });
