@@ -39,10 +39,17 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="dm-site"><header class="top"><div class="wrap">
-<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2.5" width="20" height="26" rx="2.5" fill="#fff" stroke="#172033" stroke-width="1.6"/><circle cx="11.2" cy="9.5" r="2.6" fill="#E8C77A" stroke="#172033" stroke-width="1.3"/><path d="M15.5 8.3h6M15.5 11h4.2M9 16h12M9 19.2h12M9 22.4h8" stroke="#172033" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.4" cy="24.2" r="6" fill="#17784A" stroke="#fff" stroke-width="1.6"/><path d="M21.8 24.3l1.9 1.9 3.4-3.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a></nav>
-</div></header></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/en/" aria-label="CVLibre, home"><img class="b0" src="/assets/logo-mark.png" width="75" height="32" alt=""><span class="b1">CV</span><span class="b2">Libre</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/en/cover-letter/">Cover letter</a>
+      <a href="/en/jobs/">Jobs</a>
+      <a href="/en/#questions">FAQ</a>
+      <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
   <section class="hero">
     <div class="wrap hero-in">
@@ -54,6 +61,7 @@
           <a class="btn" href="/en/resume-builder/">Build my resume for free</a>
           <a class="btn btn-ghost" href="/en/cover-letter/">Write my cover letter</a>
         </div>
+        <p class="hero-plus"><a href="/en/jobs/">💼 Job openings near you</a><a href="/en/resume-builder/#tailor">🎯 Tailor your resume to a job</a></p>
         <p class="hero-note"><strong>Free, for real:</strong> no sign-up, no subscription, no credit card. And no CVLibre logo or watermark on your resume.</p>
       </div>
       <div class="hero-shot"><div class="shot-frame" id="shot" aria-label="Sample resume made with CVLibre" role="img"><div class="sheet-scale"><div class="sheet t-moderne" id="shot-sheet"></div></div></div></div>
@@ -133,11 +141,21 @@
     </div>
   </section>
 </main>
-<div class="dm-site"><footer class="foot"><div class="wrap">
-<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a></nav>
-<nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
-<p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
-</div></footer></div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand"><strong>CVLibre</strong> is 100% free, paid for by ads.</p>
+    <nav aria-label="Site">
+      <a class="foot-lm" href="/en/cover-letter/">Cover letter</a>
+      <a href="/en/jobs/">Jobs</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/terms/">Terms</a>
+      <a href="mailto:contact@cvlibre.com">Contact</a>
+      <a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a>
+      <a href="/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+    <div class="foot-social"><a href="https://www.trustpilot.com/review/cvlibre.com" rel="noopener" target="_blank"><span class="tp" aria-hidden="true">★</span>Review us on Trustpilot</a></div>
+  </div>
+</footer>
 <script src="/assets/stats.js?v=20261218" defer></script>
 <script src="/assets/en/render.js?v=20261218a"></script>
 <script>
