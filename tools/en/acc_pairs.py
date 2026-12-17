@@ -7,7 +7,6 @@ COMMON_ACC = [
     ('say("Connexion Google impossible. Essayez avec votre e-mail.", true);', 'say("Google sign-in failed. Try with your email.", true);'),
     ('say("Saisissez une adresse email valide.", true);', 'say("Enter a valid email address.", true);'),
     ('say("Envoi en cours...");', 'say("Sending...");'),
-    ('say(r.error ? "Envoi impossible. Réessayez dans un instant." : "Un lien de connexion vient de vous être envoyé. Ouvrez-le sur cet appareil.", !!r.error);', 'say(r.error ? "Could not send. Try again in a moment." : "We just sent you a sign-in link. Open it on this device.", !!r.error);'),
     (OPTIN_FR, OPTIN_EN),
     ('body: JSON.stringify({ action: "optin", optin: true, source: "site" })', 'body: JSON.stringify({ action: "optin", optin: true, source: "site_en", lang: "en" })'),
 ]
@@ -73,7 +72,8 @@ SPACE = [
     ('/* Retour de Stripe : le pass est créé quelques secondes après le paiement. */', ''),
 ]
 
-# 18 déc 2026 : le lien de connexion anglais part de cvlibre-mails (e-mail en anglais, même design que les autres e-mails CVLibre)
-FN_LIEN = 'fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-mails", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "lien", lang: "en", email: m, redirect: %s }) }).then(function (x) { return x.json().then(function (j) { return { error: j.ok ? null : j }; }); }, function () { return { error: "net" }; })'
-ACCOUNT.append(('sb.auth.signInWithOtp({ email: m, options: { data: { lang: LANG }, emailRedirectTo: location.origin + location.pathname } })', FN_LIEN % 'location.origin + location.pathname'))
-AUTH.append(('sb.auth.signInWithOtp({ email: m, options: { data: { lang: LANG }, emailRedirectTo: location.origin + location.pathname + location.search.replace(/[?&]connexion=1/, "") } })', FN_LIEN % 'location.origin + location.pathname + location.search.replace(/[?&]connexion=1/, "")'))
+
+# 18 déc 2026 (Jeremy) : connexion par code à 6 chiffres comme l'appli (fonction cvlibre-code, e-mail en anglais), voir assets/en/code.js
+_SAY = 'say(r.error ? "Envoi impossible. Réessayez dans un instant." : "Un lien de connexion vient de vous être envoyé. Ouvrez-le sur cet appareil.", !!r.error);'
+ACCOUNT.insert(0, ('sb.auth.signInWithOtp({ email: m, options: { data: { lang: LANG }, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {\n      ' + _SAY + '\n    });', 'window.CVCODE(sb, m, say);'))
+AUTH.insert(1, ('sb.auth.signInWithOtp({ email: m, options: { data: { lang: LANG }, emailRedirectTo: location.origin + location.pathname + location.search.replace(/[?&]connexion=1/, "") } }).then(function (r) {\n      ' + _SAY + '\n    });', 'window.CVCODE(sb, m, say);'))

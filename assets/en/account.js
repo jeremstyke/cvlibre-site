@@ -119,9 +119,7 @@
     var m = $("#acc-email").value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { say("Enter a valid email address.", true); return; }
     say("Sending...");
-    fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-mails", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "lien", lang: "en", email: m, redirect: location.origin + location.pathname }) }).then(function (x) { return x.json().then(function (j) { return { error: j.ok ? null : j }; }); }, function () { return { error: "net" }; }).then(function (r) {
-      say(r.error ? "Could not send. Try again in a moment." : "We just sent you a sign-in link. Open it on this device.", !!r.error);
-    });
+    window.CVCODE(sb, m, say);
   });
   $("#acc-save").addEventListener("click", function () { saveCv(false); });
   $("#acc-new").addEventListener("click", function () { saveCv(true); });

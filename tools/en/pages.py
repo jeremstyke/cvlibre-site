@@ -6,7 +6,7 @@ import os, re, glob, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
-V = "20261218c"
+V = "20261218d"
 
 src = open("creer-un-cv/index.html", encoding="utf-8").read()
 LOGO = src[src.index('<a class="logo"'):src.index("<span>CVLibre<small>")]
@@ -41,7 +41,7 @@ ACC_OUT = '''<div id="acc-out">
     <h2 id="acc-title">Create my free account</h2>
     <ul class="acc-perks" id="acc-intro">
       <li>Keep your documents and find them on all your devices</li>
-      <li>Free, no password: an email address is enough</li>
+      <li>Free, no password: we email you a 6-digit code</li>
       <li>Already signed up? Sign in the same way</li>
     </ul>
     <div id="acc-step1">
@@ -51,8 +51,14 @@ ACC_OUT = '''<div id="acc-out">
     <div id="acc-step2" hidden>
       <label for="acc-email" class="acc-lab">Email address</label>
       <input type="email" id="acc-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
-      <button type="button" class="btn acc-big" id="acc-mail-go">Email me a sign-in link</button>
+      <button type="button" class="btn acc-big" id="acc-mail-go">Email me a code</button>
       <button type="button" class="link-btn" id="acc-back">Back</button>
+    </div>
+    <div id="acc-step3" hidden>
+      <label for="acc-code" class="acc-lab">6-digit code</label>
+      <input type="text" id="acc-code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" placeholder="123456" style="font-size:22px;letter-spacing:6px;text-align:center">
+      <button type="button" class="btn acc-big" id="acc-code-go">Sign in</button>
+      <button type="button" class="link-btn" id="acc-code-back">Use another email</button>
     </div>
     <p class="acc-legal">By continuing, you accept the <a href="/en/terms/">terms of use</a> and the <a href="/en/privacy/">privacy policy</a>.</p>'''
 ACC_DLG = '''<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
@@ -62,6 +68,7 @@ ACC_DLG = '''<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
   </div>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/en/code.js?v=''' + V + '''"></script>
 <script src="/assets/en/auth.js?v=''' + V + '''"></script>'''
 
 # 18 déc 2026 : comme en français, en-tête clair (logo à ailes) sur toutes les pages sauf le créateur de CV et la lettre
