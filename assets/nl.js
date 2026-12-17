@@ -19,7 +19,7 @@
 
   function carte(src, titre) {
     var d = document.createElement("div"); d.className = "cvnl";
-    d.innerHTML = '<b class="t">' + titre + '</b><p>Des conseils pour votre CV et vos candidatures, et des offres d\'emploi pour votre métier. Un e-mail par semaine au plus, gratuit.</p>' +
+    d.innerHTML = '<b class="t">' + titre + '</b><p>Des conseils pour votre CV et vos candidatures, et des offres d\'emploi pour votre métier. Deux e-mails par mois au plus, gratuit.</p>' +
       '<form novalidate><input type="email" name="e" inputmode="email" autocomplete="email" placeholder="votre@email.fr" aria-label="Votre e-mail" required>' +
       '<input type="text" name="m" autocomplete="organization-title" placeholder="Votre métier (facultatif)" aria-label="Votre métier"><button type="submit">Je m\'inscris</button></form>' +
       '<p class="m" role="status" hidden></p><small>Désinscription en un clic dans chaque e-mail. Voir notre <a href="/confidentialite/">politique de confidentialité</a>.</small>';
