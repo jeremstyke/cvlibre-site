@@ -1,5 +1,5 @@
 # Pages « CV [métier] » à publier sur CVLibre (blog/cv-<métier>/)
-Décision de Jeremy (10 déc 2026) : plein de pages CV par métier. 2 par jour, du lundi au samedi.
+Décision de Jeremy (10 déc 2026) : plein de pages CV par métier. 17 déc 2026 : 4 par jour (2 à 9h31, 2 à 14h31), du lundi au samedi.
 Prendre les 2 premiers « - [ ] », publier selon tools/i18n/BLOG.md (section « Article français », modèle blog/cv-serveur/index.html),
 puis cocher « - [x] » avec la date. 900 mots minimum, exemple de profil, missions, compétences, erreurs, accroche de lettre, FAQ.
 Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Ajouter la page dans la liste « Des exemples de CV par métier » de l'accueil si elle a moins de 30 liens.
