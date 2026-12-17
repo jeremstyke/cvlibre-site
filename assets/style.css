@@ -100,7 +100,7 @@ a:hover { color: var(--blue-dark); }
 .foot .foot-ai { order: 3; flex-basis: 100%; font-size: .85rem; line-height: 1.5; max-width: 70ch; }
 
 /* créateur de CV */
-.app-bar { background: var(--sheet); border-bottom: 1px solid var(--rule); position: sticky; top: 62px; z-index: 15; }
+.app-bar { background: var(--sheet); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 15; }
 .app-bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 10px; padding-bottom: 10px; }
 .grp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .grp > span { font-weight: 700; font-size: .9rem; color: var(--ink-2); }
