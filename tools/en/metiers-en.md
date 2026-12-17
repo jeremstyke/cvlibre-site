@@ -1,0 +1,42 @@
+# Métiers à publier en anglais (exemples de CV US), un par passage
+
+- [x] cashier (18 déc 2026)
+- [x] server (18 déc 2026)
+- [x] customer-service-representative (18 déc 2026)
+- [x] warehouse-associate (18 déc 2026)
+- [x] retail-sales-associate (18 déc 2026)
+- [x] cna (18 déc 2026)
+- [ ] registered-nurse
+- [ ] truck-driver
+- [ ] receptionist
+- [ ] administrative-assistant
+- [ ] teacher
+- [ ] medical-assistant
+- [ ] barista
+- [ ] cook
+- [ ] delivery-driver
+- [ ] security-guard
+- [ ] janitor
+- [ ] caregiver
+- [ ] bank-teller
+- [ ] data-entry-clerk
+- [ ] forklift-operator
+- [ ] electrician
+- [ ] plumber
+- [ ] accountant
+- [ ] bookkeeper
+- [ ] sales-representative
+- [ ] project-manager
+- [ ] software-engineer
+- [ ] dental-assistant
+- [ ] pharmacy-technician
+- [ ] teacher-assistant
+- [ ] host-hostess
+- [ ] bartender
+- [ ] housekeeper
+- [ ] construction-laborer
+- [ ] mechanic
+- [ ] hvac-technician
+- [ ] welder
+- [ ] office-manager
+- [ ] marketing-coordinator
