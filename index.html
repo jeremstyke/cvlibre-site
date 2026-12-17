@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cvlibre.com/assets/og.png?v=2">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261217a">
+<link rel="stylesheet" href="/assets/style.css?v=20261217p">
 <link rel="stylesheet" href="/assets/cv.css?v=20261113b">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -45,6 +45,8 @@
     <a class="brand" href="/" aria-label="CVLibre, accueil"><img class="b0" src="/assets/logo-mark.png" width="75" height="32" alt=""><span class="b1">CV</span><span class="b2">Libre</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="/lettre-de-motivation/">Lettre de motivation</a>
+      <a href="/offres-emploi/">Offres d'emploi</a>
+      <a href="/candidatures/">Mes candidatures</a>
       <a href="/blog/">Conseils</a>
       <a href="/#questions">Questions fréquentes</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/creer-un-cv/?connexion=1" rel="nofollow">Se connecter</a>
@@ -65,6 +67,7 @@
           <a class="btn" href="/creer-un-cv/">Créer mon CV gratuitement</a>
           <a class="btn btn-ghost" href="/lettre-de-motivation/">Écrire ma lettre de motivation</a>
         </div>
+        <p class="hero-plus"><a href="/offres-emploi/">💼 Offres d'emploi près de chez vous</a><a href="/candidatures/">🔔 Suivi de candidatures</a></p>
         <p class="hero-note"><strong>Gratuit, vraiment :</strong> pas d'inscription, pas d'abonnement, pas de carte bancaire. Et aucune mention CVLibre sur votre CV.</p>
         <p class="hero-note" id="cv-total" hidden>📄 Déjà <strong id="cv-total-n"></strong> CV téléchargés sur CVLibre.</p>
         <script>/* 15 déc 2026 (Jeremy) : compteur réel des CV téléchargés, affiché seulement à partir de 500 */(function(){try{fetch("https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/cv_total",{method:"POST",headers:{"apikey":"sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(typeof n==="number"&&n>=500){document.getElementById("cv-total-n").textContent=n.toLocaleString("fr-FR");document.getElementById("cv-total").hidden=false}}).catch(function(){})}catch(e){}})();</script>
@@ -85,6 +88,18 @@
         <a class="gal-card" href="/creer-un-cv/?modele=chrono" data-tpl="chrono"><span class="gal-thumb"></span><span class="gal-name">Chronologie</span></a>
       </div>
       <p><a class="btn btn-ghost" href="/creer-un-cv/?modeles=1">Voir les 4 modèles</a></p>
+    </div>
+  </section>
+
+  <section class="section apres" id="apres">
+    <div class="wrap">
+      <h2>Et après le CV ? Trouvez un emploi</h2>
+      <p class="lead-s">CVLibre vous accompagne jusqu'à l'entretien, toujours gratuitement et sans inscription.</p>
+      <div class="apres-g">
+        <a class="apres-c" href="/offres-emploi/"><span class="ic">💼</span><b>Offres d'emploi près de chez vous</b><span>Cherchez par métier et par ville, ou touchez « Autour de moi ». Le métier et la ville de votre CV sont déjà remplis.</span><em>Voir les offres</em></a>
+        <a class="apres-c" href="/lettre-de-motivation/"><span class="ic">✉️</span><b>Une lettre pour chaque offre</b><span>Le poste et l'entreprise sont repris de l'offre, vos coordonnées de votre CV. Il ne reste qu'à ajouter vos atouts.</span><em>Écrire ma lettre</em></a>
+        <a class="apres-c" href="/candidatures/"><span class="ic">🔔</span><b>Suivi de candidatures</b><span>Notez chaque envoi, suivez où vous en êtes, et CVLibre vous rappelle quand relancer.</span><em>Suivre mes candidatures</em></a>
+      </div>
     </div>
   </section>
 
