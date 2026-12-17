@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CVLibre</title></head>
+<body style="font-family:Arial,sans-serif;text-align:center;padding:40px;color:#14213d"><p>Un instant...</p><p><a id="l" href="/">Continuer</a></p>
+<script>
+/* 17 déc 2026 (Jeremy) : compte les clics des e-mails (newsletter), puis redirige. ?c=campagne&l=lien&u=adresse. Destinations autorisées seulement. */
+(function(){
+  var q=new URLSearchParams(location.search), u=q.get('u')||'/', c=(q.get('c')||'nl').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,14), l=(q.get('l')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,60);
+  var ok=/^https:\/\/(cvlibre\.com|apps\.apple\.com|jobviewtrack\.com|labonnealternance\.apprentissage\.beta\.gouv\.fr|www\.careerjet\.fr)(\/|$)/.test(u);
+  if(!ok) u='/';
+  document.getElementById('l').href=u;
+  var fini=false; function go(){ if(fini) return; fini=true; location.replace(u); }
+  try{ fetch('https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/track',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:'sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr'},
+    body:JSON.stringify({p:'/go/',e:'nl_clic',r:'nl:'+c,d:window.innerWidth<700?'mobile':'desktop',x:l||null})}).then(go,go);}catch(e){}
+  setTimeout(go,700);
+})();
+</script></body></html>
