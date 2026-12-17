@@ -1,0 +1,46 @@
+/en/jobs/|Job Openings Near You, Free Job Search | CVLibre|Search US job openings by job title and city. For each job, CVLibre helps you tailor your resume and write your cover letter, for free.|/offres-emploi/
+{{HEAD}}
+<link rel="stylesheet" href="/assets/letter.css?v=20261113b">
+<link rel="stylesheet" href="/assets/offres.css?v=20261113c">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main" class="wrap jb">
+  <h1>Job openings near you</h1>
+  <p class="lead">Search by job title and city. For each job, CVLibre helps you tailor your resume and write your cover letter, for free.</p>
+  <form class="jb-form lt-card" id="jb-form" role="search">
+    <div class="fld"><label for="jb-q">Job title or keyword</label><input id="jb-q" maxlength="80" placeholder="E.g. cashier, nurse aide, forklift" autocomplete="off" enterkeyhint="search"></div>
+    <div class="fld"><label for="jb-ville">City or ZIP code</label><input id="jb-ville" maxlength="60" placeholder="E.g. Austin, TX" autocomplete="address-level2"></div>
+    <select id="jb-contrat" hidden aria-hidden="true"><option value="">All</option></select>
+    <button type="submit" class="btn" id="jb-go">Find jobs</button>
+  </form>
+  <p class="jb-count" id="jb-count" hidden></p>
+  <p class="hint" id="jb-msg" role="status" aria-live="polite"></p>
+  <div class="jb-list" id="jb-list"></div>
+  <p><button type="button" class="btn btn-ghost" id="jb-more" hidden>Show more jobs</button></p>
+  <p class="jb-src">Jobs provided by <a href="https://www.careerjet.com/" target="_blank" rel="noopener">Careerjet</a>, a job search engine. The posting date is shown on each job. CVLibre is not the employer and does not receive applications: you apply directly on the employer's or job board's site.</p>
+  <section class="jb-how">
+    <h2>Apply faster with CVLibre</h2>
+    <p><strong>Tailor my resume</strong> opens your resume with the job posting already pasted: the AI rewords your title, summary and duties with the posting's words and spots missing skills. You choose what to keep.</p>
+    <p><strong>Cover letter</strong> sets up a letter for this job and this company, from the posting and your background.</p>
+    <p>No resume yet? <a href="/en/resume-builder/">Build one for free</a> in a few minutes.</p>
+  </section>
+<section class="tool-guide prose" style="max-width:760px;margin:40px auto 24px">
+<div class="ad-in ad-ban"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6295471606" data-ad-format="horizontal" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<h2>How to find a job that fits you faster</h2>
+<h3>Three search tips</h3>
+<ul>
+<li><strong>Try several job titles</strong>: the same job often has different names ("sales associate", "retail associate", "store clerk"). Run a search for each.</li>
+<li><strong>Widen the area</strong>: add nearby cities you can commute to, since many jobs are listed under the main city name.</li>
+<li><strong>Apply early</strong>: on new postings, the first applications are often read first.</li>
+</ul>
+<h3>Tailor your resume to each job</h3>
+<p>Hiring managers, and often their applicant tracking software, look for the posting's words in your resume. Use the exact job title in your resume title, and highlight the two or three skills the posting asks for. With the <a href="/en/resume-builder/">CVLibre resume builder</a>, the AI helps you tailor your resume to a job in seconds, and you can write the <a href="/en/cover-letter/">cover letter</a> that goes with it.</p>
+<p>Be careful with postings that ask you to pay to apply or for your bank details: a real employer never asks you for money to get a job.</p>
+</section>
+</main>
+{{FOOTER}}
+<script src="/assets/en/offres.js?v={{V}}"></script>
+</body>
+</html>

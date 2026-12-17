@@ -1,10 +1,9 @@
-/* Généré par tools/i18n/build.py depuis assets/letter.js : ne pas modifier à la main. */
-/* Lettre de motivation : rédaction par l'IA, aperçu A4, PDF, enregistrement dans le compte. */
+/* English (US) copy, made by tools/en/build.py from assets/letter.js. Do not edit by hand. */
 (function () {
   "use strict";
   var AI = "https://cvlibre-ai-production.up.railway.app", KEY = "cvlibre.en.letter", IDK = "cvlibre.en.letterid";
   var $ = function (s) { return document.querySelector(s); };
-  var F = ["job", "company", "ad", "profile", "tone", "name", "contact", "rcpt", "city", "subject", "body", "title"];
+  var F = ["job", "company", "why", "dispo", "profile", "tone", "name", "contact", "rcpt", "city", "subject", "body", "title"];
   var S = {}, curId = null, cvs = [], user = null;
   try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; curId = localStorage.getItem(IDK) || null; } catch (e) { S = {}; }
   function store() { try { localStorage.setItem(KEY, JSON.stringify(S)); if (curId) localStorage.setItem(IDK, curId); else localStorage.removeItem(IDK); } catch (e) {} }
@@ -12,6 +11,17 @@
   function fillFields() { F.forEach(function (id) { var e = el(id); if (e) e.value = S[id] || (id === "tone" ? "classique" : ""); }); }
   F.forEach(function (id) { var e = el(id); if (e) e.addEventListener("input", function () { S[id] = e.value; store(); paint(); }); });
   fillFields();
+  /* coming from the resume (?cv=1) or empty letter: name, contact, city and job from the resume */
+  try {
+    var cv0 = JSON.parse(localStorage.getItem("cvlibre.en.v1") || "null");
+    if (cv0 && (cv0.name || "").trim() && (/[?&]cv=1/.test(location.search) || !(S.name || "").trim())) {
+      if (!(S.name || "").trim()) S.name = cv0.name.trim();
+      if (!(S.contact || "").trim()) S.contact = [cv0.city, cv0.phone, cv0.email].filter(function (v) { return v && String(v).trim(); }).join("\n");
+      if (!(S.city || "").trim() && cv0.city) S.city = String(cv0.city).trim().slice(0, 60);
+      if (!(S.job || "").trim() && cv0.title) S.job = String(cv0.title).trim().slice(0, 100);
+      store(); fillFields();
+    }
+  } catch (e) {}
   /* Arrivée depuis une offre d'emploi (/offres-emploi/) : poste, entreprise et annonce pré-remplis. */
   var FROM = null;
   if (/[?&]offre=1/.test(location.search)) {
@@ -20,7 +30,7 @@
       S.job = String(FROM.titre || "").slice(0, 100); S.company = String(FROM.entreprise || "").slice(0, 100); S.ad = String(FROM.ad || "").slice(0, 4000);
       if (S.company && !(S.rcpt || "").trim()) S.rcpt = S.company;
       S.subject = ""; S.body = ""; curId = null; store(); fillFields();
-      setTimeout(function () { var m = $("#lt-msg"); if (m) m.textContent = "The job \"" + S.job + "\" is already filled in. Describe your experience in a few lines (or pick one of your CVs), then click Write my cover letter."; var pr = $("#lt-profile"); if (pr) pr.focus(); }, 300);
+      setTimeout(function () { var m = $("#lt-msg"); if (m) m.textContent = "The job \"" + S.job + "\" is already filled in. Describe your experience and what draws you to the company, then click Write my letter."; var pr = $("#lt-profile"); if (pr) pr.focus(); }, 300);
     } else FROM = null;
   }
 
@@ -28,13 +38,13 @@
   var sheet = $("#lt-sheet"), box = $("#lt-box");
   function node(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
   function lines(txt, cls) { var d = node("div", cls); String(txt || "").split("\n").forEach(function (l) { if (l.trim()) d.appendChild(node("div", "", l.trim())); }); return d; }
-  function today() { return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
+  function today() { return new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" }); }
   function paint() {
     sheet.textContent = "";
     var from = node("div", "lt-from"); if ((S.name || "").trim()) from.appendChild(node("div", "lt-name", S.name.trim())); lines(S.contact).childNodes.forEach(function (c) { from.appendChild(c.cloneNode(true)); });
     sheet.appendChild(from);
     sheet.appendChild(lines(S.rcpt, "lt-to"));
-    sheet.appendChild(node("div", "lt-date", today()));
+    sheet.appendChild(node("div", "lt-date", ((S.city || "").trim() ? S.city.trim() + ", " : "") + today()));
     if ((S.subject || "").trim()) { var o = node("div", "lt-obj"); o.appendChild(node("strong", "", "Re: ")); o.appendChild(document.createTextNode(S.subject.trim())); sheet.appendChild(o); }
     String(S.body || "").split(/\n\s*\n/).forEach(function (p) { if (p.trim()) sheet.appendChild(node("p", "lt-p", p.trim().replace(/\n/g, " "))); });
     if ((S.name || "").trim()) sheet.appendChild(node("div", "lt-sign", S.name.trim()));
@@ -51,12 +61,12 @@
   /* IA */
   var gen = $("#lt-gen"), msg = $("#lt-msg");
   var ERR = {
-    pass: "The AI service is temporarily unavailable. Please try again in a moment.",
-    limit: "You have used your 5 free AI uses for today. Come back tomorrow, or get the CVLibre Pass: 50 uses a day.",
-    busy: "The service is very busy. Please try again in a few minutes.",
-    net: "Connection failed. Check your internet connection and try again.",
-    parse: "The AI did not manage it this time. Try again, this attempt does not count.",
-    api: "The AI did not manage it this time. Try again, this attempt does not count."
+    pass: "The AI service is unavailable for a moment. Try again shortly.",
+    limit: "You have used your 10 free AI uses for today. Come back tomorrow.",
+    busy: "The service is very busy. Try again in a few minutes.",
+    net: "Could not connect. Check your connection and try again.",
+    parse: "The AI did not manage this time. Try again, this use is not counted.",
+    api: "The AI did not manage this time. Try again, this use is not counted."
   };
   function passKey() { try { var o = JSON.parse(localStorage.getItem("cvlibre.pass")); return o && o.key ? o.key : ""; } catch (e) { return ""; } }
   function compact(d) {
@@ -66,51 +76,79 @@
   }
   function selCv() { var id = $("#lt-cv").value; for (var i = 0; i < cvs.length; i++) if (cvs[i].id === id) return cvs[i]; return null; }
   var P = window.CVPASS, lock = $("#lt-lock");
-  function needPass(txt) { if (P && P.paid()) return false; if (txt) { msg.textContent = txt; } lock.hidden = false; var b = $("#pass-btn"); if (b) b.focus({ preventScroll: true }); lock.scrollIntoView({ behavior: "smooth", block: "center" }); return true; }
-  function syncLock() { lock.hidden = !!(P && P.paid()); }
+  function needPass(txt) { return false; /* 10 déc 2026 : pas de Pass */ if (P && P.paid()) return false; if (txt) { msg.textContent = txt; } lock.hidden = false; var b = $("#pass-btn"); if (b) b.focus({ preventScroll: true }); lock.scrollIntoView({ behavior: "smooth", block: "center" }); return true; }
+  function syncLock() { lock.hidden = true; }
   if (P) { P.onChange(syncLock); } syncLock();
+  function sent(t) { t = String(t || "").trim().replace(/\s+/g, " "); if (!t) return ""; t = t.charAt(0).toUpperCase() + t.slice(1); return /[.!?…]$/.test(t) ? t : t + "."; }
+  function de(x) { return x; }
+  function compose(o) {
+    var job = o.job.trim(), co = (o.company || "").trim(), at = co ? " at " + co : "";
+    var tone = o.tone || "classique", P = [];
+    var open = { classique: "I am writing to apply for the " + job + " position" + at + ". Your posting caught my attention and I would welcome the chance to join your team.",
+      dynamique: "I am excited to apply for the " + job + " position" + at + ".",
+      sobre: "I am applying for the " + job + " position" + at + "." }[tone] || "";
+    P.push(co ? "Dear " + co + " Hiring Team," : "Dear Hiring Manager,");
+    P.push(open);
+    if ((o.profile || "").trim()) P.push(sent(o.profile));
+    if ((o.why || "").trim()) P.push(sent(o.why));
+    var end = (o.dispo || "").trim() ? "I am available " + o.dispo.trim().replace(/[.]$/, "") + ". " : "";
+    end += { classique: "Thank you for your time and consideration. I would welcome the opportunity to discuss how I can contribute to your team.",
+      dynamique: "I would love to talk with you about what I can bring to your team. Thank you for your time!",
+      sobre: "Thank you for your consideration. I look forward to hearing from you." }[tone] || "";
+    P.push(end);
+    P.push("Sincerely,");
+    return P.join("\n\n");
+  }
   gen.addEventListener("click", function () {
-    if (needPass("")) return;
     var job = (S.job || "").trim();
-    if (!job) { msg.textContent = "Enter the job you are applying for first."; el("job").focus(); return; }
+    if (!job) { msg.textContent = "First enter the job title."; el("job").focus(); return; }
     var cv = selCv();
-    if (!cv && (S.profile || "").trim().length < 20) { msg.textContent = "Describe your experience in a few lines, or start from one of your CVs."; el("profile").focus(); return; }
-    gen.disabled = true; gen.textContent = "Writing..."; msg.textContent = "";
-    var payload = { lang: "en", job: { title: job, company: (S.company || "").trim(), ad: (S.ad || "").slice(0, 4000) }, tone: S.tone || "classique", profile: (S.profile || "").slice(0, 2500), cv: cv ? compact(cv.data) : null };
-    var k = (window.CVP && window.CVP.tok()) || (P && P.key()) || passKey(); if (k) payload.key = k;
-    fetch(AI + "/letter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
+    if (cv && cv.data) {
+      if (!(S.profile || "").trim() && cv.data.summary) S.profile = cv.data.summary;
+      if (!(S.name || "").trim()) S.name = cv.data.name || "";
+      if (!(S.contact || "").trim()) S.contact = [cv.data.city, cv.data.phone, cv.data.email].filter(Boolean).join("\n");
+      if (!(S.city || "").trim()) S.city = cv.data.city || "";
+    }
+    if ((S.body || "").trim() && gen.dataset.arm !== "1") { gen.dataset.arm = "1"; gen.textContent = "Replace my current text?"; msg.textContent = "Click again to replace the letter text with a new version."; setTimeout(function () { gen.dataset.arm = ""; gen.textContent = "Write my letter"; }, 5000); return; }
+    gen.dataset.arm = ""; gen.textContent = "Write my letter";
+    S.subject = "Application for the " + job + " position"; S.body = compose(S);
+    if (!(S.rcpt || "").trim() && (S.company || "").trim()) S.rcpt = S.company.trim();
+    fillFields(); store(); paint();
+    msg.textContent = "Your letter is ready. Read it and edit it in \"Letter text\" so it sounds like you.";
+    $("#lt-result").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* 11 déc 2026 (Jeremy) : la personne écrit sa lettre, puis peut la faire reformuler par l'IA si elle veut (5 fois par jour) */
+  var rw = $("#lt-rw"), rwU = $("#lt-rw-undo"), rwM = $("#lt-rw-msg"), rwPrev = null;
+  if (rw) rw.addEventListener("click", function () {
+    var t = (S.body || "").trim();
+    if (t.length < 40) { rwM.textContent = "First write your letter (at least a few sentences), then click Improve with AI."; el("body").focus(); return; }
+    rw.disabled = true; rw.textContent = "Improving..."; rwM.textContent = "This takes a few seconds.";
+    fetch(AI + "/rewrite", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t.slice(0, 6000), field: "lettre", lang: "en", cc: "US" }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return { error: "net" }; })
       .then(function (j) {
-        gen.disabled = false; gen.textContent = "Write my cover letter with AI";
-        if (j.error === "pass") { needPass(); }
-        if (j.error || !j.letter) { msg.textContent = ERR[j.error] || ERR.api; return; }
-        S.subject = j.letter.subject || S.subject || ""; S.body = j.letter.body || "";
-        if (!(S.rcpt || "").trim() && (S.company || "").trim()) S.rcpt = S.company.trim();
-        if (cv && cv.data) {
-          if (!(S.name || "").trim()) S.name = cv.data.name || "";
-          if (!(S.contact || "").trim()) S.contact = [cv.data.city, cv.data.phone, cv.data.email].filter(Boolean).join("\n");
-          if (!(S.city || "").trim()) S.city = cv.data.city || "";
-        }
-        fillFields(); store(); paint();
-        msg.textContent = "Your cover letter is ready. Read it and correct it: the AI can make mistakes." + (typeof j.left === "number" ? " You have " + j.left + " use" + (j.left > 1 ? "s" : "") + " left today." : "");
-        $("#lt-result").scrollIntoView({ behavior: "smooth", block: "start" });
+        rw.disabled = false; rw.textContent = "Improve with AI";
+        if (j.error || !j.text) { rwM.textContent = j.error === "limit" ? "You have used your 5 rewrites for today. Come back tomorrow." : j.error === "net" ? "Could not connect. Check your connection and try again." : "The rewrite did not work this time. Try again in a moment."; return; }
+        rwPrev = S.body; S.body = String(j.text).replace(/\u2014|\u2013/g, ","); fillFields(); store(); paint(); rwU.hidden = false;
+        rwM.textContent = "Done. Read it and keep what sounds like you." + (typeof j.left === "number" ? " " + j.left + " use" + (j.left > 1 ? "s" : "") + " left today." : "");
       });
   });
+  if (rwU) rwU.addEventListener("click", function () { if (rwPrev != null) { S.body = rwPrev; rwPrev = null; fillFields(); store(); paint(); } rwU.hidden = true; rwM.textContent = "Your previous text is back."; });
 
   /* compte : PDF, enregistrement, CV */
   var sm = $("#lt-save-msg"), A = window.CVAUTH;
   function say(t) { sm.textContent = t; }
   function save(asNew) {
     if (needPass("")) return;
-    if (!A || !A.user()) { say("Sign in to save."); if (A) A.open(); return; }
+    if (!A || !A.user()) { say("Saving online is not available in English yet. Download the PDF."); if (A) A.open(); return; }
     var title = (S.title || "").trim().slice(0, 60) || ("Letter " + ((S.company || S.job || "").trim() || "untitled")).slice(0, 60);
     S.title = title; el("title").value = title; store();
     var data = {}; F.forEach(function (id) { data[id] = S[id] || ""; });
     var u = A.user(), t = A.sb.from("letters");
     if (!curId || asNew) {
-      var mx = window.CVPASS && window.CVPASS.plan() === "pro" ? 200 : 30;
+      var mx = 10; /* 16 déc 2026 : tout gratuit, 10 lettres en ligne */
       t.select("id", { count: "exact", head: true }).then(function (c) {
-        if (!c.error && (c.count || 0) >= mx) { say("You have reached the limit of " + mx + " letters. Delete one first."); return; }
+        if (!c.error && (c.count || 0) >= mx) { say("You have reached the letter limit."); if (mx === 3 && window.CVP) window.CVP.offer(); return; }
         write_(title, data, asNew);
       });
       return;
@@ -121,20 +159,19 @@
     var u = A.user(), t = A.sb.from("letters");
     var q = (curId && !asNew) ? t.update({ title: title, data: data }).eq("id", curId).select("id") : t.insert({ user_id: u.id, title: title, data: data }).select("id");
     q.then(function (r) {
-      if (r.error) { say(/letter_limit/.test(r.error.message) ? "You have reached the letter limit. Delete one first." : "Could not save. Please try again."); return; }
+      if (r.error) { say("Could not save. Try again."); return; }
       if (!r.data || !r.data.length) { curId = null; save(true); return; }
-      curId = r.data[0].id; store(); say("Cover letter saved to your account.");
+      curId = r.data[0].id; store(); say("Letter saved.");
     });
   }
   $("#lt-save").addEventListener("click", function () { save(false); });
   $("#lt-new").addEventListener("click", function () {
-    if (!confirm_()) return; S = { tone: "classique" }; curId = null; store(); fillFields(); paint(); say("New cover letter."); window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!confirm_()) return; S = { tone: "classique" }; curId = null; store(); fillFields(); paint(); say("New letter."); window.scrollTo({ top: 0, behavior: "smooth" });
   });
-  function confirm_() { var b = $("#lt-new"); if (b.dataset.arm === "1") { b.dataset.arm = ""; b.textContent = "New cover letter"; return true; } b.dataset.arm = "1"; b.textContent = "Confirm: clear everything"; setTimeout(function () { b.dataset.arm = ""; b.textContent = "New cover letter"; }, 4000); return false; }
+  function confirm_() { var b = $("#lt-new"); if (b.dataset.arm === "1") { b.dataset.arm = ""; b.textContent = "New letter"; return true; } b.dataset.arm = "1"; b.textContent = "Confirm: clear everything"; setTimeout(function () { b.dataset.arm = ""; b.textContent = "New letter"; }, 4000); return false; }
   $("#lt-print").addEventListener("click", function () {
     if (needPass("")) return;
-    if (!(S.body || "").trim()) { say("Write your cover letter first."); return; }
-    if (!A || !A.user()) { A && A.open(); return; }
+    if (!(S.body || "").trim()) { say("First click \"Write my letter\", or write your letter."); return; }
     var old = document.title; document.title = "Cover letter" + ((S.name || "").trim() ? " " + S.name.trim() : "");
     window.print(); setTimeout(function () { document.title = old; }, 500);
   });
@@ -147,8 +184,8 @@
   }
   function loadLetter(id) {
     A.sb.from("letters").select("title,data").eq("id", id).single().then(function (r) {
-      if (r.error || !r.data) { say("This cover letter could not be found."); return; }
-      S = r.data.data || {}; S.title = r.data.title || S.title || ""; curId = id; store(); fillFields(); paint(); say("Cover letter opened.");
+      if (r.error || !r.data) { say("This letter was not found."); return; }
+      S = r.data.data || {}; S.title = r.data.title || S.title || ""; curId = id; store(); fillFields(); paint(); say("Letter opened.");
     });
   }
   if (A) A.on(function (u) {

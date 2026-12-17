@@ -1,32 +1,40 @@
-/* Généré par tools/i18n/build.py depuis assets/builder.js : ne pas modifier à la main. */
-/* Créateur de CV : état, formulaire, aperçu en direct, impression PDF. Tout reste dans le navigateur. */
+/* English (US) copy, made by tools/en/build.py from assets/builder.js. Do not edit by hand. */
 (function () {
   "use strict";
   var KEY = "cvlibre.en.v1";
-  var COLORS = [["#1f4fd8", "Blue"], ["#0f766e", "Green"], ["#9d174d", "Plum"], ["#b45309", "Amber"], ["#374151", "Slate"], ["#111827", "Black"]];
+  var COLORS = [["#1f4fd8", "Blue"], ["#1e3a8a", "Navy"], ["#155e75", "Petrol"], ["#4338ca", "Indigo"], ["#6d28d9", "Purple"], ["#0f766e", "Teal"], ["#047857", "Emerald"], ["#14532d", "Forest"], ["#a16207", "Gold"], ["#b45309", "Amber"], ["#c2410c", "Brick"], ["#be185d", "Raspberry"], ["#9d174d", "Plum"], ["#7f1d1d", "Burgundy"], ["#374151", "Slate"], ["#111827", "Black"]]; /* 16 déc 2026 (Jeremy) : 16 couleurs gratuites, rangées par famille */ /* 15 déc 2026 (Jeremy) : 4 couleurs gratuites + 12 avec CVLibre+, comme l'appli iPhone */
+  /* 16 déc 2026 (Jeremy) : les 16 couleurs, toutes gratuites */
+  var PCOL = {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
 
   var LISTS = {
-    exp: { el: "#exp-list", label: "Experience", blank: { role: "", company: "", city: "", from: "", to: "", desc: "" }, fields: [
-      ["role", "Job title", "text", "full"], ["company", "Company", "text", "half"], ["city", "Town or city", "text", "half"],
+    exp: { el: "#exp-list", label: "Job", blank: { role: "", company: "", city: "", from: "", to: "", desc: "" }, fields: [
+      ["role", "Job title", "text", "full", "E.g. Sales Associate, Server, Accountant"], ["company", "Employer", "text", "half", "E.g. Target"], ["city", "City", "text", "half", "E.g. Austin, TX"],
       ["from", "Start", "text", "half", "E.g. Sep 2022"], ["to", "End", "text", "half", "E.g. Present"],
-      ["desc", "Duties and achievements", "area", "full", "One line per duty. Start a line with a dash to make a bullet point."]] },
+      ["desc", "Duties and achievements (optional)", "area", "full", "One per line, for example: Helped customers find the right products"]] },
     edu: { el: "#edu-list", label: "Education", blank: { degree: "", school: "", from: "", to: "", desc: "" }, fields: [
-      ["degree", "Qualification or course", "text", "full"], ["school", "School, college or university", "text", "full"],
-      ["from", "Start", "text", "half"], ["to", "End", "text", "half"], ["desc", "Details (optional)", "area", "full"]] },
+      ["degree", "Degree or training", "text", "full", "E.g. High school diploma, Associate degree, B.S."], ["school", "School or university", "text", "full", "E.g. Lincoln High School, Austin, TX"],
+      ["from", "Start", "text", "half", "E.g. 2021"], ["to", "End", "text", "half", "E.g. 2023"], ["desc", "Details (optional)", "area", "full"]] },
     langs: { el: "#langs-list", label: "Language", blank: { name: "", level: "" }, fields: [
-      ["name", "Language", "text", "half"], ["level", "Level", "text", "half", "E.g. Fluent (C1)"]] }
+      ["name", "Language", "text", "half", "E.g. Spanish"], ["level", "Level", "text", "half", "E.g. Fluent, Basic"]] }
   };
 
+  /* 11 déc 2026 (Jeremy) : le CV part vide, il se remplit avec ce que la personne écrit (plus de CV d'exemple pré-rempli) */
+  function EMPTY() { return { tpl: "moderne", accent: CVR.sample.accent, photo: "", name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", exp: [clone(LISTS.exp.blank)], edu: [clone(LISTS.edu.blank)], skills: "", langs: [clone(LISTS.langs.blank)], hobbies: "" }; }
   var S = load(), saveT = 0;
   function load() {
     try {
       var t = localStorage.getItem(KEY);
-      if (t) { var o = JSON.parse(t); if (o && typeof o === "object") return Object.assign(clone(CVR.sample), o); }
+      if (t) { var o = JSON.parse(t); if (o && typeof o === "object") {
+        var e0 = EMPTY();
+        /* ancien brouillon resté sur l'exemple « Camille Martin » : on repart de zéro en gardant le modèle et la couleur */
+        if (o.name === CVR.sample.name && o.email === CVR.sample.email) return Object.assign(e0, { tpl: o.tpl || e0.tpl, accent: o.accent || e0.accent });
+        return Object.assign(e0, o);
+      } }
     } catch (e) {}
-    return clone(CVR.sample);
+    return EMPTY();
   }
   function flush() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function save() { clearTimeout(saveT); saveT = setTimeout(flush, 300); }
@@ -35,57 +43,62 @@
 
   /* ---------- aperçu ---------- */
   var sheet = $("#sheet"), pbox = $("#pbox"), warn = $("#pages-warn"), forceWm = false;
-  function wmOn() { return forceWm || !(window.CVPASS && window.CVPASS.paid()); }
-  var PREMIUM = { elegant: 1, bandeau: 1, chrono: 1, marge: 1, nuit: 1, cadre: 1, ruban: 1, journal: 1, bandes: 1, cartes: 1, aurore: 1, horizon: 1, minimal: 1, pastel: 1, atelier: 1, prestige: 1, standard: 1, compact: 1, diagonale: 1, bulle: 1, papier: 1, pop: 1, affiche: 1, monogramme: 1, sombre: 1, vertical: 1, retro: 1, duo: 1, geometrie: 1, editorial: 1 };
+  function wmOn() { return false; } /* 11 déc 2026 (Jeremy) : plus aucune mention en bas du CV. Avant, 10 déc 2026 : petite mention discrète « Créé gratuitement avec cvlibre.com » en bas du CV ; plus tard, 2,99 € pour l'enlever */
+  var PREMIUM = { elegant: 1, bandeau: 1, marge: 1, nuit: 1, cadre: 1, ruban: 1, journal: 1, bandes: 1, cartes: 1, aurore: 1, horizon: 1, minimal: 1, pastel: 1, atelier: 1, prestige: 1, standard: 1, compact: 1, diagonale: 1, bulle: 1, papier: 1, pop: 1, affiche: 1, monogramme: 1, sombre: 1, vertical: 1, retro: 1, duo: 1, geometrie: 1, editorial: 1 };
   var FONTS = { inter: '"CVF Inter", Arial, Helvetica, sans-serif', nunito: '"CVF Nunito", Arial, Helvetica, sans-serif', montserrat: '"CVF Montserrat", Arial, Helvetica, sans-serif', sourcesans: '"Source Sans 3", Arial, Helvetica, sans-serif', bricolage: '"Bricolage Grotesque", "Source Sans 3", Arial, sans-serif', lora: '"CVF Lora", Georgia, "Times New Roman", serif', playfair: '"CVF Playfair", Georgia, "Times New Roman", serif', sourceserif: '"Source Serif 4", Georgia, "Times New Roman", serif' };
   /* Mise en forme du Pass : une police par élément (n nom, i intitulé, r rubriques, p postes et diplômes, t texte), taille et espacement */
   var FMT_KEYS = ["n", "i", "r", "p", "t"], SIZES = { s: 1, l: 1 }, SPACES = { t: 1, a: 1 };
   function applyFmt() {
-    var f = paid() && S.fnt ? S.fnt : {};
+    var f = true && S.fnt ? S.fnt : {};
     FMT_KEYS.forEach(function (k) {
       if (f[k] && FONTS[f[k]]) { sheet.setAttribute("data-f-" + k, ""); sheet.style.setProperty("--f-" + k, FONTS[f[k]]); }
       else { sheet.removeAttribute("data-f-" + k); sheet.style.removeProperty("--f-" + k); }
     });
-    if (paid() && SIZES[S.size]) sheet.setAttribute("data-size", S.size); else sheet.removeAttribute("data-size");
-    if (paid() && SPACES[S.space]) sheet.setAttribute("data-space", S.space); else sheet.removeAttribute("data-space");
-    var on = paid();
+    if (true && SIZES[S.size]) sheet.setAttribute("data-size", S.size); else sheet.removeAttribute("data-size");
+    if (true && SPACES[S.space]) sheet.setAttribute("data-space", S.space); else sheet.removeAttribute("data-space");
+    var on = true;
     $$("#fmt-dlg select[data-f]").forEach(function (el) { el.value = on && f[el.dataset.f] && FONTS[f[el.dataset.f]] ? f[el.dataset.f] : ""; });
     $$("#fmt-dlg [data-size]").forEach(function (x) { x.setAttribute("aria-pressed", String((on && S.size || "") === x.dataset.size)); });
     $$("#fmt-dlg [data-space]").forEach(function (x) { x.setAttribute("aria-pressed", String((on && S.space || "") === x.dataset.space)); });
-    var fb = $("#fmt-btn"); if (fb) fb.textContent = "Customise";
+    var fb = $("#fmt-btn"); if (fb) fb.textContent = "Customize";
   }
-  var TPLS = [["classique", "Classic"], ["moderne", "Modern"], ["sobre", "Simple"], ["affiche", "Poster"], ["duo", "Duo"], ["vertical", "Vertical"], ["editorial", "Editorial"], ["geometrie", "Geometric"], ["monogramme", "Monogram"], ["sombre", "Dark"], ["retro", "Retro"], ["elegant", "Elegant"], ["bandeau", "Banner"], ["chrono", "Timeline"], ["marge", "Margin"], ["nuit", "Night"], ["cadre", "Frame"], ["ruban", "Ribbon"], ["journal", "Journal"], ["bandes", "Stripes"], ["cartes", "Cards"], ["aurore", "Dawn"], ["horizon", "Horizon"], ["minimal", "Minimal"], ["pastel", "Pastel"], ["atelier", "Studio"], ["prestige", "Prestige"], ["standard", "Standard"], ["compact", "Compact"], ["diagonale", "Diagonal"], ["bulle", "Bubble"], ["papier", "Paper"], ["pop", "Pop"]];
+  var TPLS = [["classique", "Classic"], ["moderne", "Modern"], ["sobre", "Simple"], ["chrono", "Timeline"], ["nuit", "Night"], ["pastel", "Pastel"], ["bandeau", "Banner"], ["elegant", "Elegant"], ["duo", "Duo"], ["aurore", "Dawn"], ["diagonale", "Diagonal"], ["affiche", "Poster"], ["geometrie", "Geometric"], ["prestige", "Prestige"], ["sombre", "Dark"], ["vertical", "Vertical"]]; /* 15 déc 2026 (Jeremy) : 4 modèles gratuits + 12 avec CVLibre+ (« des modèles plus attrayants »), chacun vérifié en PDF sur 1 page */
+  TPLS = TPLS.slice(0, 4); /* 15 déc 2026 (Jeremy) : retour aux 4 modèles gratuits */
+  if (!TPLS.some(function (t) { return t[0] === S.tpl; })) S.tpl = "moderne";
+  if (!COLORS.some(function (c) { return c[0] === S.accent; })) S.accent = "#1f4fd8"; /* 12 déc 2026 : couleur retirée => bleu */
   /* modèle demandé depuis l'accueil (?modele=duo) ou galerie complète (?modeles=1) */
   try {
     var qs = new URLSearchParams(location.search), qm = qs.get("modele");
     if (qm && TPLS.some(function (t) { return t[0] === qm; })) { S.tpl = qm; flush(); }
   } catch (e) {}
-  function paid() { return !!(window.CVPASS && window.CVPASS.paid()); }
+  function paid() { return false; /* 15 déc 2026 (Jeremy) : tout gratuit, 4 modèles et 4 couleurs */ } /* 15 déc 2026 (Jeremy) : CVLibre+ (assets/cvpass.js) débloque les modèles et couleurs premium */
+  function offerPlus() { if (window.CVP) window.CVP.offer(); }
+  (function hookPlus(n) { if (window.CVP) { window.CVP.on(function () { paint(); }); paint(); } else if (n < 40) setTimeout(function () { hookPlus(n + 1); }, 250); })(0);
   function paint() {
     lockName();
     sheet.className = "sheet t-" + (PREMIUM[S.tpl] && !paid() ? "moderne" : S.tpl);
-    sheet.style.setProperty("--acc", S.accent);
+    sheet.style.setProperty("--acc", PCOL[S.accent] && !paid() ? "#1f4fd8" : S.accent);
     applyFmt();
-    sheet.innerHTML = CVR.render(S) + (wmOn() ? '<div class="wm" role="img" aria-label="CV made for free with CVLibre"></div>' : "");
+    sheet.innerHTML = CVR.render(S) + (wmOn() ? '<div class="wm" role="img" aria-label="Resume made for free with CVLibre"></div>' : "");
     fit();
     $$("#tpls button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tpl === S.tpl && !(PREMIUM[S.tpl] && !paid()))); b.classList.toggle("locked", !!PREMIUM[b.dataset.tpl] && !paid()); });
     var tm = $("#tpl-more"); if (tm) { var cur = PREMIUM[S.tpl] && paid(); tm.setAttribute("aria-pressed", String(!!cur)); tm.textContent = cur ? (TPLS.filter(function (t) { return t[0] === S.tpl; })[0] || ["", "More templates"])[1] : "More templates"; }
-    $$("#swatches button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.c === S.accent)); });
+    $$("#swatches button").forEach(function (b) { var lk = !!PCOL[b.dataset.c] && !paid(); b.classList.toggle("locked", lk); b.textContent = lk ? "🔒" : ""; b.setAttribute("aria-label", b.title + (lk ? ", CVLibre+" : "")); b.setAttribute("aria-pressed", String(b.dataset.c === S.accent && !lk)); });
     var tc = $("#tpl-cur"); if (tc) tc.textContent = (TPLS.filter(function (t) { return t[0] === S.tpl; })[0] || ["", "Modern"])[1] + " ▾";
   }
   function fit() {
     var w = pbox.clientWidth, sw = sheet.offsetWidth;
     if (!w || !sw) return;
     var k = w / sw;
-    var cvEl = sheet.querySelector(".cv"); sheet.style.minHeight = ""; if (cvEl) cvEl.style.minHeight = "";
+    var cvEl = sheet.querySelector(".cv"); sheet.style.minHeight = ""; if (cvEl) cvEl.style.minHeight = "0px"; /* 11 déc 2026 : mesure sans le min-height hérité (comptait 2 pages pour un CV court) */
     /* à l'impression les marges haut et bas se répètent sur chaque page : on en tient compte */
     var cs = getComputedStyle(sheet), mv = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0), pg = 297 * 96 / 25.4;
     var pages = Math.max(1, Math.ceil((sheet.offsetHeight - 3 - mv) / Math.max(pg - mv, pg / 2)));
     /* la feuille remplit un nombre entier de pages : fonds et cadres vont jusqu'en bas de la dernière page */
-    if (pages > 1) { var mh = (pages * 297 - 0.4) + "mm"; sheet.style.minHeight = mh; if (cvEl) cvEl.style.minHeight = mh; }
+    if (pages > 1) sheet.style.minHeight = (pages * 297 - 0.4) + "mm"; if (cvEl) cvEl.style.minHeight = Math.floor(pages * (pg - mv) - 4) + "px"; /* 11 déc 2026 : la colonne ne déborde plus des marges (évitait une page blanche en plus) */
     sheet.style.transform = "scale(" + k + ")";
     pbox.style.height = Math.ceil(sheet.offsetHeight * k) + "px";
-    if (pages > 2) { warn.hidden = false; warn.textContent = "Your CV is " + pages + " pages long. In the UK, two pages is the usual maximum: shorten the descriptions or keep your most recent jobs."; }
+    if (pages > 1) { warn.hidden = false; warn.textContent = "Your resume is " + pages + " pages long. For most US jobs, one page is best: shorten the descriptions or keep your most recent jobs."; }
     else warn.hidden = true;
   }
   /* Pass personnel : le nom du CV est celui du titulaire et ne peut plus être modifié. */
@@ -94,7 +107,7 @@
     if (h) {
       if (S.name !== h.name) S.name = h.name;
       if (el) { el.value = h.name; el.readOnly = true; }
-      if (nt) { nt.hidden = false; nt.textContent = "Nom verrouillé par votre pass (" + h.name + "). Pour le CV d'une autre personne, ajoutez un deuxième pass dans Mon espace."; }
+      if (nt) { nt.hidden = false; nt.textContent = "Name locked by your pass (" + h.name + ")."; }
     } else { if (el) el.readOnly = false; if (nt) nt.hidden = true; }
   }
   function changed() { lockName(); save(); paint(); }
@@ -116,7 +129,7 @@
       var mini = document.createElement("div"); mini.className = "mini";
       [["↑", "Move up", -1], ["↓", "Move down", 1], ["×", "Delete", 0]].forEach(function (a) {
         var b = document.createElement("button"); b.type = "button"; b.textContent = a[0];
-        b.setAttribute("aria-label", a[1] + " : " + cfg.label.toLowerCase() + " " + (i + 1));
+        b.setAttribute("aria-label", a[1] + ": " + cfg.label.toLowerCase() + " " + (i + 1));
         if ((a[2] === -1 && i === 0) || (a[2] === 1 && i === arr.length - 1)) b.disabled = true;
         b.addEventListener("click", function () {
           if (a[2] === 0) arr.splice(i, 1);
@@ -135,7 +148,7 @@
         wrap.appendChild(lab); wrap.appendChild(inp);
         if (f[4] && f[2] === "area") { var h = document.createElement("span"); h.className = "hint"; h.textContent = f[4]; wrap.appendChild(h); }
         inp.addEventListener("input", function () { item[f[0]] = inp.value; changed(); });
-        if (f[0] === "desc") {
+        if (f[0] === "desc" && false) { /* IA retirée le 11 déc 2026 (Jeremy) */
           var rw = document.createElement("button"); rw.type = "button"; rw.className = "link-btn rw"; rw.textContent = "Improve with AI";
           rw.addEventListener("click", function () { window.CVAI.rewrite(rw, function () { return inp.value; }, function (v) { inp.value = v; item.desc = v; changed(); }, key); });
           wrap.appendChild(rw);
@@ -166,13 +179,13 @@
       var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card" + (S.tpl === t[0] ? " on" : ""); card.setAttribute("data-tpl", t[0]); card.setAttribute("data-locked", locked ? "1" : "0");
       var th = document.createElement("span"); th.className = "tpl-thumb";
       var sh = document.createElement("div"); sh.className = "sheet t-" + t[0]; sh.style.setProperty("--acc", S.accent); sh.setAttribute("aria-hidden", "true");
-      sh.innerHTML = CVR.render(S); th.appendChild(sh);
+      sh.innerHTML = CVR.render((S.name || "").trim() ? S : Object.assign(clone(CVR.sample), { tpl: t[0], accent: S.accent })); th.appendChild(sh);
       var nm = document.createElement("span"); nm.className = "tpl-name"; nm.textContent = t[1];
-      if (locked) { var bd = document.createElement("span"); bd.className = "tpl-badge"; bd.textContent = ""; nm.appendChild(bd); }
+      if (locked) { var bd = document.createElement("span"); bd.className = "tpl-badge"; bd.textContent = "CVLibre+"; nm.appendChild(bd); }
       card.appendChild(th); card.appendChild(nm);
       card.addEventListener("click", function () {
         tdlg.close();
-        if (locked) { var pb = $("#pass-btn"); if (pb) pb.click(); return; }
+        if (locked) { offerPlus(); return; }
         S.tpl = t[0]; changed();
       });
       tgrid.appendChild(card);
@@ -193,13 +206,12 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && more.open) { more.open = false; more.querySelector("summary").focus(); } });
   }
   $$("#tpls button").forEach(function (b) { b.addEventListener("click", function () {
-    if (PREMIUM[b.dataset.tpl] && !paid()) { var pb = $("#pass-btn"); if (pb) pb.click(); return; }
+    if (PREMIUM[b.dataset.tpl] && !paid()) { offerPlus(); return; }
     S.tpl = b.dataset.tpl; changed();
   }); });
   var fdlg = $("#fmt-dlg"), fbtn = $("#fmt-btn");
   if (fbtn && fdlg) {
     fbtn.addEventListener("click", function () {
-      if (!paid()) { var pb = $("#pass-btn"); if (pb) pb.click(); return; }
       if (fdlg.showModal) fdlg.showModal(); else fdlg.setAttribute("open", "");
     });
     $$("#fmt-dlg select[data-f]").forEach(function (el) { el.addEventListener("change", function () { S.fnt = Object.assign({}, S.fnt || {}); S.fnt[el.dataset.f] = el.value; changed(); }); });
@@ -209,8 +221,8 @@
   }
   COLORS.forEach(function (c) {
     var b = document.createElement("button"); b.type = "button"; b.dataset.c = c[0]; b.style.background = c[0];
-    b.setAttribute("aria-label", c[1]); b.title = c[1];
-    b.addEventListener("click", function () { S.accent = c[0]; changed(); });
+    b.setAttribute("aria-label", c[1]); b.title = c[1]; b.style.fontSize = "11px";
+    b.addEventListener("click", function () { if (PCOL[c[0]] && !paid()) { offerPlus(); return; } S.accent = c[0]; changed(); });
     $("#swatches").appendChild(b);
   });
 
@@ -237,31 +249,86 @@
   var oldTitle = document.title, passMsg = $("#pass-msg");
   function doPrint() {
     var n = (S.name || "").trim();
-    document.title = n ? "CV " + n : "CV";
+    document.title = n ? "Resume " + n : "Resume";
     paint();
     window.print();
   }
-  $("#print").addEventListener("click", function () {
+  /* 16 déc 2026 (Jeremy) : « Télécharger en PDF » télécharge un vrai fichier PDF, sans passer par la fenêtre d'impression.
+     Image nette du CV (html2canvas) + texte invisible par-dessus (jsPDF) : le texte reste sélectionnable et lisible par les logiciels de recrutement.
+     En cas de souci, on revient à l'impression. */
+  var libs = null;
+  function loadJs(src) { return new Promise(function (ok, ko) { var sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); }); }
+  function getLibs() {
+    if (!libs) libs = Promise.all([loadJs("/assets/vendor/html2canvas.min.js"), loadJs("/assets/vendor/jspdf.umd.min.js")]);
+    return libs;
+  }
+  function pdfDirect() {
+    var btn = $("#print"), lab = btn.textContent;
+    btn.disabled = true; btn.textContent = "Creating PDF...";
+    paint();
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1";
+    var cl = sheet.cloneNode(true); cl.removeAttribute("id"); cl.style.transform = "none"; cl.style.margin = "0";
+    box.appendChild(cl); document.body.appendChild(box);
+    function done() { box.remove(); btn.disabled = false; btn.textContent = lab; }
+    return getLibs().then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () {
+      var W = cl.offsetWidth, H = cl.offsetHeight, pageH = W * 297 / 210;
+      var pages = Math.max(1, Math.ceil((H - 4) / pageH));
+      return window.html2canvas(cl, { scale: 2.5, backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: W }).then(function (cv) {
+        var J = window.jspdf.jsPDF, doc = new J({ unit: "mm", format: "a4", compress: true }), k = 210 / W, ratio = cv.width / W;
+        var br = cl.getBoundingClientRect();
+        /* texte invisible, mot par mot, à sa place */
+        var words = [], walker = document.createTreeWalker(cl, NodeFilter.SHOW_TEXT), node;
+        while ((node = walker.nextNode())) {
+          var t = node.nodeValue, re = /\S+/g, m;
+          while ((m = re.exec(t))) {
+            var r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+            var rc = r.getBoundingClientRect(); if (!rc.width || !rc.height) continue;
+            var lw = words[words.length - 1], wy = rc.top - br.top, wx = rc.left - br.left;
+            /* mots de la même ligne regroupés, avec leurs espaces (texte propre pour les logiciels de recrutement) */
+            if (lw && lw.n === node && Math.abs(lw.y - wy) < rc.height / 2 && wx >= lw.x) { lw.s += " " + m[0]; lw.w = wx + rc.width - lw.x; }
+            else words.push({ s: m[0], x: wx, y: wy, w: rc.width, h: rc.height, n: node });
+          }
+        }
+        for (var p = 0; p < pages; p++) {
+          if (p) doc.addPage();
+          var sh = Math.min(pageH, H - p * pageH), c = document.createElement("canvas");
+          c.width = cv.width; c.height = Math.round(pageH * ratio);
+          var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(cv, 0, Math.round(p * pageH * ratio), cv.width, Math.round(sh * ratio), 0, 0, cv.width, Math.round(sh * ratio));
+          doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");
+          words.forEach(function (w) {
+            if (w.y < p * pageH || w.y >= (p + 1) * pageH) return;
+            var fs = w.h * k * 0.75 / 0.3528; /* hauteur de ligne -> taille en points */
+            doc.setFontSize(Math.max(4, fs));
+            try { doc.text(w.s, w.x * k, (w.y - p * pageH + w.h * 0.8) * k, { renderingMode: "invisible" }); } catch (e) {}
+          });
+        }
+        var n = (S.name || "").trim().replace(/[\\/:*?"<>|]+/g, "");
+        doc.save((n ? "Resume " + n : "Resume") + ".pdf");
+        done();
+        try { window.cvlHit && window.cvlHit("pdf_direct"); } catch (e) {}
+        setTimeout(afterAsk, 800);
+      });
+    }).catch(function () { done(); doPrint(); });
+  }
+  $("#print").addEventListener("click", function () { pdfDirect(); });
+  function printNow() {
     passMsg.hidden = true; forceWm = false;
-    if (!window.CVPASS || !window.CVPASS.paid()) {
-      var wd = $("#wm-dlg");
-      if (wd && wd.showModal && !wmSeen) { wd.showModal(); return; }
-      doPrint(); return;
-    }
+    if (!window.CVPASS || !window.CVPASS.paid()) { doPrint(); return; }
     window.CVPASS.exportPdf(S.name).then(function (r) {
       forceWm = !!r.wm;
       if (r.text) { passMsg.textContent = r.text; passMsg.hidden = false; }
       doPrint();
     });
-  });
+  }
   var wmSeen = false, wmd = $("#wm-dlg");
   if (wmd) {
     $("#wm-go").addEventListener("click", function () { wmSeen = true; wmd.close(); doPrint(); });
-    $("#wm-remove").addEventListener("click", function () { wmd.close(); var b = $("#pass-btn"); if (b) b.click(); });
+    $("#wm-remove").addEventListener("click", function () { wmd.close(); offerPlus(); });
   }
   window.addEventListener("afterprint", function () { document.title = oldTitle; forceWm = false; paint();
     /* 13 nov 2026 : après le PDF, un mot sur le Pass (sauf si déjà pris) */
-    if (passMsg && !(window.CVP && window.CVP.paid())) { passMsg.innerHTML = 'Your CV is ready. Want it tailored to every job, with no ads? <a href="/en/my-account/?pass=1" data-pass>Discover the CVLibre Pass</a>'; passMsg.hidden = false; }
     afterAsk();
   });
   /* après le téléchargement : proposer le compte gratuit et le Pass (au plus une fois par jour) */
@@ -270,34 +337,43 @@
     if (!adlg || asked || !adlg.showModal) return;
     try { var t = +localStorage.getItem("cvlibre.afterAsk") || 0; if (Date.now() - t < 864e5) return; localStorage.setItem("cvlibre.afterAsk", String(Date.now())); } catch (e) {}
     asked = true;
-    var ab = $("#acc-btn"), logged = ab && /my account/i.test(ab.textContent || "");
+    /* 17 déc 2026 (Jeremy) : après le CV, proposer la lettre et les offres d'emploi (titre et ville du CV) */
+    var ao = $("#after-offres"); if (ao) { var qs = new URLSearchParams(); if ((S.title || "").trim()) qs.set("q", S.title.trim()); if ((S.city || "").trim()) qs.set("where", S.city.trim()); ao.href = "/en/jobs/" + (qs.toString() ? "?" + qs.toString() : ""); }
+    var ab = $("#acc-btn"), logged = ab && /compte/i.test(ab.textContent || "");
     $("#after-acc").hidden = !ab || ab.hidden || logged;
+    var tpDone = 0; try { tpDone = +localStorage.getItem("cvlibre.tp") || 0; } catch (e) {}
+    $("#after-tp").hidden = !!tpDone;
     setTimeout(function () { if (!adlg.open) adlg.showModal(); }, 400);
   }
   if (adlg) {
     $("#after-acc-go").addEventListener("click", function () { adlg.close(); var ab = $("#acc-btn"); if (ab) ab.click(); });
-    if ($("#after-don")) $("#after-don").addEventListener("click", function () { setTimeout(function () { adlg.close(); }, 300); });
+    $("#after-tp-go").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tp", String(Date.now())); } catch (e) {} try { window.cvlHit && window.cvlHit("tp"); } catch (e) {} setTimeout(function () { adlg.close(); }, 300); });
+    ["lettre", "offres"].forEach(function (k) { var e = $("#after-" + k); if (e) e.addEventListener("click", function () { try { window.cvlHit && window.cvlHit("after_" + k); } catch (er) {} }); });
+    $("#after-don").addEventListener("click", function () { setTimeout(function () { adlg.close(); }, 300); });
   }
-  /* sur iPhone, "afterprint" n'arrive pas toujours : on propose aussi peu après le clic sur le PDF */
-  $("#print").addEventListener("click", function () { setTimeout(function () { if (!document.hidden) afterAsk(); }, 2500); });
   if (window.CVPASS) window.CVPASS.onChange(function () { paint(); });
 
   /* ---------- IA : remplir le CV et reformuler ---------- */
   var AI = "https://cvlibre-ai-production.up.railway.app";
   var ERR = {
-    limit: "You have used your 5 free AI uses for today. Come back tomorrow, or get the CVLibre Pass: 50 uses a day.",
+    limit: "You have already imported 5 resumes today. Come back tomorrow, or fill in the fields by hand.",
     busy: "The service is very busy right now. Please try again a little later.",
-    empty: "Write a few lines about your experience or add your old CV.",
-    net: "Connection failed. Check your internet connection and try again."
+    empty: "First choose your old resume (PDF or photo).",
+    net: "Could not connect. Check your connection and try again.",
+    limit_tl: "You have tailored your resume 30 times today. Come back tomorrow to tailor more.",
+    slow: "Wait a few seconds before tailoring again."
   };
   function aiPost(path, payload) {
     /* 13 nov 2026 : Pass CVLibre (assets/cvpass.js) : 50 IA par jour, le jeton du compte sert de clé */
-    var PK = window.CVP && window.CVP.tok(); if (PK) payload.key = PK; else payload.lang = "en"; if (window.CVPASS && window.CVPASS.key()) payload.key = window.CVPASS.key();
+    var PK = window.CVP && window.CVP.tok(); if (PK) payload.key = PK; else if (window.CVPASS && window.CVPASS.key()) payload.key = window.CVPASS.key();
+    /* 16 déc 2026 : identifiant d'appareil anonyme (limite par appareil de « Adapter mon CV ») */
+    try { var DV = localStorage.getItem("cvlibre.dev"); if (!/^[a-z0-9]{16,40}$/.test(DV || "")) { DV = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 32); localStorage.setItem("cvlibre.dev", DV); } payload.dev = DV; } catch (e) {}
+    payload.lang = "en"; payload.cc = "US";
     return fetch(AI + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); })
       .catch(function () { return { error: "net" }; });
   }
-  var leftTxt = function (n) { return typeof n === "number" ? " You have " + n + " use" + (n > 1 ? "s" : "") + " left today." : ""; };
+  var leftTxt = function (n) { return typeof n === "number" ? " " + n + " use" + (n > 1 ? "s" : "") + " left today." : ""; };
   var aiMsg = $("#ai-msg"), aiGo = $("#ai-go"), aiUndo = $("#ai-undo"), aiPrev = null;
   function str(x) { return typeof x === "string" ? x.trim() : ""; }
   function normCV(cv) {
@@ -322,10 +398,10 @@
     return new Promise(function (ok, ko) {
       if (!f) return ok(null);
       if (f.type === "application/pdf") {
-        if (f.size > 4 * 1024 * 1024) return ko("This PDF is over 4 MB. Make it smaller or paste its text above.");
-        var rd = new FileReader(); rd.onload = function () { ok({ type: f.type, data: String(rd.result).split(",")[1] }); }; rd.onerror = function () { ko("This file cannot be read."); }; rd.readAsDataURL(f); return;
+        if (f.size > 4 * 1024 * 1024) return ko("This PDF is over 4 MB. Please use a smaller file.");
+        var rd = new FileReader(); rd.onload = function () { ok({ type: f.type, data: String(rd.result).split(",")[1] }); }; rd.onerror = function () { ko("Could not read the file."); }; rd.readAsDataURL(f); return;
       }
-      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return ko("Format not supported. Use a PDF or a photo (JPEG, PNG).");
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return ko("Unsupported format. Use a PDF or a photo (JPEG, PNG).");
       var url = URL.createObjectURL(f), img = new Image();
       img.onload = function () {
         var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
@@ -333,25 +409,26 @@
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
         ok({ type: "image/jpeg", data: c.toDataURL("image/jpeg", 0.85).split(",")[1] });
       };
-      img.onerror = function () { URL.revokeObjectURL(url); ko("This image cannot be read."); };
+      img.onerror = function () { URL.revokeObjectURL(url); ko("Could not read the image."); };
       img.src = url;
     });
   }
-  aiGo.addEventListener("click", function () {
-    var text = $("#ai-text").value.trim(), f = $("#ai-file").files && $("#ai-file").files[0];
-    if (!text && !f) { aiMsg.textContent = ERR.empty; return; }
-    aiGo.disabled = true; aiGo.textContent = "AI is working..."; aiMsg.textContent = "This takes 5 to 15 seconds.";
+  if (aiGo) aiGo.addEventListener("click", function () {
+    var tx = $("#ai-text"), text = tx ? tx.value.trim() : "", f = $("#ai-file").files && $("#ai-file").files[0];
+    if (!text && !f) { aiMsg.textContent = "First choose your old resume (PDF or photo)."; return; }
+    aiGo.disabled = true; aiGo.textContent = "Reading your resume..."; aiMsg.textContent = "This takes 5 to 15 seconds.";
     fileToPayload(f).then(function (file) {
       return aiPost("/fill", { text: text, file: file });
     }, function (m) { return { error: "local", msg: m }; }).then(function (j) {
-      aiGo.disabled = false; aiGo.textContent = "Fill in my CV";
-      if (j.error || !j.cv) { aiMsg.textContent = j.msg || ERR[j.error] || "The AI did not manage it this time. Try again, this attempt does not count."; return; }
+      aiGo.disabled = false; aiGo.textContent = "Fill in my resume";
+      if (j.error || !j.cv) { aiMsg.textContent = j.msg || ERR[j.error] || "The AI did not manage this time. Try again, this use is not counted."; return; }
       aiPrev = clone(S); setState(normCV(j.cv)); aiUndo.hidden = false;
-      aiMsg.textContent = "Done. Read everything and correct it: the AI can make mistakes." + leftTxt(j.left);
+      aiMsg.textContent = "Done. Read everything and fix it: automatic reading can make mistakes." + leftTxt(j.left);
       $("#f-name").scrollIntoView({ block: "nearest" });
     });
   });
-  aiUndo.addEventListener("click", function () { if (aiPrev) { setState(aiPrev); aiPrev = null; } aiUndo.hidden = true; aiMsg.textContent = "Your previous CV is back."; });
+  var aiF = $("#ai-file"), aiFn = $("#ai-file-name"); if (aiF && aiFn) aiF.addEventListener("change", function () { aiFn.textContent = aiF.files && aiF.files[0] ? aiF.files[0].name : ""; });
+  if (aiUndo) aiUndo.addEventListener("click", function () { if (aiPrev) { setState(aiPrev); aiPrev = null; } aiUndo.hidden = true; aiMsg.textContent = "Your previous resume is back."; });
 
   /* ---------- adapter le CV à une offre (IA) ---------- */
   var tlGo = $("#tl-go"), tlMsg = $("#tl-msg"), tlRes = $("#tl-res"), tlUndo = $("#tl-undo"), tlPrev = null;
@@ -369,23 +446,23 @@
     }
     tlGo.addEventListener("click", function () {
       var ad = $("#tl-ad").value.trim();
-      if (ad.length < 60) { tlMsg.textContent = "Paste the full job advert (at least a few lines)."; return; }
+      if (ad.length < 60) { tlMsg.textContent = "Paste the full job posting (at least a few lines)."; return; }
       var hasCv = (S.title || S.summary || S.skills || (S.exp || []).some(function (e) { return e.role || e.desc; }));
-      if (!hasCv) { tlMsg.textContent = "Fill in your CV first (or use \"Fill in with AI\" above), then tailor it."; return; }
+      if (!hasCv) { tlMsg.textContent = "First fill in your resume (or import your old one above), then tailor it."; return; }
       var cv = { title: S.title, summary: S.summary, skills: S.skills, exp: (S.exp || []).map(function (e) { return { role: e.role, company: e.company, desc: e.desc }; }), edu: (S.edu || []).map(function (e) { return { degree: e.degree }; }) };
-      tlGo.disabled = true; tlGo.textContent = "AI is reading the advert..."; tlMsg.textContent = "This takes 5 to 20 seconds."; tlRes.hidden = true;
+      tlGo.disabled = true; tlGo.textContent = "The AI is reading the job posting..."; tlMsg.textContent = "This takes 5 to 20 seconds."; tlRes.hidden = true;
       aiPost("/tailor", { ad: ad, cv: JSON.stringify(cv) }).then(function (j) {
-        tlGo.disabled = false; tlGo.textContent = "Tailor my CV";
-        if (j.error || !j.tailor) { tlMsg.textContent = ERR[j.error] || "The AI did not manage it this time. Try again, this attempt does not count."; return; }
-        showTailor(j.tailor); tlMsg.textContent = "Here are the suggestions. Tick what you want to keep, then apply." + leftTxt(j.left);
+        tlGo.disabled = false; tlGo.textContent = "Tailor my resume";
+        if (j.error || !j.tailor) { tlMsg.textContent = ERR[j.error] || "The AI did not manage this time. Try again, this use is not counted."; return; }
+        showTailor(j.tailor); tlMsg.textContent = "Here are the suggestions. Check what you want to keep, then apply." + leftTxt(j.left);
       });
     });
-    tlUndo.addEventListener("click", function () { if (tlPrev) { setState(tlPrev); tlPrev = null; } tlUndo.hidden = true; tlMsg.textContent = "Your previous CV is back."; });
+    tlUndo.addEventListener("click", function () { if (tlPrev) { setState(tlPrev); tlPrev = null; } tlUndo.hidden = true; tlMsg.textContent = "Your previous resume is back."; });
   }
   function showTailor(t) {
     var items = [];
-    if (str(t.title) && str(t.title) !== S.title) items.push({ k: "title", lab: "Target job", old: S.title, val: str(t.title) });
-    if (str(t.summary) && str(t.summary) !== S.summary) items.push({ k: "summary", lab: "Profile", old: S.summary, val: str(t.summary) });
+    if (str(t.title) && str(t.title) !== S.title) items.push({ k: "title", lab: "Job title", old: S.title, val: str(t.title) });
+    if (str(t.summary) && str(t.summary) !== S.summary) items.push({ k: "summary", lab: "Summary", old: S.summary, val: str(t.summary) });
     var sk = Array.isArray(t.skills) ? t.skills.map(str).filter(Boolean).join(", ") : str(t.skills);
     if (sk && sk !== S.skills) items.push({ k: "skills", lab: "Skills", old: S.skills, val: sk });
     (Array.isArray(t.exp) ? t.exp : []).forEach(function (e) {
@@ -395,22 +472,22 @@
     var kw = (Array.isArray(t.missing) ? t.missing : []).map(str).filter(Boolean).slice(0, 12);
     var tips = (Array.isArray(t.tips) ? t.tips : []).map(str).filter(Boolean).slice(0, 4);
     var h = "";
-    if (typeof t.match === "number") h += '<p class="tl-score">Match with the advert before tailoring: <strong>' + Math.max(0, Math.min(100, Math.round(t.match))) + '%</strong> <span class="hint">(an estimate, not a guarantee)</span></p>';
+    if (typeof t.match === "number") h += '<p class="tl-score">Match with the job posting before tailoring: <strong>' + Math.max(0, Math.min(100, Math.round(t.match))) + '%</strong> <span class="hint">(a rough guide, not a guarantee)</span></p>';
     if (items.length) {
       h += '<ul class="tl-list">' + items.map(function (it, n) {
         return '<li><label class="tl-item"><input type="checkbox" checked data-n="' + n + '"><span><strong>' + esc(it.lab) + '</strong><span class="tl-new">' + esc(it.val).replace(/\n/g, "<br>") + '</span>' + (it.old ? '<span class="tl-old">Before: ' + esc(it.old).replace(/\n/g, "<br>") + '</span>' : '') + '</span></label></li>';
       }).join("") + '</ul><div class="ai-actions"><button type="button" class="btn btn-sm" id="tl-apply">Apply selected changes</button></div>';
-    } else h += '<p class="hint">Your CV already matches the advert well: nothing to change in the text.</p>';
-    if (kw.length) h += '<p class="tl-h">Keywords from the advert missing from your CV</p><p class="tl-kw">' + kw.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join("") + '</p><p class="hint">Only add them if they are true for you: a recruiter will check at interview.</p>';
+    } else h += '<p class="hint">Your resume already matches the posting well: nothing to change in the text.</p>';
+    if (kw.length) h += '<p class="tl-h">Keywords from the posting missing from your resume</p><p class="tl-kw">' + kw.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join("") + '</p><p class="hint">Only add them if they are true for you: a recruiter will check in the interview.</p>';
     if (tips.length) h += '<p class="tl-h">Tips</p><ul class="tl-tips">' + tips.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
     tlRes.innerHTML = h; tlRes.hidden = false;
     var ap = $("#tl-apply");
     if (ap) ap.addEventListener("click", function () {
       var n2 = clone(S), done = 0;
       $$("#tl-res input[data-n]").forEach(function (c) { if (!c.checked) return; var it = items[+c.dataset.n]; if (it.k === "exp") n2.exp[it.i].desc = it.val; else n2[it.k] = it.val; done++; });
-      if (!done) { tlMsg.textContent = "Tick at least one suggestion."; return; }
+      if (!done) { tlMsg.textContent = "Check at least one suggestion."; return; }
       tlPrev = clone(S); setState(n2); tlUndo.hidden = false; tlRes.hidden = true;
-      tlMsg.textContent = done + " change" + (done > 1 ? "s" : "") + " applied. Read your CV again: the AI can make mistakes.";
+      tlMsg.textContent = done + " change" + (done > 1 ? "s" : "") + " applied. Read your resume again: the AI can make mistakes.";
     });
   }
 
@@ -437,9 +514,9 @@
   rst.addEventListener("click", function () {
     if (rst.dataset.arm !== "1") {
       rst.dataset.arm = "1"; rst.textContent = "Confirm: clear everything";
-      rstT = setTimeout(function () { rst.dataset.arm = ""; rst.textContent = "Start from scratch"; }, 4000); return;
+      rstT = setTimeout(function () { rst.dataset.arm = ""; rst.textContent = "Start over"; }, 4000); return;
     }
-    clearTimeout(rstT); rst.dataset.arm = ""; rst.textContent = "Start from scratch";
+    clearTimeout(rstT); rst.dataset.arm = ""; rst.textContent = "Start over";
     var keepTpl = S.tpl, keepAcc = S.accent, keepFnt = S.fnt || {}, keepSize = S.size || "", keepSpace = S.space || "";
     S = { tpl: keepTpl, accent: keepAcc, fnt: keepFnt, size: keepSize, space: keepSpace, photo: "", name: "", title: "", email: "", phone: "", city: "", link: "", summary: "", exp: [clone(LISTS.exp.blank)], edu: [clone(LISTS.edu.blank)], skills: "", langs: [clone(LISTS.langs.blank)], hobbies: "" };
     $$("[data-k]").forEach(function (el) { el.value = ""; });
@@ -459,14 +536,14 @@
   $("#import-file").addEventListener("change", function (e) {
     var f = e.target.files && e.target.files[0]; e.target.value = "";
     if (!f) return;
-    if (f.size > 3e6) { passMsg.textContent = "This file is too large to be a CVLibre CV."; passMsg.hidden = false; return; }
+    if (f.size > 3e6) { passMsg.textContent = "This file is too large to be a CVLibre resume."; passMsg.hidden = false; return; }
     var r = new FileReader();
     r.onload = function () {
       try {
         var o = JSON.parse(r.result);
         if (!o || typeof o !== "object" || !Array.isArray(o.exp) || typeof o.name !== "string") throw 0;
         passMsg.hidden = true; setState(Object.assign(clone(CVR.sample), o));
-      } catch (x) { passMsg.textContent = "This file is not a CV exported from CVLibre."; passMsg.hidden = false; }
+      } catch (x) { passMsg.textContent = "This file is not a resume exported from CVLibre."; passMsg.hidden = false; }
     };
     r.readAsText(f);
   });

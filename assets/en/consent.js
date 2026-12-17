@@ -1,18 +1,17 @@
-/* Généré par tools/i18n/build.py depuis assets/consent.js : ne pas modifier à la main. */
 /* 12 nov 2026 (Jeremy) : consentement aux cookies publicitaires (Google AdSense). Aucune pub n'est demandée avant le choix.
    Refus : annonces non personnalisées. Choix gardé 6 mois. Le lien « Cookies » en bas de page rouvre la fenêtre. */
 (function () {
   try {
     /* 13 nov 2026 (Jeremy) : Pass CVLibre = aucune pub. Le Pass est gardé dans localStorage par assets/cvpass.js (chargé ici sur toutes les pages). */
-    var PASS = false; try { var pv = JSON.parse(localStorage.getItem("cvlibre.cvpass") || "null"); PASS = !!(pv && pv.u > Date.now()); } catch (e) {}
-    try { var cs = document.createElement("script"); cs.src = "/assets/cvpass.js?v=20261113z"; cs.defer = true; document.head.appendChild(cs); } catch (e) {}
+    /* 17 déc 2026 : le Pass n'existe plus, les anciens détenteurs voient aussi la pub */ var PASS = false;
+    /* 15 déc 2026 (Jeremy, 19h48) : CVLibre redevient entièrement gratuit, plus de CVLibre+ : cvpass.js n'est plus chargé */ if (0) try { var cs = document.createElement("script"); cs.src = "/assets/cvpass.js?v=20261215d"; cs.defer = true; document.head.appendChild(cs); } catch (e) {}
     if (PASS) {
       document.documentElement.classList.add("cvl-pass");
       var hs = document.createElement("style"); hs.textContent = ".ad-in,ins.adsbygoogle,.adsbygoogle{display:none!important}"; document.head.appendChild(hs);
       return;
     }
     /* 21 nov 2026 : encart partenaire NordVPN dans les articles (pas pour le Pass, d'où sa place après le retour ci-dessus) */
-    try { var ps = document.createElement("script"); ps.src = "/assets/partner.js?v=20261121"; ps.defer = true; (document.body || document.head).appendChild(ps); } catch (e) {}
+    /* 10 déc 2026 (Jeremy) : plus de pub NordVPN */ if (0) try { var ps = document.createElement("script"); ps.src = "/assets/partner.js?v=20261121"; ps.defer = true; (document.body || document.head).appendChild(ps); } catch (e) {}
     var K = "cvlibre.consent", c = null;
     try { var v = JSON.parse(localStorage.getItem(K) || "null"); if (v && v.t && Date.now() - v.t < 15552000000) c = v.v; } catch (e) {}
     var A = window.adsbygoogle = window.adsbygoogle || [];
@@ -22,7 +21,7 @@
       hide();
       var b = document.createElement("div"); b.id = "cvl-ck"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Cookies");
       b.innerHTML = '<style>#cvl-ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483646;max-width:620px;margin:0 auto;background:#fff;color:#1b1f27;border:1px solid #d5dbe6;border-radius:14px;padding:16px 18px;font:15px/1.5 "Source Sans 3",Arial,sans-serif;box-shadow:0 10px 40px rgba(16,24,40,.18)}#cvl-ck p{margin:0 0 12px}#cvl-ck a{color:#1f4fd8}#cvl-ck .r{display:flex;gap:10px;flex-wrap:wrap}#cvl-ck button{flex:1;min-width:130px;cursor:pointer;font:700 15px "Source Sans 3",Arial,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid #1f4fd8;background:#fff;color:#1f4fd8}#cvl-ck button:focus-visible{outline:3px solid #1f4fd8;outline-offset:2px}@media print{#cvl-ck{display:none!important}}</style>'
-        + '<p>CVLibre is 100% free thanks to advertising (Google AdSense). Do you accept advertising cookies for personalised ads? If you decline, you will see non-personalised ads. <a href="/en/privacy/">Learn more</a></p>'
+        + '<p>CVLibre is free thanks to ads (Google AdSense). Do you accept advertising cookies for personalized ads? If you decline, you will see non-personalized ads. <a href="/en/privacy/">Learn more</a></p>'
         + '<div class="r"><button type="button" data-v="no">Decline all</button><button type="button" data-v="yes">Accept all</button></div>';
       b.addEventListener("click", function (e) {
         var v = e.target && e.target.getAttribute ? e.target.getAttribute("data-v") : null; if (!v) return;

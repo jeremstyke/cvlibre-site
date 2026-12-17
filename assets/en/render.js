@@ -1,5 +1,4 @@
-/* Généré par tools/i18n/build.py depuis assets/render.js : ne pas modifier à la main. */
-/* Génère le HTML de la feuille de CV à partir de l'état. Partagé par l'accueil et le créateur. */
+/* English (US) copy, made by tools/en/build.py from assets/render.js. Do not edit by hand. */
 (function () {
   "use strict";
   var esc = function (s) {
@@ -9,7 +8,7 @@
   };
   var clean = function (s) { return String(s == null ? "" : s).trim(); };
 
-  // Texte libre : les lignes qui commencent par "-" ou "•" deviennent une liste à puces.
+  // Free text: lines starting with "-" or "•" become a bullet list.
   function fmt(text) {
     var lines = clean(text).split(/\r?\n/), out = "", list = [];
     var flush = function () { if (list.length) { out += "<ul>" + list.join("") + "</ul>"; list = []; } };
@@ -53,7 +52,7 @@
       return clean(l.name) ? "<li><b>" + esc(l.name) + "</b>" + (clean(l.level) ? "<span>" + esc(l.level) + "</span>" : "") + "</li>" : "";
     });
     var hobbies = clean(s.hobbies);
-    var main = sec("Profile", clean(s.summary) ? '<div class="c-desc">' + fmt(s.summary) + "</div>" : "") +
+    var main = sec("Summary", clean(s.summary) ? '<div class="c-desc">' + fmt(s.summary) + "</div>" : "") +
       sec("Work experience", exp) + sec("Education", edu);
     var side = (contact ? '<section class="c-sec c-contact-s"><h2>Contact</h2>' + contact + "</section>" : "") +
       sec("Skills", skills.length ? '<ul class="c-tags">' + skills.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>" : "") +
@@ -69,19 +68,19 @@
 
   var sample = {
     tpl: "moderne", accent: "#1f4fd8", photo: "",
-    name: "Emily Carter", title: "Digital Marketing Executive",
-    email: "emily.carter@example.com", phone: "07700 900123", city: "Manchester", link: "linkedin.com/in/emily-carter",
-    summary: "Digital marketing executive with 5 years of agency and in-house experience. I help brands grow their audience with clear content and data-driven campaigns. Looking for a Marketing Manager role.",
+    name: "Jordan Taylor", title: "Digital Marketing Specialist",
+    email: "jordan.taylor@example.com", phone: "(555) 012-3456", city: "Denver, CO", link: "linkedin.com/in/jordan-taylor",
+    summary: "Marketing specialist with 5 years of agency and in-house experience. I help brands grow with clear content and measurable campaigns. Looking for a marketing manager role.",
     exp: [
-      { role: "Digital Marketing Executive", company: "Northern Studio", city: "Manchester", from: "Sep 2022", to: "Present", desc: "- Managed 4 social media channels (+38% followers in one year)\n- Wrote the monthly newsletter (6,200 subscribers)\n- Ran a £10,000 yearly paid advertising budget" },
-      { role: "Marketing Assistant", company: "Brightside Agency", city: "Salford", from: "Sep 2020", to: "Aug 2022", desc: "- Created content for 12 clients\n- Tracked analytics and wrote monthly reports" }
+      { role: "Digital Marketing Specialist", company: "Northfield Studio", city: "Denver, CO", from: "Sep 2022", to: "Present", desc: "- Grew 4 social media accounts (+38% followers in one year)\n- Wrote the monthly newsletter (6,200 subscribers)\n- Managed a $12,000 yearly ad budget" },
+      { role: "Marketing Assistant", company: "Brightline Agency", city: "Boulder, CO", from: "Sep 2020", to: "Aug 2022", desc: "- Created content for 12 clients\n- Tracked analytics and wrote monthly reports" }
     ],
     edu: [
-      { degree: "MA Digital Media and Communications", school: "University of Manchester", from: "2019", to: "2020", desc: "" },
-      { degree: "BA (Hons) Media and Communication", school: "University of Leeds", from: "2016", to: "2019", desc: "" }
+      { degree: "M.A. in Digital Media", school: "State University", from: "2018", to: "2020", desc: "" },
+      { degree: "B.A. in Communications", school: "State University", from: "2014", to: "2018", desc: "" }
     ],
     skills: "Content strategy, Social media, Copywriting, Canva, Google Analytics, Mailchimp",
-    langs: [{ name: "English", level: "Native" }, { name: "Spanish", level: "Fluent (C1)" }, { name: "French", level: "Intermediate" }],
+    langs: [{ name: "English", level: "Native" }, { name: "Spanish", level: "Fluent" }],
     hobbies: "Photography, hiking, volunteering at a local food bank"
   };
 

@@ -28,6 +28,8 @@
     try { of(URL_, { method: "POST", keepalive: true, headers: { "content-type": "application/json", apikey: KEY }, body: JSON.stringify({ p: path, e: ev, r: ref, d: dev, x: x || null }) }).catch(function () {}); } catch (e) {}
   }
   send("view");
+  /* 18 déc 2026 : les autres scripts (builder.js, candidatures.js...) comptent leurs actions avec window.cvlHit */
+  window.cvlHit = function (ev, x) { if (/^[a-z_0-9]{2,30}$/.test(ev || "")) send(ev, x); };
   window.CVSTAT = send;
 
   // Appels à l'IA : on compte l'action (remplir, reformuler, lettre...), jamais le contenu.
