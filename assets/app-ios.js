@@ -19,7 +19,7 @@
   var POMME = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>';
   function carte(src, petit) {
     var a = document.createElement("a"); a.className = "appli" + (petit ? " appli-p" : ""); a.href = URL_APP; a.rel = "noopener";
-    a.innerHTML = '<img src="/assets/appli-ios-192.png" alt="" width="56" height="56"><span class="ap-t"><b>Nouveau : l\'appli ' + (IPAD ? "iPad" : "iPhone") + '</b><span>CV et lettre gratuits, sans inscription</span></span><span class="ap-b">' + POMME + 'App Store</span>';
+    a.innerHTML = '<img src="/assets/appli-ios-192.png" alt="" width="56" height="56"><span class="ap-t"><b>Nouveau : l\'appli ' + (IPAD ? "iPad" : "iPhone") + '</b><span>Gratuite, sans inscription</span></span><span class="ap-b">' + POMME + 'App Store</span>';
     a.addEventListener("click", function () { stat("clic:" + src); });
     stat("vu:" + src);
     return a;
@@ -29,10 +29,10 @@
     var st = document.createElement("style");
     st.textContent = ".appli{display:flex;align-items:center;gap:14px;margin:18px 0 0;max-width:560px;padding:12px 14px;border-radius:18px;background:#fff;color:#14213d;text-decoration:none;box-shadow:0 8px 26px rgba(15,27,61,.16);text-align:left}" +
       ".appli img{flex:none;width:56px;height:56px;border-radius:13px;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}.appli .ap-t{flex:1;min-width:0;line-height:1.3}" +
-      ".appli .ap-t b{display:block;font-size:17px}.appli .ap-t span{display:block;font-size:14px;color:#4a5878}" +
+      ".appli .ap-t b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.appli .ap-t span{display:block;font-size:14px;color:#4a5878}" +
       ".appli .ap-b{flex:none;display:inline-flex;align-items:center;gap:5px;background:#000;color:#fff;font-weight:700;font-size:14px;padding:9px 13px;border-radius:12px}" +
       ".appli:hover .ap-b{background:#222}.appli-p{margin:26px 0;border:1.5px solid #d6deef;box-shadow:none}" +
-      "@media(max-width:480px){.appli{gap:10px;padding:10px 12px}.appli img{width:48px;height:48px;border-radius:11px}.appli .ap-t b{font-size:15px}.appli .ap-t span{font-size:13px}.appli .ap-b{padding:8px 10px;font-size:13px}}";
+      "@media(max-width:480px){.appli{gap:10px;padding:10px 12px;max-width:none}.hero .hero-cta .btn{display:flex;justify-content:center;width:100%}.cv-lead+.appli{margin-bottom:14px}.appli img{width:48px;height:48px;border-radius:11px}.appli .ap-t b{font-size:15px}.appli .ap-t span{font-size:13px}.appli .ap-b{padding:8px 10px;font-size:13px}}";
     document.head.appendChild(st);
     var p = location.pathname, x;
     if (p === "/") { x = document.querySelector(".hero .hero-cta"); if (x) x.parentNode.insertBefore(carte("accueil"), x.nextSibling); }
