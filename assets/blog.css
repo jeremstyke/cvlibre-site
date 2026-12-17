@@ -162,3 +162,8 @@ mark.ph { background: var(--wash); color: var(--acc-ink); padding: 1px 6px; bord
 .ad-in { margin: 28px 0; clear: both; }
 .ad-in:has(ins[data-ad-status="unfilled"]), .ad-in:not(:has(ins iframe)) { margin: 0; }
 .b-ad { grid-column: 1 / -1; }
+/* 17 déc 2026 (Jeremy) : bannière discrète, marquée « Publicité », avec de l'espace autour */
+.ad-ban { margin: 36px auto !important; padding-top: 4px; text-align: center; }
+.ad-ban::before { content: "Publicité"; display: block; font-size: 11px; letter-spacing: .02em; color: #8a94a6; margin-bottom: 6px; }
+.ad-ban:has(ins[data-ad-status="unfilled"]), .ad-ban:not(:has(ins iframe)) { margin: 0 !important; padding: 0; }
+.ad-ban:has(ins[data-ad-status="unfilled"])::before, .ad-ban:not(:has(ins iframe))::before { display: none; }

@@ -484,3 +484,8 @@ html[lang^="de"] .btn, html[lang^="de"] .nav, html[lang^="de"] .brand { -webkit-
 /* 16/12/2026 : lien Lettre de motivation visible dans l'en-tête sur mobile */
 @media (max-width: 760px) { .nav a[href="/lettre-de-motivation/"]:not(.btn) { display: inline; font-size: .9rem; white-space: nowrap; } }
 @media (max-width: 360px) { .nav a[href="/lettre-de-motivation/"]:not(.btn) { display: none; } }
+/* 17 déc 2026 (Jeremy) : bannière discrète, marquée « Publicité », avec de l'espace autour */
+.ad-ban { margin: 36px auto !important; padding-top: 4px; text-align: center; }
+.ad-ban::before { content: "Publicité"; display: block; font-size: 11px; letter-spacing: .02em; color: #8a94a6; margin-bottom: 6px; }
+.ad-ban:has(ins[data-ad-status="unfilled"]), .ad-ban:not(:has(ins iframe)) { margin: 0 !important; padding: 0; }
+.ad-ban:has(ins[data-ad-status="unfilled"])::before, .ad-ban:not(:has(ins iframe))::before { display: none; }
