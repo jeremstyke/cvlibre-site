@@ -11,7 +11,9 @@ from examples_data import EXAMPLES
 src = open("tools/en/pages.py", encoding="utf-8").read()
 ns = {"__file__": os.path.abspath("tools/en/pages.py")}
 exec(src.split("FRWORD = ")[0], ns)
-head, HEADER, FOOTER, V = ns["head"], ns["HEADER"], ns["FOOTER"], ns["V"]
+head, V = ns["head"], ns["V"]
+HEADER_F, FOOTER = ns["light_header"], ns["LIGHT_FOOTER"]
+ART = json.load(open("tools/en/blog_art.json"))
 E = lambda x: html.escape(x, quote=True)
 
 def slugify(t):
@@ -19,16 +21,9 @@ def slugify(t):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 STYLE = """<style>
-.exr-hero{display:grid;gap:28px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,420px);padding-top:28px;padding-bottom:8px}
-.exr-hero h1{line-height:1.15}
-@media(max-width:860px){.exr-hero{grid-template-columns:1fr}}
-.exr-frame{background:#fff;border:1px solid #dbe1ec;border-radius:12px;box-shadow:0 18px 40px rgba(16,33,63,.12);overflow:hidden;aspect-ratio:8.5/11}
-.exr-frame .sheet{transform-origin:top left}
+.post-cover.exr-frame{background:#fff;aspect-ratio:8.5/11;position:relative}
+.exr-frame .sheet{transform-origin:top left;position:absolute;left:0;top:0}
 .exr-cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
-.exr-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:20px 0 40px}
-.exr-card{display:block;background:#fff;border:1px solid #dbe1ec;border-radius:12px;padding:18px;text-decoration:none;color:inherit}
-.exr-card b{display:block;font-size:1.1rem;margin-bottom:4px}.exr-card span{color:#4a5568;font-size:.95rem}
-.exr-card:hover{border-color:#1f4fd8}
 </style>"""
 
 def resume_js(sample, frame_id):
@@ -37,6 +32,14 @@ def resume_js(sample, frame_id):
 var f=document.getElementById("%s"),sh=document.createElement("div");sh.className="sheet t-classique";sh.style.setProperty("--acc",S.accent);sh.innerHTML=CVR.render(S);f.appendChild(sh);
 function fit(){sh.style.transform="scale("+(f.clientWidth/sh.offsetWidth)+")"}fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 var u=document.getElementById("use-ex");if(u)u.addEventListener("click",function(e){e.preventDefault();try{var o=JSON.parse(localStorage.getItem("cvlibre.en.v1")||"null");if(o&&(o.name||"").trim()&&u.dataset.arm!=="1"){u.dataset.arm="1";u.textContent="This replaces your current draft. Click again";return}localStorage.setItem("cvlibre.en.v1",JSON.stringify(S))}catch(x){}try{window.cvlHit&&window.cvlHit("ex_use",%s)}catch(x){}location.href="/en/resume-builder/"})})();</script>""" % (V, json.dumps(sample, ensure_ascii=False), frame_id, json.dumps(frame_id))
+
+def card(b):
+    i = EXAMPLES.index(b) % len(ART["covers"])
+    w = len(re.sub("<[^>]+>", " ", b["body"]).split())
+    return """<a class="card cat-cv" href="/en/resume-examples/%s/">
+      <span class="card-cover">%s</span>
+      <span class="card-body"><span class="pill">Resume</span><strong class="card-title">%s</strong><span class="card-desc">%s</span><span class="card-meta">%d min read</span></span>
+    </a>""" % (b["slug"], ART["covers"][i], E(b["title"]), E(b["desc"]), max(3, round(w / 200)))
 
 pages = []
 for a in EXAMPLES:
@@ -67,17 +70,19 @@ for a in EXAMPLES:
 <a class="skip" href="#main">Skip to content</a>
 %s
 <main id="main" class="blog cat-cv">
-  <div class="wrap exr-hero">
-    <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/resume-examples/">Resume examples</a></nav>
-      <h1>%s</h1>
-      <p class="standfirst">%s</p>
-      <p class="meta">%d min read<span aria-hidden="true"> · </span>Updated December 18, 2026</p>
-      <div class="exr-cta"><a class="btn" id="use-ex" href="/en/resume-builder/">Use this example</a><a class="btn btn-ghost" href="/en/resume-builder/">Start from scratch</a></div>
-      <p class="hint" style="margin-top:10px">Free, no sign-up. The example opens in the builder: change every detail to make it yours, then download the PDF.</p>
+  <header class="post-hero">
+    <div class="wrap post-hero-in">
+      <div class="post-hero-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/resume-examples/">Resume examples</a></nav>
+        <span class="pill">Resume</span>
+        <h1>%s</h1>
+        <p class="standfirst">%s</p>
+        <p class="meta">%d min read<span aria-hidden="true"> · </span>Updated December 18, 2026</p>
+        <div class="exr-cta"><a class="btn" id="use-ex" href="/en/resume-builder/">Use this example</a><a class="btn btn-ghost" href="/en/resume-builder/">Start from scratch</a></div>
+      </div>
+      <div class="post-cover exr-frame" id="exr" role="img" aria-label="%s resume example"></div>
     </div>
-    <div class="exr-frame" id="exr" role="img" aria-label="%s resume example"></div>
-  </div>
+  </header>
   <div class="wrap post-grid">
     <aside class="toc" aria-label="Contents">
       <details class="toc-m"><summary>Contents</summary>%s</details>
@@ -88,15 +93,16 @@ for a in EXAMPLES:
 <p><a class="btn" href="/en/resume-builder/">Build my resume for free</a></p>
     </article>
   </div>
-  <section class="wrap" style="margin-bottom:40px"><h2>More resume examples</h2><div class="exr-grid">%s</div></section>
+  <section class="wrap rel" aria-labelledby="rel-h"><h2 id="rel-h">More resume examples</h2><div class="b-grid">%s</div></section>
 </main>
 %s
 %s
+<script src="/assets/en/nl.js?v=%s" defer></script>
 </body>
 </html>
-""" % (V, STYLE, json.dumps(ld, ensure_ascii=False), HEADER, E(a["title"]), E(a["desc"]), max(3, round(words / 200)), E(a["job"]), toc, toc, body,
-       "".join('<a class="exr-card" href="/en/resume-examples/%s/"><b>%s</b><span>Resume example and tips</span></a>' % (b["slug"], E(b["job"])) for b in others),
-       FOOTER, resume_js(a["sample"], "exr"))
+""" % (V, STYLE, json.dumps(ld, ensure_ascii=False), HEADER_F("/en/resume-examples/"), E(a["title"]), E(a["desc"]), max(3, round(words / 200)), E(a["job"]), toc, toc, body,
+       "".join(card(b) for b in others[:3]),
+       FOOTER, resume_js(a["sample"], "exr"), V)
     d = path.strip("/"); os.makedirs(d, exist_ok=True)
     open(d + "/index.html", "w", encoding="utf-8").write(out)
     pages.append(path); print("ok", path, words, "words")
@@ -104,21 +110,29 @@ for a in EXAMPLES:
 # page d'index
 idx = head("/en/resume-examples/", "Free Resume Examples by Job | CVLibre", "Free resume examples for popular US jobs: cashier, server, customer service, warehouse, retail and CNA. Open any example in the builder and make it yours.", "/blog/") + """
 <link rel="stylesheet" href="/assets/blog.css?v=20261217a">
-%s
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 %s
-<main id="main" class="wrap" style="padding-top:24px">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true"> / </span><span>Resume examples</span></nav>
-  <h1>Free resume examples by job</h1>
-  <p class="lead">Each example comes with tips written for US employers. Open one in the builder, replace the details with your own and download your resume as a PDF, for free.</p>
-  <div class="exr-grid">%s</div>
+<main id="main" class="blog">
+  <section class="b-hero"><div class="wrap b-hero-in">
+    <div>
+      <h1>Resume examples for real jobs, with no jargon.</h1>
+      <p class="lead">Free examples written for US employers, with tips you can use today. Open one in the builder and make it yours.</p>
+      <p class="hero-cta"><a class="btn" href="/en/resume-builder/">Build my resume</a></p>
+    </div>
+    <div class="hero-art-wrap">%s</div>
+  </div></section>
+  <div class="ad-in ad-ban wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6295471606" data-ad-format="horizontal" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+  <section class="wrap" aria-labelledby="all-h">
+    <div class="list-head"><h2 id="all-h" class="sec-h">All resume examples</h2></div>
+    <div class="b-grid">%s</div>
+  </section>
 </main>
 %s
 </body>
 </html>
-""" % (STYLE, HEADER, "".join('<a class="exr-card" href="/en/resume-examples/%s/"><b>%s</b><span>%s</span></a>' % (b["slug"], E(b["job"]), E(b["desc"].split(",")[0])) for b in EXAMPLES), FOOTER)
+""" % (HEADER_F("/en/resume-examples/"), ART["art"], "".join(card(b) for b in EXAMPLES), FOOTER)
 os.makedirs("en/resume-examples", exist_ok=True)
 open("en/resume-examples/index.html", "w", encoding="utf-8").write(idx); pages.insert(0, "/en/resume-examples/")
 sm = open("sitemap.xml", encoding="utf-8").read()

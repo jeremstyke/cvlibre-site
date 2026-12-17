@@ -1,11 +1,10 @@
-/* Généré par tools/i18n/build.py depuis assets/space.js : ne pas modifier à la main. */
-/* Mon espace : liste des CV et des lettres enregistrés. */
+/* English (US) copy, made by tools/en/build.py from assets/space.js. Do not edit by hand. */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var A = window.CVAUTH;
   if (!A) { $("#sp-who").textContent = "This page could not load. Please reload it."; return; }
-  function fmt(d) { return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  function fmt(d) { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   function row(box, table, r, openUrl, label) {
     var d = document.createElement("div"); d.className = "sp-row";
     var t = document.createElement("div"); t.className = "sp-t";
@@ -18,12 +17,12 @@
       A.sb.from(table).delete().eq("id", r.id).then(function (x) { if (!x.error) { d.remove(); if (!box.children.length) empty(box, table); } else del.textContent = "Failed"; });
     });
     d.appendChild(t);
-    /* CVthèque : mise en pause le 13 nov 2026 (Jeremy), case cachée. Remettre CVT à true pour la réactiver. */
+    
     var CVT = false;
     if (CVT && table === "cvs") {
       var lab = document.createElement("label"); lab.className = "sp-cvt";
       var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!r.cvtheque;
-      lab.appendChild(cb); lab.appendChild(document.createTextNode(" Visible to recruiters (CV database)"));
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(""));
       cb.addEventListener("change", function () {
         cb.disabled = true;
         A.sb.from("cvs").update({ cvtheque: cb.checked, cvtheque_at: cb.checked ? new Date().toISOString() : null }).eq("id", r.id).then(function (x) {
@@ -37,7 +36,7 @@
   }
   function empty(box, table) {
     var p = document.createElement("p"); p.className = "hint";
-    p.textContent = table === "cvs" ? "No saved CVs yet." : "No saved cover letters yet."; box.appendChild(p);
+    p.textContent = table === "cvs" ? "No saved resumes yet." : "No saved letters yet."; box.appendChild(p);
   }
   function fill(box, table, openBase, label) {
     box.textContent = "";
@@ -48,12 +47,10 @@
     });
   }
   function offer() {
-    var P = window.CVPASS, t = $("#sp-offer-txt"); if (!P || !t) return;
-    t.textContent = !P.paid() ? "Offre gratuite : 1 CV gardé en ligne, PDF avec bandeau. Le Pass 1 an (4,99 € TTC) retire le bandeau et ouvre les lettres IA et 20 CV." :
-      P.plan() === "pro" ? "Offre Pro active : CV de plusieurs personnes, 30 PDF et 60 utilisations IA par jour, jusqu'à 200 CV et 200 lettres." :
-      "Pass 1 an actif jusqu'au " + new Date(P.until()).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + " : PDF sans bandeau, lettres IA, jusqu'à 20 CV et 30 lettres.";
+    return;
+
   }
-  /* Liste des pass du compte : un pass par personne, un pass par personne. */
+  
   function passes() {
     var P = window.CVPASS, box = $("#sp-passes"), add = $("#sp-add");
     if (!P || !box || !A.user()) return Promise.resolve(0);
@@ -65,13 +62,13 @@
         var ok = new Date(x.until).getTime() > Date.now(); if (ok) live++;
         var d = document.createElement("div"); d.className = "sp-row";
         var t = document.createElement("div"); t.className = "sp-t";
-        var a = document.createElement("strong"); a.textContent = x.holder_p ? "Pass de " + x.holder_p + " " + x.holder_n : "Pass " + (i + 1) + " (nom à définir)";
-        var s = document.createElement("span"); s.textContent = (ok ? "Valable jusqu'au " : "Expiré le ") + fmt(x.until);
+        var a = document.createElement("strong"); a.textContent = "Pass " + (i + 1);
+        var s = document.createElement("span"); s.textContent = (ok ? "Valid until " : "Expired ") + fmt(x.until);
         t.appendChild(a); t.appendChild(s); d.appendChild(t);
         if (ok) {
           var cur = P.paid() && P.key() === x.key;
           if (cur && !x.holder_p) {
-            var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm"; b.textContent = "Définir le nom";
+            var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm"; b.textContent = "Set name";
             b.addEventListener("click", function () { P.askHolder(); });
             d.appendChild(b);
           }
@@ -82,21 +79,21 @@
       return live;
     });
   }
-  /* Retour de Stripe : le pass est créé quelques secondes après le paiement. */
+  
   function waitPay() {
     var P = window.CVPASS, m = $("#sp-pay"), n = 0;
     if (!/[?&]paiement=ok/.test(location.search) || !m) return;
-    m.hidden = false; m.textContent = "Paiement reçu. Activation de votre pass en cours...";
+    m.hidden = false; m.textContent = "";
     (function tick() {
       A.sb.rpc("my_passes").then(function (r) {
         var live = (r.data || []).filter(function (x) { return new Date(x.until).getTime() > Date.now(); });
         if (live.length) {
           var last = live[live.length - 1];
           var go = P.paid() && P.key() === last.key ? Promise.resolve() : P.activate(last.key);
-          go.then(function () { m.textContent = "Votre pass est activé. Merci !"; $("#sp-back").hidden = false; offer(); passes(); });
+          go.then(function () { m.textContent = ""; $("#sp-back").hidden = false; offer(); passes(); });
           try { history.replaceState(null, "", location.pathname); } catch (e) {}
         } else if (++n < 15) setTimeout(tick, 3000);
-        else m.textContent = "Le paiement est bien reçu, l'activation prend plus de temps que prévu. Rechargez cette page dans une minute, ou écrivez-nous : contact@cvlibre.com.";
+        else m.textContent = "";
       });
     })();
   }
@@ -107,24 +104,24 @@
   var sdel = $("#sp-del"), smsg = $("#sp-del-msg");
   sdel.addEventListener("click", function () {
     if (sdel.dataset.arm !== "1") {
-      sdel.dataset.arm = "1"; sdel.textContent = "Confirm: delete my account and all my CVs";
+      sdel.dataset.arm = "1"; sdel.textContent = "Confirm: delete my account and all my resumes";
       setTimeout(function () { sdel.dataset.arm = ""; sdel.textContent = "Delete my account"; }, 5000); return;
     }
     sdel.disabled = true;
     A.sb.rpc("delete_my_account").then(function (r) {
       sdel.disabled = false; sdel.dataset.arm = ""; sdel.textContent = "Delete my account"; smsg.hidden = false;
       if (r.error) { smsg.textContent = "Could not delete. Email us at contact@cvlibre.com."; return; }
-      try { localStorage.removeItem("cvlibre.cvid"); } catch (e) {}
+      try { localStorage.removeItem("cvlibre.en.cvid"); } catch (e) {}
       smsg.textContent = "Your account and your data have been deleted."; A.signOut();
     });
   });
   A.on(function (user) {
     $("#sp-out").hidden = !!user; $("#sp-in").hidden = !user;
     if (!user) { $("#sp-who").textContent = "You are not signed in."; A.open(); return; }
-    $("#sp-who").textContent = "Signed in as " + (user.email || "");
+    $("#sp-who").textContent = "Signed in: " + (user.email || "");
     A.close();
-    fill($("#sp-cvs"), "cvs", "/en/cv-builder/?cv=", "CV");
-    fill($("#sp-letters"), "letters", "/en/cover-letter/?l=", "Cover letter");
+    fill($("#sp-cvs"), "cvs", "/en/resume-builder/?cv=", "Resume");
+    fill($("#sp-letters"), "letters", "/en/cover-letter/?l=", "Letter");
     waitPay(); passes();
   });
 })();

@@ -140,7 +140,7 @@
   function say(t) { sm.textContent = t; }
   function save(asNew) {
     if (needPass("")) return;
-    if (!A || !A.user()) { say("Saving online is not available in English yet. Download the PDF."); if (A) A.open(); return; }
+    if (!A || !A.user()) { say("Sign in to save."); if (A) A.open(); return; }
     var title = (S.title || "").trim().slice(0, 60) || ("Letter " + ((S.company || S.job || "").trim() || "untitled")).slice(0, 60);
     S.title = title; el("title").value = title; store();
     var data = {}; F.forEach(function (id) { data[id] = S[id] || ""; });

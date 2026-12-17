@@ -47,6 +47,7 @@
         <summary class="btn btn-ghost btn-sm">More<span class="tbm-dots" aria-hidden="true"> ⋯</span></summary>
         <div class="tbm-menu" role="group" aria-label="Other actions">
           <button type="button" class="tbm-item" id="tailor-open">Tailor to a job (AI)</button>
+          <button type="button" class="tbm-item" id="acc-btn">Save online (free account)</button>
           <button type="button" class="tbm-item" id="export">Export (file)</button>
           <button type="button" class="tbm-item" id="import">Import a file</button><input type="file" id="import-file" accept=".json,application/json" hidden>
           <button type="button" class="tbm-item danger" id="reset">Start over</button>
@@ -160,13 +161,28 @@
       <div class="preview-outer"><div class="preview-box" id="pbox"><div class="sheet t-moderne" id="sheet" aria-label="Resume preview"></div></div></div>
       <p class="notice warn" id="pages-warn" hidden></p>
       <p class="notice warn" id="pass-msg" role="status" hidden></p>
+      <div class="notice" id="acc-promo"><strong>Create a free account to keep your resume and edit it anytime.</strong> Optional: the PDF downloads without an account. <button type="button" class="btn btn-sm" id="acc-promo-btn">Create my free account</button></div>
       <p class="help">The PDF text stays selectable, so applicant tracking systems (ATS) can read it. No watermark, no CVLibre logo on your resume.</p>
-      <p class="help">Your draft is kept in this browser only. Nothing is sent anywhere, except your old resume if you import it.</p>
+      <p class="help">Your draft is kept in this browser, and in your account if you save it. Nothing is sent anywhere else, except your old resume if you import it.</p>
     </div>
   </div>
 <div class="ad-in ad-ban wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6295471606" data-ad-format="horizontal" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 
+<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
+  <button type="button" class="dlg-x" id="acc-close" aria-label="Close">&times;</button>
+  {{ACC_OUT}}
+  </div>
+  <div id="acc-in" hidden>
+    <h2 id="acc-title-in-h" class="acc-h2">My account</h2>
+    <p>Signed in: <strong id="acc-mail"></strong></p>
+    <div class="fld"><label for="acc-title-in">Name of this resume (only you see it)</label><input type="text" id="acc-title-in" maxlength="60" placeholder="E.g. Resume for retail jobs" autocomplete="off"></div>
+    <p class="pass-row"><button type="button" class="btn btn-sm" id="acc-save">Save this resume</button><button type="button" class="btn btn-ghost btn-sm" id="acc-new">Save as a new resume</button></p>
+    <div id="acc-list"></div>
+    <p class="pass-row"><button type="button" class="btn btn-ghost btn-sm" id="acc-out-btn">Sign out</button><button type="button" class="btn btn-ghost btn-sm" id="acc-del">Delete my account</button></p>
+  </div>
+  <p class="pass-note" id="acc-note" role="status"></p>
+</dialog>
 <dialog class="pass-dlg after-dlg" id="after-dlg" aria-labelledby="after-title">
   <form method="dialog">
     <h2 id="after-title">Your resume is ready ✅</h2>
@@ -179,7 +195,11 @@
         <a class="btn btn-sm btn-ghost" id="after-offres" href="/en/jobs/">💼 See job openings</a>
       </div>
     </div>
-    <div class="after-box" id="after-acc" hidden><button type="button" id="after-acc-go" hidden></button></div>
+    <div class="after-box" id="after-acc">
+      <h3>Keep your resume online</h3>
+      <p>With a free account, find and edit your resumes and letters on all your devices. No password: a sign-in link arrives by email.</p>
+      <button type="button" class="btn btn-sm btn-ghost" id="after-acc-go">Create my free account</button>
+    </div>
     <div class="after-box" id="after-tp">
       <h3>Did CVLibre help you?</h3>
       <p>CVLibre is free. A review on Trustpilot helps a lot. It takes one minute.</p>
@@ -211,5 +231,7 @@
 {{FOOTER}}
 <script src="/assets/en/render.js?v={{V}}"></script>
 <script src="/assets/en/builder.js?v={{V}}"></script>
-{{TAIL}}<script>if(location.hash==="#tailor"){var d=document.getElementById("tailor");if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},400)}}</script></body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/en/account.js?v={{V}}"></script>
+{{TAIL}}<script src="/assets/en/nl.js?v={{V}}" defer></script><script>if(location.hash==="#tailor"){var d=document.getElementById("tailor");if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},400)}}</script></body>
 </html>

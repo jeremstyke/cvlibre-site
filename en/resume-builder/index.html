@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/dm-site.css?v=1">
+<style>#cty,.mode-sw,.ai-budget{display:none!important}.dm-site #nav-acc{font-size:0!important;width:40px;height:40px;padding:0!important;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}.dm-site #nav-acc svg,.dm-site #nav-acc span{display:none}</style>
 <link rel="stylesheet" href="/assets/cv.css?v=20261210z">
 <link rel="stylesheet" href="/assets/en/us-letter.css?v=20261218b">
 <style>
@@ -52,7 +53,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="dm-site"><header class="top"><div class="wrap">
 <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2.5" width="20" height="26" rx="2.5" fill="#fff" stroke="#172033" stroke-width="1.6"/><circle cx="11.2" cy="9.5" r="2.6" fill="#E8C77A" stroke="#172033" stroke-width="1.3"/><path d="M15.5 8.3h6M15.5 11h4.2M9 16h12M9 19.2h12M9 22.4h8" stroke="#172033" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.4" cy="24.2" r="6" fill="#17784A" stroke="#fff" stroke-width="1.6"/><path d="M21.8 24.3l1.9 1.9 3.4-3.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
+<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/resume-examples/">Resume examples</a></nav><a class="hd-cpt" id="nav-acc" href="/en/my-account/" rel="nofollow" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>My account</span></a>
 </div></header></div>
 
 <div class="app-bar" role="region" aria-label="Resume settings">
@@ -75,6 +76,7 @@
         <summary class="btn btn-ghost btn-sm">More<span class="tbm-dots" aria-hidden="true"> ⋯</span></summary>
         <div class="tbm-menu" role="group" aria-label="Other actions">
           <button type="button" class="tbm-item" id="tailor-open">Tailor to a job (AI)</button>
+          <button type="button" class="tbm-item" id="acc-btn">Save online (free account)</button>
           <button type="button" class="tbm-item" id="export">Export (file)</button>
           <button type="button" class="tbm-item" id="import">Import a file</button><input type="file" id="import-file" accept=".json,application/json" hidden>
           <button type="button" class="tbm-item danger" id="reset">Start over</button>
@@ -188,13 +190,46 @@
       <div class="preview-outer"><div class="preview-box" id="pbox"><div class="sheet t-moderne" id="sheet" aria-label="Resume preview"></div></div></div>
       <p class="notice warn" id="pages-warn" hidden></p>
       <p class="notice warn" id="pass-msg" role="status" hidden></p>
+      <div class="notice" id="acc-promo"><strong>Create a free account to keep your resume and edit it anytime.</strong> Optional: the PDF downloads without an account. <button type="button" class="btn btn-sm" id="acc-promo-btn">Create my free account</button></div>
       <p class="help">The PDF text stays selectable, so applicant tracking systems (ATS) can read it. No watermark, no CVLibre logo on your resume.</p>
-      <p class="help">Your draft is kept in this browser only. Nothing is sent anywhere, except your old resume if you import it.</p>
+      <p class="help">Your draft is kept in this browser, and in your account if you save it. Nothing is sent anywhere else, except your old resume if you import it.</p>
     </div>
   </div>
 <div class="ad-in ad-ban wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6295471606" data-ad-format="horizontal" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 
+<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
+  <button type="button" class="dlg-x" id="acc-close" aria-label="Close">&times;</button>
+  <div id="acc-out">
+    <p class="acc-brand" aria-hidden="true"><span class="b1">CV</span><span class="b2">libre</span></p>
+    <h2 id="acc-title">Create my free account</h2>
+    <ul class="acc-perks" id="acc-intro">
+      <li>Keep your documents and find them on all your devices</li>
+      <li>Free, no password: an email address is enough</li>
+      <li>Already signed up? Sign in the same way</li>
+    </ul>
+    <div id="acc-step1">
+      <button type="button" class="btn btn-ghost acc-big" id="acc-google">Continue with Google</button>
+      <button type="button" class="btn acc-big" id="acc-mail-open">Continue with my email</button>
+    </div>
+    <div id="acc-step2" hidden>
+      <label for="acc-email" class="acc-lab">Email address</label>
+      <input type="email" id="acc-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button type="button" class="btn acc-big" id="acc-mail-go">Email me a sign-in link</button>
+      <button type="button" class="link-btn" id="acc-back">Back</button>
+    </div>
+    <p class="acc-legal">By continuing, you accept the <a href="/en/terms/">terms of use</a> and the <a href="/en/privacy/">privacy policy</a>.</p>
+  </div>
+  <div id="acc-in" hidden>
+    <h2 id="acc-title-in-h" class="acc-h2">My account</h2>
+    <p>Signed in: <strong id="acc-mail"></strong></p>
+    <div class="fld"><label for="acc-title-in">Name of this resume (only you see it)</label><input type="text" id="acc-title-in" maxlength="60" placeholder="E.g. Resume for retail jobs" autocomplete="off"></div>
+    <p class="pass-row"><button type="button" class="btn btn-sm" id="acc-save">Save this resume</button><button type="button" class="btn btn-ghost btn-sm" id="acc-new">Save as a new resume</button></p>
+    <div id="acc-list"></div>
+    <p class="pass-row"><button type="button" class="btn btn-ghost btn-sm" id="acc-out-btn">Sign out</button><button type="button" class="btn btn-ghost btn-sm" id="acc-del">Delete my account</button></p>
+  </div>
+  <p class="pass-note" id="acc-note" role="status"></p>
+</dialog>
 <dialog class="pass-dlg after-dlg" id="after-dlg" aria-labelledby="after-title">
   <form method="dialog">
     <h2 id="after-title">Your resume is ready ✅</h2>
@@ -207,7 +242,11 @@
         <a class="btn btn-sm btn-ghost" id="after-offres" href="/en/jobs/">💼 See job openings</a>
       </div>
     </div>
-    <div class="after-box" id="after-acc" hidden><button type="button" id="after-acc-go" hidden></button></div>
+    <div class="after-box" id="after-acc">
+      <h3>Keep your resume online</h3>
+      <p>With a free account, find and edit your resumes and letters on all your devices. No password: a sign-in link arrives by email.</p>
+      <button type="button" class="btn btn-sm btn-ghost" id="after-acc-go">Create my free account</button>
+    </div>
     <div class="after-box" id="after-tp">
       <h3>Did CVLibre help you?</h3>
       <p>CVLibre is free. A review on Trustpilot helps a lot. It takes one minute.</p>
@@ -248,9 +287,11 @@
 <nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
 <p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
 </div></footer></div>
-<script src="/assets/stats.js?v=20261218" defer></script>
+<script src="/assets/stats.js?v=20261218" defer></script><script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
 <script src="/assets/en/render.js?v=20261218b"></script>
 <script src="/assets/en/builder.js?v=20261218b"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/en/account.js?v=20261218b"></script>
 <style>.panel,.panel .fld,.panel .fs-body{min-width:0;max-width:100%}.panel .hint{overflow-wrap:anywhere}.avis-dlg{max-width:440px}.avis-in{padding:22px}.avis-in h2{margin:0 0 6px;font-size:1.3rem}.avis-in p{margin:0 0 12px;color:var(--ink-2)}.avis-in p.avis-priv{font-size:.9rem;margin:12px 0 0}.avis-stars{display:flex;gap:6px;margin:0 0 14px}.avis-stars button{font-size:2.2rem;line-height:1;background:none;border:0;color:#cfd6e2;cursor:pointer;padding:2px}.avis-stars button.on{color:#f5b400}.avis-in label{display:block;font-weight:700;margin:0 0 6px}.avis-in textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--rule);border-radius:10px}.avis-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.cv-crumbs{font-size:15px;color:var(--ink-2);margin:16px 0 6px}.cv-crumbs a{color:var(--ink-2)}.cv-h1{font-family:var(--head);font-size:2rem;line-height:1.15;margin:4px 0 8px}.cv-lead{font-size:1.1rem;color:var(--ink-2);margin:0 0 14px}
 @media screen and (max-width:960px){body[data-tab="edit"] .preview-col{display:block!important;position:fixed;top:auto!important;right:8px;bottom:92px;width:84px;height:136px;z-index:45;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(23,32,51,.28);overflow:hidden;cursor:pointer}
 body[data-tab="edit"] .preview-col>*:not(.preview-outer){display:none!important}body[data-tab="edit"] .preview-outer{padding:0!important;border:0!important;border-radius:0!important;max-height:114px;overflow:hidden}
@@ -268,5 +309,5 @@ var b=document.createElement("button");b.type="button";b.className="pv-hide";b.s
 document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;
 if(t.closest(".pv-hide")){e.preventDefault();e.stopPropagation();document.body.classList.add("pv-tucked");try{localStorage.setItem(K,"1")}catch(x){}return}
 if(t.closest(".preview-col")&&document.body.classList.contains("pv-tucked")&&document.body.getAttribute("data-tab")==="edit"){e.preventDefault();e.stopPropagation();document.body.classList.remove("pv-tucked");try{localStorage.removeItem(K)}catch(x){}}},true)})();</script>
-<script>if(location.hash==="#tailor"){var d=document.getElementById("tailor");if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},400)}}</script></body>
+<script src="/assets/en/nl.js?v=20261218b" defer></script><script>if(location.hash==="#tailor"){var d=document.getElementById("tailor");if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},400)}}</script></body>
 </html>

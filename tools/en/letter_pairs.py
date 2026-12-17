@@ -59,7 +59,7 @@ LETTER = [
      'rwM.textContent = "Done. Read it and keep what sounds like you." + (typeof j.left === "number" ? " " + j.left + " use" + (j.left > 1 ? "s" : "") + " left today." : "");'),
     ('rwM.textContent = "Votre texte d\'avant est de retour."', 'rwM.textContent = "Your previous text is back."'),
     ('needPass("L\'enregistrement des lettres est réservé au Pass 1 an.")', 'needPass("")'),
-    ('say("Connectez-vous pour enregistrer.")', 'say("Saving online is not available in English yet. Download the PDF.")'),
+    ('say("Connectez-vous pour enregistrer.")', 'say("Sign in to save.")'),
     ('("Lettre " + ((S.company || S.job || "").trim() || "sans nom"))', '("Letter " + ((S.company || S.job || "").trim() || "untitled"))'),
     ('say(mx === 10 ? "Votre compte garde jusqu\'à 10 lettres en ligne. Supprimez-en une dans Mon espace pour en garder une nouvelle." : "Vous avez atteint la limite de " + mx + " lettres. Supprimez-en une dans Mon espace.")', 'say("You have reached the letter limit.")'),
     ('say(/letter_limit/.test(r.error.message) ? "Vous avez atteint la limite de lettres. Supprimez-en une dans Mon espace." : "Enregistrement impossible. Réessayez.")', 'say("Could not save. Try again.")'),

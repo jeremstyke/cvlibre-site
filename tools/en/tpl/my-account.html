@@ -1,0 +1,45 @@
+/en/my-account/|My account | CVLibre|Your saved resumes and cover letters on CVLibre.|/mon-espace/
+{{HEAD}}
+<link rel="stylesheet" href="/assets/letter.css?v=20261113b">
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main" class="wrap sp">
+  <h1>My account</h1>
+  <p class="lead" id="sp-who">Loading...</p>
+  <div id="sp-out" hidden>
+    <p>Sign in to find your resumes and cover letters.</p>
+    <p><button type="button" class="btn" id="sp-login">Sign in</button></p>
+  </div>
+  <div id="sp-in" hidden>
+    <section class="lt-card sp-sec">
+      <div class="sp-head"><h2>CVLibre is free</h2></div>
+      <p class="hint">Free means: the templates, 16 colors, customization, the PDF with no watermark, cover letters, AI help every day, and up to 10 resumes and 10 letters saved online. No paid option.</p>
+    </section>
+    <section class="lt-card sp-sec">
+      <div class="sp-head"><h2>My resumes</h2><a class="btn btn-sm" href="/en/resume-builder/">New resume</a></div>
+      <div class="sp-list" id="sp-cvs"></div>
+    </section>
+    <section class="lt-card sp-sec">
+      <div class="sp-head"><h2>My cover letters</h2><a class="btn btn-sm" href="/en/cover-letter/">Write a letter</a></div>
+      <div class="sp-list" id="sp-letters"></div>
+    </section>
+    <section class="lt-card sp-sec">
+      <div class="sp-head"><h2>My applications</h2><a class="btn btn-sm" href="/en/application-tracker/">Open the tracker</a></div>
+      <p class="hint">Log the applications you send, and CVLibre tells you when to follow up. They are saved in your account.</p>
+    </section>
+    <section class="lt-card sp-sec">
+      <div class="sp-head"><h2>Account</h2><button type="button" class="btn btn-ghost btn-sm" id="sp-out-btn">Sign out</button></div>
+      <p class="hint">Deleting your account permanently erases your saved resumes, letters and applications. This cannot be undone. Questions? <a href="mailto:contact@cvlibre.com">contact@cvlibre.com</a>.</p>
+      <p><button type="button" class="btn btn-ghost btn-sm" id="sp-del">Delete my account</button></p>
+      <p class="hint" id="sp-del-msg" role="status" aria-live="polite" hidden></p>
+    </section>
+  </div>
+</main>
+{{FOOTER}}
+{{ACC_DLG}}
+<script src="/assets/en/space.js?v={{V}}"></script>
+</body>
+</html>

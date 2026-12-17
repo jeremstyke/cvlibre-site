@@ -184,3 +184,13 @@ if os.path.exists("tools/en/offres_pairs.py"):
 if os.path.exists("tools/en/cand_pairs.py"):
     from cand_pairs import CAND
     build("assets/candidatures.js", "assets/en/candidatures.js", CAND)
+
+if os.path.exists("tools/en/nl_pairs.py"):
+    from nl_pairs import NL
+    build("assets/nl.js", "assets/en/nl.js", NL)
+
+if os.path.exists("tools/en/acc_pairs.py"):
+    from acc_pairs import ACCOUNT, AUTH, SPACE
+    build("assets/account.js", "assets/en/account.js", ACCOUNT)
+    build("assets/auth.js", "assets/en/auth.js", AUTH)
+    build("assets/space.js", "assets/en/space.js", SPACE)

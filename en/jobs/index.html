@@ -25,15 +25,27 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/dm-site.css?v=1">
+<style>#cty,.mode-sw,.ai-budget{display:none!important}.dm-site #nav-acc{font-size:0!important;width:40px;height:40px;padding:0!important;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}.dm-site #nav-acc svg,.dm-site #nav-acc span{display:none}</style>
 <link rel="stylesheet" href="/assets/letter.css?v=20261113b">
 <link rel="stylesheet" href="/assets/offres.css?v=20261113c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="dm-site"><header class="top"><div class="wrap">
-<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2.5" width="20" height="26" rx="2.5" fill="#fff" stroke="#172033" stroke-width="1.6"/><circle cx="11.2" cy="9.5" r="2.6" fill="#E8C77A" stroke="#172033" stroke-width="1.3"/><path d="M15.5 8.3h6M15.5 11h4.2M9 16h12M9 19.2h12M9 22.4h8" stroke="#172033" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.4" cy="24.2" r="6" fill="#17784A" stroke="#fff" stroke-width="1.6"/><path d="M21.8 24.3l1.9 1.9 3.4-3.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
-</div></header></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/en/" aria-label="CVLibre, home"><img class="b0" src="/assets/logo-mark.png" width="75" height="32" alt=""><span class="b1">CV</span><span class="b2">Libre</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/en/cover-letter/">Cover letter</a>
+      <a href="/en/jobs/" aria-current="page">Jobs</a>
+      <a href="/en/application-tracker/">Application tracker</a>
+      <a href="/en/resume-examples/">Resume examples</a>
+      <a href="/en/#questions">FAQ</a>
+      <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
+      <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
+      <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
+    </nav>
+  </div>
+</header>
 <main id="main" class="wrap jb">
   <h1>Job openings near you</h1>
   <p class="lead">Search by job title and city. For each job, CVLibre helps you tailor your resume and write your cover letter, for free.</p>
@@ -68,12 +80,24 @@
 <p>Be careful with postings that ask you to pay to apply or for your bank details: a real employer never asks you for money to get a job.</p>
 </section>
 </main>
-<div class="dm-site"><footer class="foot"><div class="wrap">
-<nav class="pied-portes" aria-label="Sections"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Resume examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Application tracker</a></nav>
-<nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
-<p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
-</div></footer></div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand"><strong>CVLibre</strong> is 100% free, paid for by ads.</p>
+    <nav aria-label="Site">
+      <a class="foot-lm" href="/en/cover-letter/">Cover letter</a>
+      <a href="/en/application-tracker/">Application tracker</a>
+      <a href="/en/jobs/">Jobs</a>
+      <a href="/en/resume-examples/">Resume examples</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/terms/">Terms</a>
+      <a href="mailto:contact@cvlibre.com">Contact</a>
+      <a href="/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+    <div class="foot-social"><a href="https://www.trustpilot.com/review/cvlibre.com" rel="noopener" target="_blank"><span class="tp" aria-hidden="true">★</span>Review us on Trustpilot</a></div>
+  </div>
+</footer>
 <script src="/assets/stats.js?v=20261218" defer></script>
+<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
 <script src="/assets/en/offres.js?v=20261218b"></script>
 </body>
 </html>

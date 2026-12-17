@@ -54,7 +54,7 @@
 
   function commit() { saveLocal(); render(); push(); }
 
-  /* --- Account (not used in English) --- */
+  /* --- Account --- */
   function merge(a, b) {
     var m = {}; a.concat(b).forEach(function (x) { if (x && x.id && (!m[x.id] || (x.u || 0) > (m[x.id].u || 0))) m[x.id] = x; });
     var out = Object.keys(m).map(function (k) { return m[k]; });
@@ -80,11 +80,12 @@
   }
   function syncTxt(s) {
     var el = $("cd-sync");
-    if (!user) { el.textContent = "Your applications are saved on this device only."; var b = $("cd-login"); if (b) b.onclick = function () { A && A.open(); }; return; }
-    if (s === "err") { el.textContent = ""; return; }
-    el.innerHTML = "" +
+    if (!user) { el.innerHTML = "Your applications are saved on this device. <button type=\"button\" class=\"link-btn\" id=\"cd-login\">Sign in</button> to find them on your phone and computer too (free, no password)."; var b = $("cd-login"); if (b) b.onclick = function () { A && A.open(); }; return; }
+    if (s === "err") { el.textContent = "Signed in, but saving online did not work. Your applications stay on this device."; return; }
+    el.innerHTML = "✓ Signed in: your applications are also saved in your account (" + esc(user.email || "") + ")." + "";
+    if (false) el.innerHTML +=
       '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="cd-rappel" style="width:20px;height:20px;margin:2px 0 0;flex:none"' + (rappel ? " checked" : "") + '> <span></span></label>';
-    var cb = $("cd-rappel");
+    var cb = $("cd-rappel"); if (!cb) return;
     cb.onchange = function () {
       var on = cb.checked; cb.disabled = true;
       A.sb.from("candidatures").upsert({ user_id: user.id, data: items, rappel: on, updated_at: new Date().toISOString() }).then(function (r) {
@@ -111,7 +112,7 @@
   });
 
   render();
-  A = null;
+  A = window.CVAUTH || null;
   if (A) A.on(function (u) { user = u; syncTxt(); if (u) pull(); });
   else syncTxt();
 })();

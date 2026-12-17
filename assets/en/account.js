@@ -1,9 +1,8 @@
-/* Généré par tools/i18n/build.py depuis assets/account.js : ne pas modifier à la main. */
-/* Compte gratuit requis pour télécharger le PDF : connexion Google ou lien par email, CV enregistrés en ligne (Supabase). Sans compte, tout reste dans ce navigateur. */
+/* English (US) copy, made by tools/en/build.py from assets/account.js. Do not edit by hand. */
 (function () {
   "use strict";
   var URL_ = "https://zltqrnflowxkycrjmhbx.supabase.co", PUB = "sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr";
-  var CK = "cvlibre.cvid";
+  var CK = "cvlibre.en.cvid";
   var $ = function (s) { return document.querySelector(s); };
   var dlg = $("#acc-dlg"), btn = $("#acc-btn");
   if (!dlg || !btn || !window.supabase || !window.CVB) { if (btn) btn.hidden = true; return; }
@@ -13,7 +12,7 @@
   var out = $("#acc-out"), inn = $("#acc-in"), note = $("#acc-note"), list = $("#acc-list");
   function say(t, bad) { note.textContent = t || ""; note.className = "pass-note" + (bad ? " bad" : ""); }
   function remember(id) { curId = id; try { if (id) localStorage.setItem(CK, id); else localStorage.removeItem(CK); } catch (e) {} }
-  function fmt(d) { return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  function fmt(d) { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   var closeBtn = $("#acc-close");
   function step(n) { $("#acc-step1").hidden = n !== 1; $("#acc-step2").hidden = n !== 2; if (n === 2) $("#acc-email").focus(); }
   function openDlg() {
@@ -37,7 +36,7 @@
   if (hl0) hl0.addEventListener("click", function (e) { if (!user) { e.preventDefault(); openDlg(); } });
   function ui() {
     out.hidden = !!user; inn.hidden = !user;
-    btn.textContent = user ? "My account" : "Save online (free account)";
+    btn.textContent = user ? "My account" : "Sign in";
     var pr = $("#acc-promo"); if (pr) pr.hidden = !!user;
     if (window.CVNAV) window.CVNAV.show(!!user);
     if (user) { $("#acc-mail").textContent = user.email || ""; refresh(); findPass(); linkPass(); }
@@ -63,8 +62,8 @@
   function refresh() {
     sb.from("cvs").select("id,title,updated_at").order("updated_at", { ascending: false }).then(function (r) {
       list.innerHTML = "";
-      if (r.error) { say("Could not load your CVs right now.", true); return; }
-      if (!r.data.length) { var p = document.createElement("p"); p.className = "pass-note"; p.textContent = "No saved CVs yet."; list.appendChild(p); return; }
+      if (r.error) { say("Could not load your resumes right now.", true); return; }
+      if (!r.data.length) { var p = document.createElement("p"); p.className = "pass-note"; p.textContent = "No saved resumes yet."; list.appendChild(p); return; }
       r.data.forEach(function (c) {
         var row = document.createElement("div"); row.className = "pass-row";
         var t = document.createElement("span"); t.textContent = (c.title || "CV") + " (" + fmt(c.updated_at) + ")" + (c.id === curId ? " - open" : "");
@@ -78,25 +77,25 @@
   }
   function open_(id) {
     sb.from("cvs").select("title,data").eq("id", id).single().then(function (r) {
-      if (r.error || !r.data) { say("This CV could not be found.", true); return; }
-      window.CVB.set(r.data.data); $("#acc-title-in").value = r.data.title || ""; remember(id); say("CV opened."); refresh();
+      if (r.error || !r.data) { say("This resume was not found.", true); return; }
+      window.CVB.set(r.data.data); $("#acc-title-in").value = r.data.title || ""; remember(id); say("Resume opened."); refresh();
     });
   }
   function del(id) {
     sb.from("cvs").delete().eq("id", id).then(function (r) {
-      if (r.error) { say("Could not delete. Please try again.", true); return; }
+      if (r.error) { say("Could not delete. Try again.", true); return; }
       if (id === curId) remember(null);
-      say("CV deleted."); refresh();
+      say("Resume deleted."); refresh();
     });
   }
   var FREE_CVS = 1;
-  var maxCvs = function () { return window.CVP && window.CVP.paid() ? 20 : FREE_CVS; };
+  var maxCvs = function () { return 10; /* 16 déc 2026 : tout gratuit, 10 CV en ligne */ };
   function saveCv(asNew) {
     var creating = !curId || asNew;
     if (creating) {
       sb.from("cvs").select("id", { count: "exact", head: true }).then(function (c) {
         var m = maxCvs();
-        if (!c.error && (c.count || 0) >= m) { say(m === FREE_CVS ? "The free account keeps 1 CV online. The CVLibre Pass lets you keep up to 20. You can edit or replace your existing CV." : "You have reached the limit of " + m + " CVs. Delete one first.", true); return; }
+        if (!c.error && (c.count || 0) >= m) { say("Your account keeps up to 10 resumes. Delete one to save a new one.", true); return; }
         doSave(asNew);
       });
       return;
@@ -105,13 +104,13 @@
   }
   function doSave(asNew) {
     var data = window.CVB.get(), typed = ($("#acc-title-in").value || "").trim().slice(0, 60);
-    var title = typed || ((data.name || "").trim() ? "CV " + data.name.trim() : "My CV");
+    var title = typed || ((data.name || "").trim() ? "Resume " + data.name.trim() : "My resume");
     $("#acc-title-in").value = title;
     var q = (curId && !asNew) ? sb.from("cvs").update({ title: title, data: data }).eq("id", curId).select("id") : sb.from("cvs").insert({ user_id: user.id, title: title, data: data }).select("id");
     q.then(function (r) {
-      if (r.error) { say(/cv_limit/.test(r.error.message) ? "You have reached the CV limit. Delete one first." : "Could not save. Please try again.", true); return; }
+      if (r.error) { say(/cv_limit/.test(r.error.message) ? "You reached the resume limit. Delete one." : "Could not save. Try again.", true); return; }
       if (!r.data || !r.data.length) { remember(null); saveCv(true); return; }
-      remember(r.data[0].id); say("CV saved."); refresh();
+      remember(r.data[0].id); say("Resume saved."); refresh();
     });
   }
   var pb = $("#acc-promo-btn"); if (pb) pb.addEventListener("click", function () { openDlg(); });
@@ -121,7 +120,7 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { say("Enter a valid email address.", true); return; }
     say("Sending...");
     sb.auth.signInWithOtp({ email: m, options: { data: { lang: LANG }, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
-      say(r.error ? "Could not send. Please try again in a moment." : "A sign-in link has been sent to you. Open it on this device.", !!r.error);
+      say(r.error ? "Could not send. Try again in a moment." : "We just sent you a sign-in link. Open it on this device.", !!r.error);
     });
   });
   $("#acc-save").addEventListener("click", function () { saveCv(false); });
@@ -129,10 +128,10 @@
   $("#acc-out-btn").addEventListener("click", function () { sb.auth.signOut().then(function () { remember(null); say(""); }); });
   var delAcc = $("#acc-del");
   delAcc.addEventListener("click", function () {
-    if (delAcc.dataset.arm !== "1") { delAcc.dataset.arm = "1"; delAcc.textContent = "Confirm: delete my account and all my CVs"; setTimeout(function () { delAcc.dataset.arm = ""; delAcc.textContent = "Delete my account"; }, 5000); return; }
+    if (delAcc.dataset.arm !== "1") { delAcc.dataset.arm = "1"; delAcc.textContent = "Confirm: delete my account and all my resumes"; setTimeout(function () { delAcc.dataset.arm = ""; delAcc.textContent = "Delete my account"; }, 5000); return; }
     sb.rpc("delete_my_account").then(function (r) {
       if (r.error) { say("Could not delete. Email us at contact@cvlibre.com.", true); return; }
-      remember(null); sb.auth.signOut().then(function () { say("Your account and your CVs have been deleted."); });
+      remember(null); sb.auth.signOut().then(function () { say("Your account and resumes have been deleted."); });
     });
     delAcc.dataset.arm = ""; delAcc.textContent = "Delete my account";
   });
@@ -141,10 +140,28 @@
   var LANG = "en";
   function syncLang() { if (!user) return; var l = (user.user_metadata || {}).lang; if (l !== LANG && !(LANG === "fr" && !l)) sb.auth.updateUser({ data: { lang: LANG } }); }
   sb.auth.onAuthStateChange(function (ev, s) { user = s && s.user ? s.user : null; if (ev === "SIGNED_IN" || ev === "INITIAL_SESSION") syncLang(); if (ev === "SIGNED_OUT") { passTried = false; if (window.CVPASS) window.CVPASS.forget(); } ui(); });
+
+  /* 15 déc 2026 : case « conseils par e-mail » (fonction cvlibre-mails). Cochée avant la connexion, le choix est envoyé une fois connecté. */
+  (function () {
+    var leg = document.querySelector(".acc-legal");
+    if (leg && !document.getElementById("acc-mails")) {
+      var l = document.createElement("label");
+      l.style.cssText = "display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:.95rem;cursor:pointer;text-align:left";
+      l.innerHTML = '<input type="checkbox" id="acc-mails" style="width:20px;height:20px;margin:2px 0 0;flex:none"> <span>Send me resume tips by email (unsubscribe in one click)</span>';
+      leg.parentNode.insertBefore(l, leg);
+      l.querySelector("input").addEventListener("change", function (e) { try { if (e.target.checked) localStorage.setItem("cvl_mails", "1"); else localStorage.removeItem("cvl_mails"); } catch (x) {} });
+    }
+    sb.auth.onAuthStateChange(function (ev, s) {
+      var f; try { f = localStorage.getItem("cvl_mails"); } catch (x) {}
+      if (f !== "1" || !s || !s.access_token) return;
+      try { localStorage.removeItem("cvl_mails"); } catch (x) {}
+      fetch("https://zltqrnflowxkycrjmhbx.supabase.co/functions/v1/cvlibre-mails", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.access_token }, body: JSON.stringify({ action: "optin", optin: true, source: "site_en", lang: "en" }) }).catch(function () {});
+    });
+  })();
   sb.auth.getSession().then(function (r) {
     user = r.data && r.data.session ? r.data.session.user : null; ui();
     /* lien « Se connecter » de l'en-tête (visiteurs qui reviennent) */
-    if (/[?&](connexion|account)=1/.test(location.search)) { openDlg(); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+    if (/[?&]connexion=1/.test(location.search)) { if (!user) openDlg(); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
     var m = /[?&]cv=([0-9a-f-]{36})/.exec(location.search);
     if (m && user) { open_(m[1]); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
   });

@@ -5,7 +5,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"CVLibre cover letter builder","description":"Free cover letter template to fill in and download as a PDF.","url":"https://cvlibre.com/en/cover-letter/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"en-US","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"}]}
 </script>
-<style>#cty,.mode-sw,.ai-budget,#lt-save,#lt-title-row{display:none!important}</style>
+<style>#cty,.mode-sw,.ai-budget{display:none!important}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,14 +42,14 @@
         <div class="lt-rw"><button type="button" class="btn btn-ghost btn-sm" id="lt-rw">Improve with AI</button> <button type="button" class="link-btn" id="lt-rw-undo" hidden>Back to my text</button><p class="hint" id="lt-rw-msg" role="status" aria-live="polite">Optional: the AI fixes your letter and makes it clearer, without making anything up. Your text is sent to an AI service, then not kept (see <a href="/en/privacy/">privacy</a>).</p></div>
       </section>
       <section class="lt-card">
-        <h2>Download</h2>
-        <div class="fld" id="lt-title-row"><label for="lt-title">Letter name</label><input id="lt-title" maxlength="60"></div>
+        <h2>Save and download</h2>
+        <div class="fld" id="lt-title-row"><label for="lt-title">Name of this letter (only you see it)</label><input id="lt-title" maxlength="60" placeholder="E.g. Letter for Harbor Grill"></div>
         <div class="lt-actions">
           <button type="button" class="btn" id="lt-print">Download PDF</button>
-          <button type="button" class="btn btn-ghost" id="lt-save">Save</button>
+          <button type="button" class="btn btn-ghost" id="lt-save">Save to my account</button>
           <button type="button" class="btn btn-ghost" id="lt-new">New letter</button>
         </div>
-        <p class="hint" id="lt-save-msg" role="status" aria-live="polite">Free download. In the print window, choose "Save as PDF" and untick "Headers and footers".</p>
+        <p class="hint" id="lt-save-msg" role="status" aria-live="polite">Free download. To save the letter in your account, all you need is a free account. In the print window, choose "Save as PDF" and untick "Headers and footers".</p>
       </section>
     </div>
     <div class="lt-prev"><div class="lt-box" id="lt-box"><div class="lt-sheet" id="lt-sheet" aria-label="Letter preview"></div></div></div>
@@ -78,6 +78,7 @@
 <div class="free-note"><p><strong>CVLibre is free.</strong> The site is paid for by ads.</p></div>
 </main>
 {{FOOTER}}
+{{ACC_DLG}}
 <script src="/assets/en/letter.js?v={{V}}"></script>
 </body>
 </html>

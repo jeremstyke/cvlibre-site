@@ -26,7 +26,7 @@ for a, b in [('content:"Aperçu"', 'content:"Preview"'), ('content:"‹ Aperçu"
 
 HEADER = f'''<div class="dm-site"><header class="top"><div class="wrap">
 {LOGO}<span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
+<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/resume-examples/">Resume examples</a></nav><a class="hd-cpt" id="nav-acc" href="/en/my-account/" rel="nofollow" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>My account</span></a>
 </div></header></div>'''
 
 FOOTER = '''<div class="dm-site"><footer class="foot"><div class="wrap">
@@ -35,6 +35,69 @@ FOOTER = '''<div class="dm-site"><footer class="foot"><div class="wrap">
 <p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
 </div></footer></div>
 <script src="/assets/stats.js?v=20261218" defer></script>'''
+
+ACC_OUT = '''<div id="acc-out">
+    <p class="acc-brand" aria-hidden="true"><span class="b1">CV</span><span class="b2">libre</span></p>
+    <h2 id="acc-title">Create my free account</h2>
+    <ul class="acc-perks" id="acc-intro">
+      <li>Keep your documents and find them on all your devices</li>
+      <li>Free, no password: an email address is enough</li>
+      <li>Already signed up? Sign in the same way</li>
+    </ul>
+    <div id="acc-step1">
+      <button type="button" class="btn btn-ghost acc-big" id="acc-google">Continue with Google</button>
+      <button type="button" class="btn acc-big" id="acc-mail-open">Continue with my email</button>
+    </div>
+    <div id="acc-step2" hidden>
+      <label for="acc-email" class="acc-lab">Email address</label>
+      <input type="email" id="acc-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button type="button" class="btn acc-big" id="acc-mail-go">Email me a sign-in link</button>
+      <button type="button" class="link-btn" id="acc-back">Back</button>
+    </div>
+    <p class="acc-legal">By continuing, you accept the <a href="/en/terms/">terms of use</a> and the <a href="/en/privacy/">privacy policy</a>.</p>'''
+ACC_DLG = '''<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
+  <button type="button" class="dlg-x" id="acc-close" aria-label="Close">&times;</button>
+  ''' + ACC_OUT + '''
+    <p class="pass-note" id="acc-note" role="status"></p>
+  </div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/en/auth.js?v=''' + V + '''"></script>'''
+
+# 18 déc 2026 : comme en français, en-tête clair (logo à ailes) sur toutes les pages sauf le créateur de CV et la lettre
+NAVJS = """<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>"""
+def light_header(cur=""):
+    items = [("/en/cover-letter/", "Cover letter"), ("/en/jobs/", "Jobs"), ("/en/application-tracker/", "Application tracker"), ("/en/resume-examples/", "Resume examples"), ("/en/#questions", "FAQ")]
+    nav = "".join('\n      <a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else "", l) for h, l in items)
+    return """<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/en/" aria-label="CVLibre, home"><img class="b0" src="/assets/logo-mark.png" width="75" height="32" alt=""><span class="b1">CV</span><span class="b2">Libre</span></a>
+    <nav class="nav" aria-label="Main navigation">%s
+      <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
+      <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
+      <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
+    </nav>
+  </div>
+</header>""" % nav
+LIGHT_FOOTER = """<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand"><strong>CVLibre</strong> is 100% free, paid for by ads.</p>
+    <nav aria-label="Site">
+      <a class="foot-lm" href="/en/cover-letter/">Cover letter</a>
+      <a href="/en/application-tracker/">Application tracker</a>
+      <a href="/en/jobs/">Jobs</a>
+      <a href="/en/resume-examples/">Resume examples</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/terms/">Terms</a>
+      <a href="mailto:contact@cvlibre.com">Contact</a>
+      <a href="/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+    <div class="foot-social"><a href="https://www.trustpilot.com/review/cvlibre.com" rel="noopener" target="_blank"><span class="tp" aria-hidden="true">★</span>Review us on Trustpilot</a></div>
+  </div>
+</footer>
+<script src="/assets/stats.js?v=20261218" defer></script>
+""" + NAVJS
+DARK = ("/en/resume-builder/", "/en/cover-letter/")
 
 def head(path, title, desc, fr):
     alt = f'\n<link rel="alternate" hreflang="en" href="https://cvlibre.com{path}">\n<link rel="alternate" hreflang="fr" href="https://cvlibre.com{fr}">\n<link rel="alternate" hreflang="x-default" href="https://cvlibre.com{fr}">' if fr else ""
@@ -61,14 +124,16 @@ def head(path, title, desc, fr):
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/dm-site.css?v=1">'''
+<link rel="stylesheet" href="/assets/dm-site.css?v=1">
+<style>#cty,.mode-sw,.ai-budget{{display:none!important}}.dm-site #nav-acc{{font-size:0!important;width:40px;height:40px;padding:0!important;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}}.dm-site #nav-acc svg,.dm-site #nav-acc span{{display:none}}</style>'''
 
 FRWORD = re.compile(r">[^<>]*[éèàçù][^<>]*<")
 for t in sorted(glob.glob("tools/en/tpl/*.html")):
     first, body = open(t, encoding="utf-8").read().split("\n", 1)
     pp = first.split("|"); path, fr, desc, title = pp[0], pp[-1], pp[-2], "|".join(pp[1:-2])
-    out = body.replace("{{HEAD}}", head(path, title, desc, fr)).replace("{{HEADER}}", HEADER).replace("{{FOOTER}}", FOOTER) \
-              .replace("{{FMT}}", FMT).replace("{{TAIL}}", TAIL).replace("{{V}}", V)
+    dark = path in DARK
+    out = body.replace("{{HEAD}}", head(path, title, desc, fr)).replace("{{HEADER}}", HEADER if dark else light_header(path)).replace("{{FOOTER}}", (FOOTER + NAVJS) if dark else LIGHT_FOOTER) \
+              .replace("{{FMT}}", FMT).replace("{{ACC_DLG}}", ACC_DLG).replace("{{ACC_OUT}}", ACC_OUT).replace("{{TAIL}}", TAIL).replace("{{V}}", V)
     bad = [m for m in FRWORD.findall(re.sub(r"<script.*?</script>|<style.*?</style>", "", out, flags=re.S)) if "Français" not in m]
     if bad: sys.exit(t + " : texte français : " + " | ".join(bad[:5]))
     dst = path.strip("/") + "/index.html"

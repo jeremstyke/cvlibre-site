@@ -25,18 +25,19 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/dm-site.css?v=1">
+<style>#cty,.mode-sw,.ai-budget{display:none!important}.dm-site #nav-acc{font-size:0!important;width:40px;height:40px;padding:0!important;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}.dm-site #nav-acc svg,.dm-site #nav-acc span{display:none}</style>
 <link rel="stylesheet" href="/assets/letter.css?v=20261113b">
 <link rel="stylesheet" href="/assets/en/us-letter.css?v=20261218b">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"CVLibre cover letter builder","description":"Free cover letter template to fill in and download as a PDF.","url":"https://cvlibre.com/en/cover-letter/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"en-US","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"}]}
 </script>
-<style>#cty,.mode-sw,.ai-budget,#lt-save,#lt-title-row{display:none!important}</style>
+<style>#cty,.mode-sw,.ai-budget{display:none!important}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="dm-site"><header class="top"><div class="wrap">
 <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2.5" width="20" height="26" rx="2.5" fill="#fff" stroke="#172033" stroke-width="1.6"/><circle cx="11.2" cy="9.5" r="2.6" fill="#E8C77A" stroke="#172033" stroke-width="1.3"/><path d="M15.5 8.3h6M15.5 11h4.2M9 16h12M9 19.2h12M9 22.4h8" stroke="#172033" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.4" cy="24.2" r="6" fill="#17784A" stroke="#fff" stroke-width="1.6"/><path d="M21.8 24.3l1.9 1.9 3.4-3.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CVLibre<small>Free resume and cover letter</small></span></a>
-<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/resume-examples/">Examples</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/jobs/">Jobs</a><a href="/en/application-tracker/">Tracker</a></nav>
+<nav class="main" aria-label="Menu"><a href="/en/resume-builder/">Resume builder</a><a href="/en/cover-letter/">Cover letter</a><a href="/en/resume-examples/">Resume examples</a></nav><a class="hd-cpt" id="nav-acc" href="/en/my-account/" rel="nofollow" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>My account</span></a>
 </div></header></div>
 <main id="main" class="wrap lt">
   <h1>Free cover letter builder</h1>
@@ -70,14 +71,14 @@
         <div class="lt-rw"><button type="button" class="btn btn-ghost btn-sm" id="lt-rw">Improve with AI</button> <button type="button" class="link-btn" id="lt-rw-undo" hidden>Back to my text</button><p class="hint" id="lt-rw-msg" role="status" aria-live="polite">Optional: the AI fixes your letter and makes it clearer, without making anything up. Your text is sent to an AI service, then not kept (see <a href="/en/privacy/">privacy</a>).</p></div>
       </section>
       <section class="lt-card">
-        <h2>Download</h2>
-        <div class="fld" id="lt-title-row"><label for="lt-title">Letter name</label><input id="lt-title" maxlength="60"></div>
+        <h2>Save and download</h2>
+        <div class="fld" id="lt-title-row"><label for="lt-title">Name of this letter (only you see it)</label><input id="lt-title" maxlength="60" placeholder="E.g. Letter for Harbor Grill"></div>
         <div class="lt-actions">
           <button type="button" class="btn" id="lt-print">Download PDF</button>
-          <button type="button" class="btn btn-ghost" id="lt-save">Save</button>
+          <button type="button" class="btn btn-ghost" id="lt-save">Save to my account</button>
           <button type="button" class="btn btn-ghost" id="lt-new">New letter</button>
         </div>
-        <p class="hint" id="lt-save-msg" role="status" aria-live="polite">Free download. In the print window, choose "Save as PDF" and untick "Headers and footers".</p>
+        <p class="hint" id="lt-save-msg" role="status" aria-live="polite">Free download. To save the letter in your account, all you need is a free account. In the print window, choose "Save as PDF" and untick "Headers and footers".</p>
       </section>
     </div>
     <div class="lt-prev"><div class="lt-box" id="lt-box"><div class="lt-sheet" id="lt-sheet" aria-label="Letter preview"></div></div></div>
@@ -110,7 +111,33 @@
 <nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
 <p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
 </div></footer></div>
-<script src="/assets/stats.js?v=20261218" defer></script>
+<script src="/assets/stats.js?v=20261218" defer></script><script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
+  <button type="button" class="dlg-x" id="acc-close" aria-label="Close">&times;</button>
+  <div id="acc-out">
+    <p class="acc-brand" aria-hidden="true"><span class="b1">CV</span><span class="b2">libre</span></p>
+    <h2 id="acc-title">Create my free account</h2>
+    <ul class="acc-perks" id="acc-intro">
+      <li>Keep your documents and find them on all your devices</li>
+      <li>Free, no password: an email address is enough</li>
+      <li>Already signed up? Sign in the same way</li>
+    </ul>
+    <div id="acc-step1">
+      <button type="button" class="btn btn-ghost acc-big" id="acc-google">Continue with Google</button>
+      <button type="button" class="btn acc-big" id="acc-mail-open">Continue with my email</button>
+    </div>
+    <div id="acc-step2" hidden>
+      <label for="acc-email" class="acc-lab">Email address</label>
+      <input type="email" id="acc-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button type="button" class="btn acc-big" id="acc-mail-go">Email me a sign-in link</button>
+      <button type="button" class="link-btn" id="acc-back">Back</button>
+    </div>
+    <p class="acc-legal">By continuing, you accept the <a href="/en/terms/">terms of use</a> and the <a href="/en/privacy/">privacy policy</a>.</p>
+    <p class="pass-note" id="acc-note" role="status"></p>
+  </div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/en/auth.js?v=20261218b"></script>
 <script src="/assets/en/letter.js?v=20261218b"></script>
 </body>
 </html>
