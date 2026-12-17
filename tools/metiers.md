@@ -13,8 +13,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-mecanicien-auto (15 déc 2026)
 - [x] cv-agent-d-accueil (17 déc 2026)
 - [x] cv-secretaire-medicale (17 déc 2026)
-- [ ] cv-comptable
-- [ ] cv-assistant-comptable
+- [x] cv-comptable (17 déc 2026)
+- [x] cv-assistant-comptable (17 déc 2026)
 - [ ] cv-hote-de-caisse
 - [ ] cv-employe-libre-service
 - [ ] cv-magasinier
