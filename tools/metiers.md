@@ -64,3 +64,4 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [ ] cv-logisticien
 - [ ] cv-agent-de-quai
 - [ ] cv-opticien
+- Après chaque page publiée : python3 tools/llms.py (met à jour llms.txt pour les IA).
