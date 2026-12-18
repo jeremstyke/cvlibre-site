@@ -72,6 +72,80 @@ GUIDES = [
 <p>Want to see a finished example? Browse our <a href="/en/resume-examples/">resume examples by job</a>, then open one in the builder and make it yours.</p>
 """
 },
+{
+"slug": "how-to-follow-up-after-an-interview",
+"job": "Resume",
+"title": "How to Follow Up After an Interview (With Email Examples)",
+"desc": "How to follow up after a job interview: when to send your thank-you note, what to write, how long to wait before checking in, and email examples you can copy.",
+"body": """
+<p>The interview is over, but your work is not quite done. What you send in the next day or two can remind the hiring team why you stood out, fix an answer you were not happy with and show that you really want the job. Later, a short check-in can get you an answer when the decision drags on.</p>
+<p>This guide covers both steps: the thank-you note right after the interview, and the follow-up email when you have not heard back. Each comes with an example you can adapt.</p>
+<h2>Step 1: send a thank-you note within a day or two</h2>
+<p>Career offices at US universities give the same advice: thank your interviewer quickly. Harvard Law School's public interest advising office recommends sending it within 24 hours, and the University of Minnesota's career services say within two days. Sooner is better: the conversation is still fresh for both of you, and some employers decide fast.</p>
+<p>Email is the normal choice today. A handwritten card can be a nice touch, but it has to arrive within a day or two to be useful. Harvard's advisers also warn against mailing notes to government employers, because their mail can take a long time to reach the right desk.</p>
+<h3>Who should get a thank-you note?</h3>
+<ul>
+<li><strong>Every interviewer.</strong> If several people interviewed you, send each one a short, personal note. Write down their names during the interview, or ask for business cards at the end.</li>
+<li><strong>A panel.</strong> You can write to each person, or send one note to the group. After a video or phone panel, one note to your main contact that mentions the others is fine.</li>
+<li><strong>The coordinator.</strong> The person who scheduled your interview or welcomed you deserves a quick thank-you too.</li>
+</ul>
+<h3>What to write</h3>
+<p>Keep it short: three or four small paragraphs. A good note does four things:</p>
+<ol>
+<li>Thanks the person for their time.</li>
+<li>Mentions something specific from your conversation, so it does not read like a template.</li>
+<li>Repeats your interest and links one of your strengths to what they need.</li>
+<li>Offers to send anything else they need, such as references or work samples.</li>
+</ol>
+<p>It is also the right place to add something you forgot, or to clarify an answer that came out wrong. One or two sentences are enough. Do not rewrite the whole interview.</p>
+<h3>Thank-you email example</h3>
+<p><strong>Subject:</strong> Thank you, [Job Title] interview</p>
+<p>Dear Ms. Lopez,</p>
+<p>Thank you for taking the time to meet with me today about the Customer Service Representative position. I enjoyed learning how your team handles peak season, and the new scheduling system you described sounds like a smart solution.</p>
+<p>Our conversation confirmed my interest in the role. In my current job, I answer 40 to 60 customer calls a day and keep my notes up to date in the CRM, so I am ready to help your team from the first week.</p>
+<p>Please let me know if I can send anything else, such as references. I look forward to hearing from you.</p>
+<p>Best regards,<br>[Your Name]<br>[Phone number]</p>
+<p>Replace the details with your own: the numbers in this example are only there to show the idea. Use real facts from your experience.</p>
+<h2>Step 2: wait for the timeline they gave you</h2>
+<p>At the end of the interview, ask: "What are the next steps, and when do you expect to make a decision?" The answer tells you exactly when a follow-up makes sense. If they say "by the end of next week," wait until that date has passed before writing.</p>
+<p>If you did not get a timeline, give them about a week or two. Some university career centers suggest checking in one week after the date you were given, or about 10 business days after the interview when there was no date. Hiring often takes longer than planned: holidays, other interviews and internal approvals all slow things down. Silence does not mean you were rejected.</p>
+<h2>Step 3: send a short follow-up email</h2>
+<p>Your check-in should be brief and friendly. Remind them who you are, confirm your interest and ask politely about the timeline.</p>
+<p><strong>Subject:</strong> Following up on my [Job Title] interview</p>
+<p>Dear Mr. Carter,</p>
+<p>I hope you are doing well. I interviewed for the Warehouse Associate position on [date] and wanted to follow up on the hiring timeline. I am still very interested in the role and would be glad to provide any additional information.</p>
+<p>Thank you again for your time.</p>
+<p>Best regards,<br>[Your Name]<br>[Phone number]</p>
+<h3>How many times should you follow up?</h3>
+<p>Once or twice is enough. If you send a second message, wait at least another week. After that, if you still have no answer, move on and focus on your other applications. You can still accept an offer if they come back to you later.</p>
+<h2>What not to do</h2>
+<ul>
+<li><strong>Do not send a generic note.</strong> A copy-paste thank-you can do more harm than no note at all.</li>
+<li><strong>Do not write every day</strong> or call repeatedly. It looks pushy, not motivated.</li>
+<li><strong>Do not connect with everyone on social networks</strong> before a decision unless the conversation invited it.</li>
+<li><strong>Do not ask about salary or benefits</strong> in a thank-you note. Save those questions for when you get an offer.</li>
+<li><strong>Do not forget to proofread.</strong> Check the spelling of every name and the exact job title.</li>
+</ul>
+<h2>Special cases</h2>
+<h3>After a phone screen</h3>
+<p>A short thank-you email to the recruiter is still a good idea. It keeps you on their list for the next round.</p>
+<h3>After a federal job interview</h3>
+<p>For jobs posted on USAJOBS, you can see the status of your application in your USAJOBS account. Send your thank-you by email rather than by mail, and check your status there before writing to ask about the timeline.</p>
+<h3>When you have another offer</h3>
+<p>If another employer makes you an offer while you wait, it is fine to tell your preferred company. Say that you have an offer with a deadline, that they are your first choice, and ask whether they can share their timeline. Be honest: never invent an offer.</p>
+<h3>When you are rejected</h3>
+<p>Reply with a short, polite thank-you and ask to be considered for future openings. Hiring managers remember candidates who take bad news well.</p>
+<h2>Keep track of your interviews</h2>
+<p>When you interview with several companies, note for each one the date of the interview, the names of the people you met, the date of your thank-you note and the date of your next follow-up. Our free <a href="/en/application-tracker/">application tracker</a> does this for you in your browser, with a reminder on the day you planned to follow up.</p>
+<p>Waiting is also a good time to improve your documents for the next opportunity: update your resume with our free <a href="/en/resume-builder/">resume builder</a>, adapt a <a href="/en/cover-letter/">cover letter</a> for each job, or look at our <a href="/en/resume-examples/">resume examples</a> by job. If you applied without hearing back at all, read <a href="/en/resume-tips/how-to-follow-up-after-a-job-application/">how to follow up after a job application</a>.</p>
+<p class="sources">Sources: <a href="https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/interview-follow-up-thank-you-notes" rel="noopener" target="_blank">Harvard Law School, Interview Follow-Up and Thank-You Notes</a>; <a href="https://cla.umn.edu/undergraduate-students/career-services/getting-job-or-internship/interviews/after-interview" rel="noopener" target="_blank">University of Minnesota, After the Interview</a>.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>Is it too late to send a thank-you note after three days?</strong><br>Late is better than never. Send it anyway, keep it short and do not apologize at length.</p>
+<p><strong>Should I send a thank-you note by email or by mail?</strong><br>Email is the safe choice. A card can be a nice extra, but only if it will arrive within a day or two.</p>
+<p><strong>What if the interviewer does not answer my thank-you note?</strong><br>That is normal. Many interviewers do not reply. It does not mean bad news.</p>
+<p><strong>How long should I wait before following up after an interview?</strong><br>Wait until the date they gave you has passed. With no date, about one to two weeks after the interview is reasonable.</p>
+"""},
+
 ]
 
 # Lot du 18 déc 2026 (10 guides)

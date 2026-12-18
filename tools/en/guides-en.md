@@ -11,7 +11,7 @@
 - [x] how-long-should-a-resume-be (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] resume-format (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] how-to-follow-up-after-a-job-application (18 déc 2026, lot de 20 demandé par Jeremy)
-- [ ] how-to-follow-up-after-an-interview
+- [x] how-to-follow-up-after-an-interview (18 déc 2026)
 - [x] employment-gap-on-resume (18 déc 2026, lot de 20 demandé par Jeremy)
 - [ ] references-on-resume
 - [ ] how-to-tailor-a-resume-to-a-job
