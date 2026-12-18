@@ -87,7 +87,7 @@ Un site statique rapide, sans framework lourd :
 
 ## Dépôt officiel
 
-Ce dépôt (jeremstyke/cvlibre-site) est le seul dépôt officiel de CVLibre (cvlibre.com). Les autres dépôts GitHub appelés « cvlibre » ou « cv-libre » sont des projets indépendants, sans lien avec ce site.
+Ce dépôt (jeremstyke/CVLibre.com) est le seul dépôt officiel de CVLibre (cvlibre.com). Les autres dépôts GitHub appelés « cvlibre » ou « cv-libre » sont des projets indépendants, sans lien avec ce site.
 
 ## Contact
 
