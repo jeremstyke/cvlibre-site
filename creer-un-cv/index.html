@@ -319,5 +319,13 @@ var b=document.createElement("button");b.type="button";b.className="pv-hide";b.s
 document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;
 if(t.closest(".pv-hide")){e.preventDefault();e.stopPropagation();document.body.classList.add("pv-tucked");try{localStorage.setItem(K,"1")}catch(x){}return}
 if(t.closest(".preview-col")&&document.body.classList.contains("pv-tucked")&&document.body.getAttribute("data-tab")==="edit"){e.preventDefault();e.stopPropagation();document.body.classList.remove("pv-tucked");try{localStorage.removeItem(K)}catch(x){}}},true)})();</script>
+<style>/* 18 déc 2026 (Jeremy) : sur téléphone, en choisissant une couleur ou un modèle, l'aperçu s'agrandit quelques secondes pour voir le résultat en direct */
+@media screen and (max-width:960px){body.pv-big[data-tab="edit"] .preview-col{width:min(62vw,270px)!important;height:auto!important;right:8px!important;top:var(--pvtop,auto)!important;bottom:auto!important;max-height:calc(100vh - var(--pvtop,0px) - 100px);border-radius:10px!important}
+body.pv-big[data-tab="edit"] .preview-col .preview-outer{display:block!important;max-height:none!important}
+body.pv-big[data-tab="edit"] .preview-col>.pv-hide{display:none!important}
+body.pv-big[data-tab="edit"] .preview-col::after{content:"Aperçu en direct";position:static;display:block;writing-mode:horizontal-tb;transform:none;line-height:1.9}}</style>
+<script>(function(){var T=0,mq=window.matchMedia("(max-width:960px)");
+function big(){if(!mq.matches)return;var ab=document.querySelector(".app-bar"),r=ab?ab.getBoundingClientRect():null,top=r&&r.bottom>0?r.bottom+8:12;document.body.style.setProperty("--pvtop",top+"px");document.body.classList.add("pv-big");window.dispatchEvent(new Event("resize"));setTimeout(function(){window.dispatchEvent(new Event("resize"))},120);clearTimeout(T);T=setTimeout(function(){document.body.classList.remove("pv-big");window.dispatchEvent(new Event("resize"))},4000)}
+document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;if(t.closest("#swatches button,#tpls button[data-tpl],.tpl-card,.tpl-pick"))setTimeout(big,30)},true)})();</script>
 <script src="/assets/app-ios.js?v=20261217d" defer></script><script src="/assets/nl.js?v=20261217b" defer></script></body>
 </html>
