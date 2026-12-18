@@ -73,3 +73,8 @@ GUIDES = [
 """
 },
 ]
+
+# Lot du 18 déc 2026 (10 guides)
+from guides_lot2 import LOT as _LOT2
+_have = {x["slug"] for x in GUIDES}
+GUIDES.extend([x for x in _LOT2 if x["slug"] not in _have])

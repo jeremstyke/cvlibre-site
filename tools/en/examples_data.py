@@ -498,3 +498,8 @@ FAQ_MORE = {
 for _e in EXAMPLES:
     _f = FAQ_MORE.get(_e["slug"], "")
     if _f: _e["body"] = _e["body"].rstrip() + "\n" + _f + "\n"
+
+# Lot du 18 déc 2026 (10 exemples)
+from examples_lot2 import LOT as _LOT2
+_have = {e["slug"] for e in EXAMPLES}
+EXAMPLES.extend([e for e in _LOT2 if e["slug"] not in _have])
