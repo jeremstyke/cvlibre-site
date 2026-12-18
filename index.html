@@ -72,8 +72,8 @@
         </div>
         <p class="hero-plus"><a href="/offres-emploi/">💼 Offres d'emploi près de chez vous</a><a href="/candidatures/">🔔 Suivi de candidatures</a><a href="/salaire-brut-net/">💶 Salaire brut en net</a></p>
         <p class="hero-note"><strong>Gratuit, vraiment :</strong> pas d'inscription, pas d'abonnement, pas de carte bancaire. Et aucune mention CVLibre sur votre CV.</p>
-        <p class="hero-note" id="cv-total" hidden>📄 Déjà <strong id="cv-total-n"></strong> CV téléchargés sur CVLibre.</p>
-        <script>/* 15 déc 2026 (Jeremy) : compteur réel des CV téléchargés, affiché seulement à partir de 500 */(function(){try{fetch("https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/cv_total",{method:"POST",headers:{"apikey":"sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(typeof n==="number"&&n>=500){document.getElementById("cv-total-n").textContent=n.toLocaleString("fr-FR");document.getElementById("cv-total").hidden=false}}).catch(function(){})}catch(e){}})();</script>
+        <p class="hero-note" id="cv-total" hidden></p>
+        <script>/* 15 déc 2026 (Jeremy) : compteur réel des CV téléchargés, affiché seulement à partir de 500 */(function(){try{fetch("https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/cv_total",{method:"POST",headers:{"apikey":"sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(typeof n==="number"&&n>=500){var e=document.getElementById("cv-total");e.textContent="📄 Déjà "+n.toLocaleString("fr-FR")+" CV téléchargés sur CVLibre.";e.hidden=false}}).catch(function(){})}catch(e){}})();</script>
       </div>
       <div class="hero-shot"><div class="shot-frame" id="shot" aria-label="Exemple de CV créé avec CVLibre" role="img"><div class="sheet-scale"><div class="sheet t-moderne" id="shot-sheet"></div></div></div></div>
     </div>
