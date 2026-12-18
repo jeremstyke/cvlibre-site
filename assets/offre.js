@@ -43,7 +43,7 @@
       var tags = el("p", "jb-tags"); [o.contract, o.hours, o.salary].filter(Boolean).forEach(function (t) { tags.appendChild(el("span", "jb-tag", t)); }); if (tags.childNodes.length) root.appendChild(tags);
       var act = el("div", "jb-act");
       var ap = el("a", "btn", T.apply); ap.href = o.apply_url || ("mailto:" + o.apply_email + "?subject=" + encodeURIComponent(T.subj + o.title)); ap.target = "_blank"; ap.rel = "noopener";
-      ap.addEventListener("click", function () { hit("click"); stat("job_open", "cvl-" + o.id); });
+      ap.addEventListener("click", function () { hit("click"); stat("job_open", "cvl-" + o.id); if (lang === "fr") { try { window.CVLCAND && window.CVLCAND.add({ co: o.company, job: o.title, url: ap.href, lieu: o.city }); } catch (e) {} } });
       var ho = function () { try { localStorage.setItem("cvlibre.offre", JSON.stringify({ titre: o.title, entreprise: o.company, lieu: o.city, ad: (o.title + (o.company ? " - " + o.company : "") + (o.city ? " - " + o.city : "") + (o.contract ? " - " + o.contract : "") + "\n\n" + o.description).slice(0, 5000), url: ap.href, at: Date.now() })); } catch (e) {} };
       var cv = el("a", "btn btn-ghost", T.cv); cv.href = T.cvUrl; cv.addEventListener("click", function () { ho(); stat("job_tailor", "cvl-" + o.id); });
       var lt = el("a", "btn btn-ghost", T.lt); lt.href = T.ltUrl; lt.addEventListener("click", function () { ho(); stat("job_letter", "cvl-" + o.id); });

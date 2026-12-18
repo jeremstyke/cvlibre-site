@@ -40,7 +40,7 @@
     }
     var a = el("div", "jb-act");
     var see = el("a", "btn btn-sm", "See the job and apply"); see.href = o.url; see.target = "_blank"; see.rel = "noopener nofollow";
-    see.addEventListener("click", function () { stat("job_open", o.id); if (o.own) hit(o.id, "click"); });
+    see.addEventListener("click", function () { stat("job_open", o.id); if (o.own) hit(o.id, "click"); try { window.CVLCAND && window.CVLCAND.add({ co: o.entreprise, job: o.titre, url: o.url, lieu: o.lieu }); } catch (e) {} });
     var cv = el("a", "btn btn-sm btn-ghost", "Tailor my resume"); cv.href = "/en/resume-builder/?offre=1";
     cv.addEventListener("click", function () { handoff(o); stat("job_tailor", o.id); });
     var lt = el("a", "btn btn-sm btn-ghost", "Cover letter"); lt.href = "/en/cover-letter/?offre=1";
