@@ -506,3 +506,6 @@ html[lang^="de"] .btn, html[lang^="de"] .nav, html[lang^="de"] .brand { -webkit-
 .nav a:not(.btn){white-space:nowrap}
 @media(max-width:1360px){.nav a[href="/#questions"]{display:none}}
 @media(max-width:1180px){.nav a[href="/blog/"]{display:none}}
+
+/* 18 déc 2026 : sur téléphone, le bouton bleu de l en-tête (Créer mon CV / Build my resume) est caché, connecté ou non, pour ne pas déborder */
+@media (max-width:430px){.nav > a.btn:not(.btn-ghost){display:none!important}}
