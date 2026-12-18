@@ -513,3 +513,15 @@ html[lang^="de"] .btn, html[lang^="de"] .nav, html[lang^="de"] .brand { -webkit-
 
 /* 18 déc 2026 : sur téléphone, le bouton bleu de l en-tête (Créer mon CV / Build my resume) est caché, connecté ou non, pour ne pas déborder */
 @media (max-width:430px){.nav > a.btn:not(.btn-ghost){display:none!important}}
+
+/* 18 déc 2026 : parcours en 4 étapes sur l'accueil */
+.pc-g{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc-c{display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box;padding:22px;border:1px solid var(--rule,#dbe1ec);border-radius:16px;background:#fff;color:inherit;text-decoration:none}
+.pc-c:hover{border-color:#1f4fd8;box-shadow:0 8px 24px rgba(15,27,61,.08)}
+.pc-c:focus-visible{outline:3px solid #1f4fd8;outline-offset:2px}
+.pc-n{font:800 2.2rem/1 var(--head);color:var(--blue,#1f4fd8)}
+.pc-c b{font-size:1.12rem}.pc-c span:not(.pc-n){color:var(--ink-2,#4a5878);line-height:1.5}
+.pc-c em{margin-top:auto;font-style:normal;font-weight:700;color:var(--blue,#1f4fd8)}
+@media (max-width:900px){.pc-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pc-g{grid-template-columns:1fr}}
+@media (max-width:560px){.pc-g{gap:12px}.pc-c{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;padding:16px 18px}.pc-n{grid-row:1/4;font-size:1.9rem;min-width:1.2em;text-align:center}.pc-c b,.pc-c span:not(.pc-n),.pc-c em{grid-column:2}.pc-c em{margin-top:4px}}
