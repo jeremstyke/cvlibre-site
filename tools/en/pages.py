@@ -34,7 +34,7 @@ FOOTER = '''<div class="dm-site"><footer class="foot"><div class="wrap">
 <nav class="pied-site" aria-label="About"><a href="mailto:contact@cvlibre.com" rel="noopener">Contact</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="#" onclick="if(window.cvlCookies)cvlCookies();return false">Cookies</a><a href="/" hreflang="fr" lang="fr">Français</a></nav>
 <p class="disclaimer">CVLibre is free and paid for by ads. Your resume is made on your device.</p>
 </div></footer></div>
-<script src="/assets/stats.js?v=20261218" defer></script>'''
+<script src="/assets/stats.js?v=20261218b" defer></script>'''
 
 ACC_OUT = '''<div id="acc-out">
     <p class="acc-brand" aria-hidden="true"><span class="b1">CV</span><span class="b2">libre</span></p>
@@ -105,7 +105,7 @@ LIGHT_FOOTER = """<footer class="foot">
     <div class="foot-social"><a href="https://www.trustpilot.com/review/cvlibre.com" rel="noopener" target="_blank"><span class="tp" aria-hidden="true">★</span>Review us on Trustpilot</a></div>
   </div>
 </footer>
-<script src="/assets/stats.js?v=20261218" defer></script>
+<script src="/assets/stats.js?v=20261218b" defer></script>
 """ + NAVJS
 DARK = ("/en/resume-builder/", "/en/cover-letter/")
 MOBNAV = '<style>@media (max-width:760px){.nav a[href="/en/cover-letter/"]:not(.btn){display:inline;font-size:.9rem;white-space:nowrap}}@media (max-width:360px){.nav a[href="/en/cover-letter/"]:not(.btn){display:none}}</style>'

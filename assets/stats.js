@@ -28,6 +28,18 @@
     try { of(URL_, { method: "POST", keepalive: true, headers: { "content-type": "application/json", apikey: KEY }, body: JSON.stringify({ p: path, e: ev, r: ref, d: dev, x: x || null }) }).catch(function () {}); } catch (e) {}
   }
   send("view");
+  /* 18 déc 2026 (Jeremy) : savoir combien de gens reviennent. Le navigateur garde seulement la date de sa première visite
+     et celle de sa dernière visite (rien de personnel, rien envoyé d'autre). Une fois par jour : « nouveau » ou « retour » avec le nombre de jours depuis la première visite. */
+  try {
+    var dj = new Date(), today = dj.getFullYear() + "-" + String(dj.getMonth() + 1).padStart(2, "0") + "-" + String(dj.getDate()).padStart(2, "0");
+    var first = localStorage.getItem("cvlibre.first"), last = localStorage.getItem("cvlibre.last");
+    if (!first) { localStorage.setItem("cvlibre.first", today); localStorage.setItem("cvlibre.last", today); send("visiteur", "nouveau"); }
+    else if (last !== today) {
+      var n = Math.round((new Date(today) - new Date(first)) / 864e5);
+      localStorage.setItem("cvlibre.last", today);
+      send("visiteur", "retour:" + (n <= 1 ? "1j" : n <= 7 ? "2-7j" : n <= 30 ? "8-30j" : "30j+"));
+    }
+  } catch (e) {}
   /* 18 déc 2026 : les autres scripts (builder.js, candidatures.js...) comptent leurs actions avec window.cvlHit */
   window.cvlHit = function (ev, x) { if (/^[a-z_0-9]{2,30}$/.test(ev || "")) send(ev, x); };
   window.CVSTAT = send;
