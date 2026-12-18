@@ -645,9 +645,28 @@ async function alertRun(a: any, force = false): Promise<string> {
   await rpc("job_alert_done", { s: CJS, aid: a.id, sn: nseen, sent: st >= 200 && st < 300, gone }).catch(() => {});
   return gone ? "gone" : st >= 200 && st < 300 ? "sent" : "err" + st;
 }
+// 18 dec 2026 (Jeremy): rappels de relance par notification navigateur (page /candidatures/). Le navigateur envoie
+// seulement les dates de relance a venir (entreprise et poste), table cand_push, effacee quand on coupe le rappel.
+async function relancesDaily() {
+  const d = parisDay(), res: Record<string, number> = {};
+  const rows: any[] = (await rpc("cand_push_today", { s: CJS, d }).catch(() => [])) || [];
+  for (const p of rows) {
+    const l = (Array.isArray(p.due) ? p.due : []).filter((x: any) => x && x.d === d);
+    if (!l.length) continue;
+    const en = p.lang === "en", n = l.length;
+    const title = en ? (n === 1 ? "🔔 1 application to follow up today" : "🔔 " + n + " applications to follow up today") : (n === 1 ? "🔔 1 candidature à relancer aujourd'hui" : "🔔 " + n + " candidatures à relancer aujourd'hui");
+    const body = l.slice(0, 3).map((x: any) => String(x.co || "").slice(0, 40) + (x.job ? " : " + String(x.job).slice(0, 50) : "")).join(" · ");
+    const st = await wpSend(p, { title, body: body.slice(0, 180), url: en ? "/en/application-tracker/?src=rappel" : "/candidatures/?src=rappel", tag: "cvl-relance" });
+    const gone = st === 404 || st === 410, ok = st >= 200 && st < 300;
+    await rpc("cand_push_done", { s: CJS, pid: p.id, sent: ok, gone }).catch(() => {});
+    const k = gone ? "gone" : ok ? "sent" : "err" + st; res[k] = (res[k] || 0) + 1;
+    await new Promise((z) => setTimeout(z, 200));
+  }
+  return res;
+}
 let alertsBusy = false;
-// 11 dec 2026 (Jeremy): alertes emploi arretees (plus de page offres d'emploi sur CVLibre).
-const ALERTS_OFF = true;
+// 11 dec 2026 (Jeremy): alertes emploi arretees. 18 dec 2026 (Jeremy): rallumees (page offres d'emploi revenue), plus les rappels de relance.
+const ALERTS_OFF = false;
 async function alertsDaily() {
   if (ALERTS_OFF || alertsBusy || !vapid || !CJS) return;
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
@@ -661,6 +680,7 @@ async function alertsDaily() {
     const monday = now.getDay() === 1;
     for (const a of all) { if (a.freq === "week" && !monday) continue; const r = await alertRun(a); res[r] = (res[r] || 0) + 1; await new Promise((z) => setTimeout(z, 300)); }
     console.log("job alerts", parisDay(), JSON.stringify(res));
+    console.log("relances", parisDay(), JSON.stringify(await relancesDaily().catch((e) => ({ err: String(e) }))));
   } finally { alertsBusy = false; }
 }
 setInterval(() => { alertsDaily().catch((e) => console.log("alerts", String(e))); }, 10 * 60 * 1000);
@@ -1021,6 +1041,22 @@ ${qPages}`;
         const id = await rpc("job_alert_put", { s: CJS, a: { ...a, tok, endpoint: String(sub.endpoint), p256dh: String(keys.p256dh).slice(0, 200), auth: String(keys.auth).slice(0, 100), seen } });
         return out({ ok: true, id, tok });
       } catch (e) { return out({ error: /too_many/.test(String(e)) ? "too_many" : "db" }, 400); }
+    }
+    // 18 dec 2026 (Jeremy): rappels de relance par notification navigateur (on, mise a jour de la liste, off)
+    if (url.pathname === "/rappels/set" || url.pathname === "/rappels/del") {
+      if (!vapid || !CJS) return out({ error: "off" }, 503);
+      const b: any = await req.json().catch(() => ({}));
+      const sub = b.sub || {}, keys = sub.keys || {};
+      let host = ""; try { const u = new URL(String(sub.endpoint || "")); host = u.protocol === "https:" ? u.hostname : ""; } catch (e) {}
+      if (!PUSH_HOSTS.test(host) || String(sub.endpoint).length > 800) return out({ error: "sub" }, 400);
+      if (url.pathname === "/rappels/del") { const ok = await rpc("cand_push_del", { s: CJS, ep: String(sub.endpoint) }).catch(() => false); return out({ ok: !!ok }); }
+      if (!keys.p256dh || !keys.auth) return out({ error: "sub" }, 400);
+      const clean = (t: any, n: number) => String(t || "").replace(/[<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+      const due = (Array.isArray(b.due) ? b.due : []).filter((x: any) => x && /^\d{4}-\d{2}-\d{2}$/.test(String(x.d))).slice(0, 60).map((x: any) => ({ d: String(x.d), co: clean(x.co, 60), job: clean(x.job, 80) }));
+      try {
+        await rpc("cand_push_put", { s: CJS, a: { endpoint: String(sub.endpoint), p256dh: String(keys.p256dh).slice(0, 200), auth: String(keys.auth).slice(0, 100), lang: b.lang === "en" ? "en" : "fr", due } });
+        return out({ ok: true });
+      } catch (e) { return out({ error: "db" }, 400); }
     }
     // manual run for tests: /alerts/run?k=<secret>&id=<alert id> sends that alert now, even with no new job
     if (url.pathname === "/alerts/run" && CJS && url.searchParams.get("k") === CJS) {

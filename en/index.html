@@ -187,7 +187,7 @@
 </footer>
 <script src="/assets/stats.js?v=20261218b" defer></script>
 <script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
-<script src="/assets/en/render.js?v=20261218x"></script>
+<script src="/assets/en/render.js?v=20261218x"></script><script src="/assets/retour.js?v=20261218r" defer></script>
 <script>
 (function () {
   var sheet = document.getElementById("shot-sheet"), frame = document.getElementById("shot");

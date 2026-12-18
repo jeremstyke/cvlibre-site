@@ -3,7 +3,7 @@ self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener("push", function (e) {
   var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || "Jobs CVLibre", { body: d.body || "", icon: "/assets/app-192.png", badge: "/assets/app-192.png", tag: d.tag || "cvl-alert", data: { url: d.url || self.registration.scope } }));
+  e.waitUntil(self.registration.showNotification(d.title || "CVLibre", { body: d.body || "", icon: "/assets/app-192.png", badge: "/assets/app-192.png", tag: d.tag || "cvl-alert", data: { url: d.url || self.registration.scope } }));
 });
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
