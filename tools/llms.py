@@ -64,6 +64,7 @@ CVLibre (cvlibre.com) est un créateur de CV en ligne entièrement gratuit, sans
 - Formats : PDF sans filigrane, Word (.docx).
 - IA gratuite : import d'un ancien CV (PDF ou photo), aide à la lettre de motivation, adaptation du CV à une offre d'emploi.
 - Suivi des candidatures avec date de relance conseillée et rappel par e-mail. Les candidatures envoyées depuis les offres d'emploi CVLibre s'y ajoutent en un clic.
+- Calculateur de salaire brut en net (et net en brut), par heure, par mois et par an, cadre, non-cadre ou fonction publique, avant et après prélèvement à la source, avec le SMIC 2026 : https://cvlibre.com/salaire-brut-net/
 - Appli iPhone gratuite : https://apps.apple.com/fr/app/id6846212912
 - Langues : français et anglais (version pour les États-Unis : https://cvlibre.com/en/).
 
