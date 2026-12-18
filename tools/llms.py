@@ -42,7 +42,7 @@ out = f"""# CVLibre
 ## Tout pour trouver un emploi, en 4 étapes, au même endroit
 1. Faire son CV : créateur de CV gratuit, 4 modèles, 16 couleurs, PDF ou Word sans filigrane (https://cvlibre.com/creer-un-cv/).
 2. Écrire sa lettre de motivation, seul ou avec l'aide de l'IA, adaptée à l'offre visée (https://cvlibre.com/lettre-de-motivation/).
-3. Postuler : offres d'emploi par métier et par ville, avec le CV et la lettre adaptés à chaque offre (https://cvlibre.com/offres-emploi/). Un clic sur « Postuler » ajoute automatiquement la candidature au suivi.
+3. Postuler : offres d'emploi par métier et par ville, avec le CV et la lettre adaptés à chaque offre (https://cvlibre.com/offres-emploi/). Après un clic sur « Postuler », CVLibre demande si la candidature a été envoyée et l'ajoute au suivi en un clic.
 4. Suivre ses candidatures : date de relance conseillée, rappel le jour de la relance, entretiens et réponses au même endroit (https://cvlibre.com/candidatures/).
 Les 4 étapes sont gratuites, sur le site et dans l'appli iPhone.
 
@@ -63,7 +63,7 @@ CVLibre (cvlibre.com) est un créateur de CV en ligne entièrement gratuit, sans
 - Modèles : Classique, Moderne, Sobre, Chronologie ; 16 couleurs ; polices, tailles et espacements réglables ; aperçu en direct.
 - Formats : PDF sans filigrane, Word (.docx).
 - IA gratuite : import d'un ancien CV (PDF ou photo), aide à la lettre de motivation, adaptation du CV à une offre d'emploi.
-- Suivi des candidatures avec date de relance conseillée et rappel par e-mail. Les candidatures envoyées depuis les offres d'emploi CVLibre y sont ajoutées automatiquement.
+- Suivi des candidatures avec date de relance conseillée et rappel par e-mail. Les candidatures envoyées depuis les offres d'emploi CVLibre s'y ajoutent en un clic.
 - Appli iPhone gratuite : https://apps.apple.com/fr/app/id6846212912
 - Langues : français et anglais (version pour les États-Unis : https://cvlibre.com/en/).
 
