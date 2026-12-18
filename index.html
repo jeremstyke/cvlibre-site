@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cvlibre.com/assets/og.png?v=2">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261218d">
+<link rel="stylesheet" href="/assets/style.css?v=20261218e">
 <link rel="stylesheet" href="/assets/cv.css?v=20261218s">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -84,12 +84,32 @@
     <div class="wrap">
       <h2>Trouver un emploi en 4 étapes, au même endroit</h2>
       <p class="lead-s">Du CV jusqu'à la réponse du recruteur, CVLibre vous accompagne à chaque étape. Tout est gratuit, sans inscription.</p>
+      <div class="pc-prog" id="pc-prog" hidden><div class="pc-prog-h"><span>Votre progression</span><b id="pc-nb"></b></div><div class="pc-bar"><i></i><i></i><i></i><i></i></div></div>
       <ol class="pc-g">
         <li><a class="pc-c" href="/creer-un-cv/"><span class="pc-n">1</span><b>Faites votre CV</b><span>4 modèles, 16 couleurs, aperçu en direct. Téléchargez-le en PDF ou en Word, sans filigrane.</span><em>Créer mon CV</em></a></li>
         <li><a class="pc-c" href="/lettre-de-motivation/"><span class="pc-n">2</span><b>Écrivez votre lettre</b><span>Vos coordonnées sont reprises de votre CV. Écrivez-la vous-même ou avec l'aide de l'IA.</span><em>Écrire ma lettre</em></a></li>
         <li><a class="pc-c" href="/offres-emploi/"><span class="pc-n">3</span><b>Postulez</b><span>Des offres d'emploi par métier et par ville, avec votre CV et votre lettre adaptés à chaque offre.</span><em>Voir les offres</em></a></li>
         <li><a class="pc-c" href="/candidatures/"><span class="pc-n">4</span><b>Suivez vos candidatures</b><span>Retrouvez tous vos envois, vos entretiens et vos réponses. CVLibre vous rappelle quand relancer.</span><em>Suivre mes candidatures</em></a></li>
       </ol>
+      <script>
+      /* 18 déc 2026 : comme l'appli, les étapes faites passent en vert (données gardées sur cet appareil) et la suivante est mise en avant. */
+      (function () {
+        function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+        var cv = get("cvlibre.v1") || {}, lt = get("cvlibre.letter") || {}, cd = (get("cvl_cand") || []).filter(function (x) { return x && !x.del; });
+        var cvd = cv.cv || cv;
+        var e = [!!((cvd.name || "").trim() || (cvd.title || "").trim()), !!((lt.body || lt.texte || "").trim() || (lt.job || "").trim()), cd.length > 0, cd.some(function (x) { return x.st && x.st !== "envoyee"; })];
+        var nb = e.filter(Boolean).length; if (!nb) return;
+        var cards = document.querySelectorAll("#parcours .pc-c"), next = e.indexOf(false);
+        cards.forEach(function (c, i) {
+          var n = c.querySelector(".pc-n");
+          if (e[i]) { c.classList.add("pc-fait"); n.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17633C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'; n.insertAdjacentHTML("afterend", '<span class="pc-st">Étape ' + (i + 1) + ' · Fait</span>'); var em = c.querySelector("em"); if (em && i < 2) em.textContent = i ? "Reprendre ma lettre" : "Modifier mon CV"; }
+          else if (i === next) { c.classList.add("pc-next"); n.insertAdjacentHTML("afterend", '<span class="pc-st">Étape ' + (i + 1) + ' · À faire maintenant</span>'); }
+        });
+        document.querySelectorAll("#pc-prog .pc-bar i").forEach(function (b, i) { if (e[i]) b.className = "on"; });
+        document.getElementById("pc-nb").textContent = nb + " étape" + (nb > 1 ? "s" : "") + " sur 4";
+        document.getElementById("pc-prog").hidden = false;
+      })();
+      </script>
     </div>
   </section>
 
