@@ -103,7 +103,7 @@
         var cnt = $("#jb-count");
         if (cur.recent && shown) {
           if (cnt && total > 100) { cnt.hidden = false; cnt.textContent = ""; var bn = el("strong", "", total.toLocaleString("en-US")); cnt.appendChild(bn); cnt.appendChild(document.createTextNode(" job openings in the US right now. Here are the latest.")); }
-          msg.textContent = "Enter a job title and a city to find the ones that fit you.";
+          msg.textContent = "Enter a job title and a city, or tap “Near me”, to find the ones that fit you.";
         }
         else msg.textContent = shown ? total.toLocaleString("en-US") + " job" + (total > 1 ? "s" : "") + (cur.q ? " for \"" + cur.q + "\"" : "") + (j.lieu ? " near " + j.lieu : "") + "." : "No jobs found. Try another keyword, or a bigger city.";
         more.hidden = !(shown < total && cur.page < 9);
@@ -127,20 +127,22 @@
   /* Toujours des offres à l'arrivée : la recherche pré-remplie, sinon les dernières offres en France. */
   if ($("#jb-q").value.trim() || $("#jb-ville").value.trim()) $("#jb-form").dispatchEvent(new Event("submit", { cancelable: true }));
   else { cur = { q: "", ville: "", contrat: "", page: 0, recent: 1, lang: "en", cc: "US" }; run(true); }
-  /* Autour de moi : position du navigateur (avec votre accord), convertie en nom de commune par l'API Géo de l'État. */
+  /* Near me : position du navigateur (avec accord), convertie en ville US par BigDataCloud (gratuit, sans clé). */
   var gb = $("#jb-geo");
   if (gb && !navigator.geolocation) gb.hidden = true;
   if (gb) gb.addEventListener("click", function () {
-    gb.disabled = true;
+    gb.disabled = true; gb.textContent = "Locating...";
     navigator.geolocation.getCurrentPosition(function (pos) {
-      fetch("https://geo.api.gouv.fr/communes?lat=" + pos.coords.latitude.toFixed(3) + "&lon=" + pos.coords.longitude.toFixed(3) + "&fields=nom&limit=1")
+      fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + pos.coords.latitude.toFixed(3) + "&longitude=" + pos.coords.longitude.toFixed(3) + "&localityLanguage=en")
         .then(function (r) { return r.json(); })
         .then(function (l) {
-          gb.disabled = false;
-          if (!l || !l[0]) { return; }
+          gb.disabled = false; gb.textContent = "📍 Near me";
+          var cty = l && (l.city || l.locality), st = l && /^US-/.test(l.principalSubdivisionCode || "") ? l.principalSubdivisionCode.slice(3) : "";
+          if (!cty) { msg.textContent = "Location not found: enter your city."; return; }
+          l = [{ nom: cty + (st ? ", " + st : "") }];
           $("#jb-ville").value = l[0].nom; stat("job_geo");
           $("#jb-form").dispatchEvent(new Event("submit", { cancelable: true }));
-        }, function () { gb.disabled = false; });
-    }, function () { gb.disabled = false; }, { timeout: 10000, maximumAge: 600000 });
+        }, function () { gb.disabled = false; gb.textContent = "📍 Near me"; msg.textContent = "Location unavailable: enter your city."; });
+    }, function () { gb.disabled = false; gb.textContent = "📍 Near me"; msg.textContent = "Location blocked: just enter your city, it is just as fast."; }, { timeout: 10000, maximumAge: 600000 });
   });
 })();
