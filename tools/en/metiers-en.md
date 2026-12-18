@@ -6,16 +6,16 @@
 - [x] warehouse-associate (18 déc 2026)
 - [x] retail-sales-associate (18 déc 2026)
 - [x] cna (18 déc 2026)
-- [ ] registered-nurse
-- [ ] truck-driver
-- [ ] receptionist
-- [ ] administrative-assistant
-- [ ] teacher
-- [ ] medical-assistant
-- [ ] barista
-- [ ] cook
-- [ ] delivery-driver
-- [ ] security-guard
+- [x] registered-nurse (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] truck-driver (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] receptionist (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] administrative-assistant (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] teacher (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] medical-assistant (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] barista (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] cook (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] delivery-driver (18 déc 2026, lot de 20 demandé par Jeremy)
+- [x] security-guard (18 déc 2026, lot de 20 demandé par Jeremy)
 - [ ] janitor
 - [ ] caregiver
 - [ ] bank-teller
