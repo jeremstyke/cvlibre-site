@@ -259,12 +259,21 @@ async function dlaIndex(): Promise<string> {
 }
 // Assistant cadeaux de Qui offre à qui (7 déc 2026, demande de Jeremy) : 6 idées de cadeau dans le budget. Route /qoaq-idees.
 const QQ_ORIGINS = ["https://qui-offre-a-qui.fr", "https://www.qui-offre-a-qui.fr"];
-const QQ_IP_JOUR = 15, QQ_DAY_USD = 1.5;
+const QQ_IP_JOUR = 100000, QQ_DAY_USD = 15; // 19 déc 2026 (Jeremy) : pas de limite par personne ; plafond anti-abus du coût du jour seulement
 let qqDay = "", qqCost = 0;
 const qqUse = new Map<string, number>();
 const QQ_SYS = `Tu es l'assistant cadeaux de Qui offre à qui (qui-offre-a-qui.fr), un site français de tirage au sort de cadeaux (Père Noël secret, Secret Santa). Date du jour : {DATE}.
-On te décrit la personne à qui offrir un cadeau et le budget. Propose exactement 6 idées de cadeaux variées, concrètes et faciles à trouver sur Amazon.fr, qui tiennent VRAIMENT dans le budget (ni beaucoup moins, ni plus). Pas de marque inventée, pas de prix précis, pas de produit dangereux, pas d'alcool si la personne est mineure ou si on ne sait pas, rien d'intime ou de gênant entre collègues.
-Varie les types : un utile, un plaisir ou gourmand, un original ou drôle si ça colle, une expérience ou un objet déco, etc. Tiens compte de ce que la personne aime et de ce qu'on veut éviter.
+On te décrit la personne à qui offrir un cadeau et le budget. Propose exactement 6 idées de cadeaux.
+
+RÈGLE PRINCIPALE : les idées doivent coller aux choix donnés, pas être des cadeaux passe-partout.
+- Si on donne ce que la personne aime, CHAQUE idée doit être directement liée à l'un de ces goûts (par exemple « aime le foot et les jeux vidéo » : maillot ou ballon, accessoire de manette, jeu de société foot...). Répartis les idées entre les différents goûts cités. Aucune idée générique (bougie, plaid, coffret gourmand, mug) sauf si elle est liée à un goût cité.
+- Respecte strictement l'âge et le genre : rien d'adulte pour un enfant ou un ado, rien d'enfantin pour un adulte, des idées qui conviennent vraiment à une femme, un homme, un couple.
+- Respecte le lien avec la personne : entre collègues ou quand on se connaît peu, rien d'intime, de gênant ou de trop personnel ; en couple, des idées plus personnelles sont possibles.
+- Respecte le style demandé (utile, drôle, gourmand, original, cocooning, chic) et tout ce qu'il faut éviter.
+- Si on ne donne aucun goût, propose des idées variées adaptées à l'âge, au genre et au lien.
+- Chaque idée tient VRAIMENT dans le budget (ni beaucoup moins, ni plus) et se trouve facilement sur Amazon.fr. Pas de marque inventée, pas de prix précis, pas de produit dangereux, pas d'alcool si la personne est mineure ou si on ne connaît pas son âge.
+- Le « pourquoi » dit en une phrase à quel choix l'idée répond (son goût, son âge, le style voulu).
+
 Réponds UNIQUEMENT en JSON valide, sans texte autour, au format :
 {"intro":"une phrase courte et chaleureuse qui résume l'angle choisi","idees":[{"titre":"nom court de l'idée (5 mots max)","pourquoi":"une phrase qui dit pourquoi ça lui plaira","recherche":"3 à 5 mots-clés de recherche Amazon en français, sans marque sauf si demandée"}]}
 Vouvoiement, français simple, aucun tiret long ni demi-cadratin.`;
@@ -720,11 +729,11 @@ Bun.serve({
         const jour = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: 900, system: [{ type: "text", text: QQ_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: desc }] }),
+          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 1200, system: [{ type: "text", text: QQ_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: desc }] }),
         });
         if (!r.ok) { console.log("qoaq-idees anthropic", r.status, (await r.text()).slice(0, 200)); qqUse.set(ip, used); return qout({ error: "api" }, 502); }
         const j: any = await r.json();
-        const u = j.usage || {}; qqCost += ((u.input_tokens || 0) * 1 + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1 + (u.output_tokens || 0) * 5) / 1e6;
+        const u = j.usage || {}; qqCost += ((u.input_tokens || 0) * 3 + (u.cache_creation_input_tokens || 0) * 3.75 + (u.cache_read_input_tokens || 0) * 0.3 + (u.output_tokens || 0) * 15) / 1e6;
         const raw = String(((j.content || []).find((x: any) => x && x.type === "text") || {}).text || "");
         let data: any = null; try { data = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)); } catch (_) { data = null; }
         if (!data || !Array.isArray(data.idees) || !data.idees.length) { qqUse.set(ip, used); return qout({ error: "format" }, 502); }
