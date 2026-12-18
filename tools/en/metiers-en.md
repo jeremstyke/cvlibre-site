@@ -17,7 +17,7 @@
 - [x] delivery-driver (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] security-guard (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] janitor (18 déc 2026)
-- [ ] caregiver
+- [x] caregiver (18 déc 2026)
 - [ ] bank-teller
 - [ ] data-entry-clerk
 - [ ] forklift-operator

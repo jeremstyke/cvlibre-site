@@ -18,8 +18,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-hote-de-caisse (sauté le 18 déc 2026 : déjà couvert par cv-caissier)
 - [x] cv-employe-libre-service (18 déc 2026)
 - [x] cv-magasinier (18 déc 2026)
-- [ ] cv-chauffeur-poids-lourd
-- [ ] cv-chauffeur-vtc
+- [x] cv-chauffeur-poids-lourd (18 déc 2026)
+- [x] cv-chauffeur-vtc (18 déc 2026)
 - [ ] cv-livreur
 - [ ] cv-agent-de-production
 - [ ] cv-operateur-de-production

@@ -125,6 +125,9 @@ BUILDER = [
     ('pageH = W * 297 / 210;', 'pageH = W * 279.4 / 215.9;'),
     ('new J({ unit: "mm", format: "a4", compress: true }), k = 210 / W', 'new J({ unit: "mm", format: "letter", compress: true }), k = 215.9 / W'),
     ('doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");', 'doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 215.9, 279.4, undefined, "FAST");'),
+    # 18 déc 2026 : encart appli iPhone après le téléchargement (absent de la page anglaise, textes traduits pour la vérification)
+    ('"Vous avez un iPhone ?"', '"Do you have an iPhone?"'),
+    ('"Scannez ce code avec l\'appareil photo pour installer l\'appli CVLibre : votre CV toujours sur vous, gratuit et sans inscription."', '"Scan this code with your camera to get the CVLibre app: your resume always with you, free and with no sign-up."'),
     # aux États-Unis, CV sur une colonne par défaut (mieux lu par les logiciels de recrutement)
     ('function EMPTY() { return { tpl: "moderne"', 'function EMPTY() { return { tpl: "classique"'),
     # l'IA répond en anglais américain (srv/ai.tsx : lang "en" + cc "US")
