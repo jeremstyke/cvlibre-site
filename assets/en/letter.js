@@ -173,9 +173,60 @@
   $("#lt-print").addEventListener("click", function () {
     if (needPass("")) return;
     if (!(S.body || "").trim()) { say("First click \"Write my letter\", or write your letter."); return; }
+    ltPdf();
+  });
+  /* 18 déc 2026 : « Télécharger en PDF » télécharge un vrai fichier, comme le CV (image + texte invisible sélectionnable). Repli sur l'impression en cas de souci. */
+  function ltPrint() {
     var old = document.title; document.title = "Cover letter" + ((S.name || "").trim() ? " " + S.name.trim() : "");
     window.print(); setTimeout(function () { document.title = old; }, 500);
-  });
+  }
+  var ltLibs = null;
+  function ltJs(src) { return new Promise(function (ok, ko) { var sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); }); }
+  function ltPdf() {
+    var btn = $("#lt-print"), lab = btn.textContent;
+    btn.disabled = true; btn.textContent = "Creating PDF...";
+    paint();
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1";
+    var cl = sheet.cloneNode(true); cl.removeAttribute("id"); cl.style.transform = "none"; cl.style.margin = "0";
+    wrap.appendChild(cl); document.body.appendChild(wrap);
+    function done() { wrap.remove(); btn.disabled = false; btn.textContent = lab; }
+    if (!ltLibs) ltLibs = Promise.all([ltJs("/assets/vendor/html2canvas.min.js"), ltJs("/assets/vendor/jspdf.umd.min.js")]);
+    ltLibs.then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () {
+      var W = cl.offsetWidth, H = cl.offsetHeight, pageH = W * 297 / 210;
+      var pages = Math.max(1, Math.ceil((H - 4) / pageH));
+      return window.html2canvas(cl, { scale: 2.5, backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: W }).then(function (cv) {
+        var J = window.jspdf.jsPDF, doc = new J({ unit: "mm", format: "a4", compress: true }), k = 210 / W, ratio = cv.width / W;
+        var br = cl.getBoundingClientRect(), words = [], walker = document.createTreeWalker(cl, NodeFilter.SHOW_TEXT), node;
+        while ((node = walker.nextNode())) {
+          var t = node.nodeValue, re = /\S+/g, m;
+          while ((m = re.exec(t))) {
+            var r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+            var rc = r.getBoundingClientRect(); if (!rc.width || !rc.height) continue;
+            var lw = words[words.length - 1], wy = rc.top - br.top, wx = rc.left - br.left;
+            if (lw && lw.n === node && Math.abs(lw.y - wy) < rc.height / 2 && wx >= lw.x) { lw.s += " " + m[0]; lw.w = wx + rc.width - lw.x; }
+            else words.push({ s: m[0], x: wx, y: wy, w: rc.width, h: rc.height, n: node });
+          }
+        }
+        for (var p = 0; p < pages; p++) {
+          if (p) doc.addPage();
+          var sh = Math.min(pageH, H - p * pageH), c = document.createElement("canvas");
+          c.width = cv.width; c.height = Math.round(pageH * ratio);
+          var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(cv, 0, Math.round(p * pageH * ratio), cv.width, Math.round(sh * ratio), 0, 0, cv.width, Math.round(sh * ratio));
+          doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297, undefined, "FAST");
+          words.forEach(function (w) {
+            if (w.y < p * pageH || w.y >= (p + 1) * pageH) return;
+            doc.setFontSize(Math.max(4, w.h * k * 0.75 / 0.3528));
+            try { doc.text(w.s, w.x * k, (w.y - p * pageH + w.h * 0.8) * k, { renderingMode: "invisible" }); } catch (e) {}
+          });
+        }
+        var n = (S.name || "").trim().replace(/[\\/:*?"<>|]+/g, "");
+        doc.save("Cover letter" + (n ? " " + n : "") + ".pdf");
+        done();
+      });
+    }).catch(function () { done(); ltPrint(); });
+  }
   function loadCvs() {
     A.sb.from("cvs").select("id,title,data").order("updated_at", { ascending: false }).then(function (r) {
       if (r.error || !r.data) return; cvs = r.data; var s = $("#lt-cv"); s.length = 1;

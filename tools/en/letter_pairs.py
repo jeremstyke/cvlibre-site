@@ -73,4 +73,6 @@ LETTER = [
     ('say("Cette lettre est introuvable.")', 'say("This letter was not found.")'),
     ('say("Lettre ouverte.")', 'say("Letter opened.")'),
     ('/* 17 déc 2026 : arrivée depuis le CV (?cv=1) ou lettre vide : nom, coordonnées, ville et poste repris du CV */', '/* coming from the resume (?cv=1) or empty letter: name, contact, city and job from the resume */'),
+    ('doc.save("Lettre de motivation" + (n ? " " + n : "") + ".pdf");', 'doc.save("Cover letter" + (n ? " " + n : "") + ".pdf");'),
+    ('btn.textContent = "Création du PDF...";', 'btn.textContent = "Creating PDF...";'),
 ]
