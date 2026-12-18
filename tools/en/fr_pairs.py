@@ -14,6 +14,7 @@ PAIRS = {
     "/en/resume-examples/cook/": "/blog/cv-cuisinier/",
     "/en/resume-examples/delivery-driver/": "/blog/cv-chauffeur-livreur/",
     "/en/resume-examples/security-guard/": "/blog/cv-agent-de-securite/",
+    "/en/resume-examples/janitor/": "/blog/cv-agent-entretien/",
     "/en/resume-tips/how-to-write-a-resume/": "/blog/comment-faire-un-cv/",
     "/en/resume-tips/resume-summary-examples/": "/blog/accroche-cv/",
     "/en/resume-tips/skills-for-resume/": "/blog/competences-cv/",

@@ -15,9 +15,9 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-secretaire-medicale (17 déc 2026)
 - [x] cv-comptable (17 déc 2026)
 - [x] cv-assistant-comptable (17 déc 2026)
-- [ ] cv-hote-de-caisse
-- [ ] cv-employe-libre-service
-- [ ] cv-magasinier
+- [x] cv-hote-de-caisse (sauté le 18 déc 2026 : déjà couvert par cv-caissier)
+- [x] cv-employe-libre-service (18 déc 2026)
+- [x] cv-magasinier (18 déc 2026)
 - [ ] cv-chauffeur-poids-lourd
 - [ ] cv-chauffeur-vtc
 - [ ] cv-livreur

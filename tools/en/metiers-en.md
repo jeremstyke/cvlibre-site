@@ -16,7 +16,7 @@
 - [x] cook (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] delivery-driver (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] security-guard (18 déc 2026, lot de 20 demandé par Jeremy)
-- [ ] janitor
+- [x] janitor (18 déc 2026)
 - [ ] caregiver
 - [ ] bank-teller
 - [ ] data-entry-clerk
