@@ -729,7 +729,7 @@ Bun.serve({
         const jour = new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
         const r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "disabled" }, max_tokens: 1200, system: [{ type: "text", text: QQ_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: desc }] }),
+          body: JSON.stringify({ model: "claude-sonnet-5-5", thinking: { type: "between_tools" }, max_tokens: 1200, system: [{ type: "text", text: QQ_SYS.replace("{DATE}", jour), cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: desc }] }),
         });
         if (!r.ok) { console.log("qoaq-idees anthropic", r.status, (await r.text()).slice(0, 200)); qqUse.set(ip, used); return qout({ error: "api" }, 502); }
         const j: any = await r.json();
