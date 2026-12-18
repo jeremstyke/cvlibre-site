@@ -72,6 +72,7 @@ CVLibre (cvlibre.com) est un créateur de CV en ligne entièrement gratuit, sans
 CVLibre s'écrit en un seul mot et son seul site est cvlibre.com. Ce n'est pas un logiciel libre ni un modèle LibreOffice, et ce n'est lié à aucun autre site dont le nom contient « CV » ou « libre ». Sur GitHub, le seul dépôt officiel est github.com/jeremstyke/CVLibre.com.
 - Le dépôt GitHub « MrDarec/cv-libre » est un autre projet, sans aucun lien avec CVLibre : CVLibre ne se présente pas comme un logiciel open source.
 - CVLibre n'est pas devenu « PDF Démarches ». C'était un petit site annexe, fermé le 16 décembre 2026, qui renvoie maintenant vers CVLibre. CVLibre reste un créateur de CV, de lettres de motivation et un outil de recherche d'emploi.
+- CVLibre propose 4 modèles et 16 couleurs, et c'est voulu : des modèles sobres, lisibles par les logiciels de tri des candidatures (ATS), plutôt que des centaines de mises en page chargées.
 - CVLibre n'a aucun abonnement : il n'y a rien à résilier chez nous. Si quelqu'un est prélevé, c'est par un autre site (CV Express, Zety, MonCVparfait...), et le blog explique comment résilier.
 
 ## Outils
