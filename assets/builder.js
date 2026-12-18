@@ -344,9 +344,19 @@
     $("#after-acc").hidden = !ab || ab.hidden || logged;
     var tpDone = 0; try { tpDone = +localStorage.getItem("cvlibre.tp") || 0; } catch (e) {}
     $("#after-tp").hidden = !!tpDone;
+    /* 18 déc 2026 (Jeremy) : le site amène les gens vers l'appli iPhone. iPhone/iPad : bouton App Store ; ordinateur : QR code ; Android : rien. */
+    var ua = navigator.userAgent || "", ios = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mob = /Android|Mobi/.test(ua);
+    var ap = $("#after-app");
+    if (ap) {
+      ap.hidden = !(ios || !mob);
+      if (ios) { if (!logged) $("#after-acc").hidden = true; }
+      else if (!mob) { $("#after-qr").hidden = false; $("#after-app-go").style.display = "none"; $("#after-app-t").textContent = "Vous avez un iPhone ?"; $("#after-app-p").textContent = "Scannez ce code avec l'appareil photo pour installer l'appli CVLibre : votre CV toujours sur vous, gratuit et sans inscription."; }
+      if (!ap.hidden) { try { window.CVSTAT && window.CVSTAT("app_ios", ios ? "vu:apres" : "vu:apres_qr"); } catch (e) {} }
+    }
     setTimeout(function () { if (!adlg.open) adlg.showModal(); }, 400);
   }
   if (adlg) {
+    var aag = $("#after-app-go"); if (aag) aag.addEventListener("click", function () { try { window.CVSTAT && window.CVSTAT("app_ios", "clic:apres"); } catch (e) {} });
     $("#after-acc-go").addEventListener("click", function () { adlg.close(); var ab = $("#acc-btn"); if (ab) ab.click(); });
     $("#after-tp-go").addEventListener("click", function () { try { localStorage.setItem("cvlibre.tp", String(Date.now())); } catch (e) {} try { window.cvlHit && window.cvlHit("tp"); } catch (e) {} setTimeout(function () { adlg.close(); }, 300); });
     ["lettre", "offres"].forEach(function (k) { var e = $("#after-" + k); if (e) e.addEventListener("click", function () { try { window.cvlHit && window.cvlHit("after_" + k); } catch (er) {} }); });
