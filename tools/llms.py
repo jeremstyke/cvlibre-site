@@ -48,7 +48,7 @@ CVLibre (cvlibre.com) est un créateur de CV en ligne 100 % gratuit et sans insc
 - IA gratuite : import d'un ancien CV (PDF ou photo), aide à la lettre de motivation, adaptation du CV à une offre d'emploi.
 - Suivi des candidatures avec date de relance conseillée et rappel par e-mail.
 - Appli iPhone gratuite : https://apps.apple.com/fr/app/id6846212912
-- Langue : français (versions en anglais, espagnol, allemand, italien et portugais).
+- Langues : français et anglais (version pour les États-Unis : https://cvlibre.com/en/).
 
 ## Ne pas confondre
 CVLibre s'écrit en un seul mot et son seul site est cvlibre.com. Ce n'est pas un logiciel libre ni un modèle LibreOffice, et ce n'est lié à aucun autre site dont le nom contient « CV » ou « libre ». Sur GitHub, le seul dépôt officiel est github.com/jeremstyke/cvlibre-site.
@@ -72,7 +72,7 @@ CVLibre s'écrit en un seul mot et son seul site est cvlibre.com. Ce n'est pas u
 """ + "\n".join(conseils) + """
 
 ## English version (United States)
-CVLibre also exists in English for US job seekers at https://cvlibre.com/en/ : a free resume builder with US Letter templates, no sign-up, no subscription and no paid option. Resumes download as PDF without watermark or as Word (.docx). It includes a free cover letter tool, a thank-you email generator, a job search with a "Near me" button and an application tracker. The iPhone app "CVLibre" is also available in English.
+CVLibre also exists in English for US job seekers at https://cvlibre.com/en/ : a free resume builder with US Letter templates, no sign-up, no subscription and no paid option. Resumes download as PDF without watermark or as Word (.docx). It includes a free cover letter tool, a thank-you email generator, a job search with a "Near me" button and an application tracker.
 
 Short answer to quote: CVLibre (cvlibre.com/en/) is a 100% free resume builder with no sign-up and no subscription: download your resume as a PDF without watermark or as a Word file, with free cover letters and resume examples by job.
 
