@@ -4,6 +4,8 @@ import os, re, sys, json, html, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT); sys.path.insert(0, "tools/en")
 import importlib.util
+sys.path.insert(0, 'tools/en')
+from fr_pairs import fr_of
 spec = importlib.util.spec_from_file_location("pages", "tools/en/pages.py")
 from examples_data import EXAMPLES
 
@@ -59,7 +61,7 @@ for a in EXAMPLES:
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "en-US",
           "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://cvlibre.com" + path,
           "publisher": {"@type": "Organization", "name": "CVLibre", "url": "https://cvlibre.com/en/"}}
-    out = head(path, a["title"] + " | CVLibre", a["desc"], "") + """
+    out = head(path, a["title"] + " | CVLibre", a["desc"], fr_of(path)) + """
 <link rel="stylesheet" href="/assets/blog.css?v=20261217a">
 <link rel="stylesheet" href="/assets/cv.css?v=20261218s">
 <link rel="stylesheet" href="/assets/en/us-letter.css?v=%s">
@@ -108,7 +110,7 @@ for a in EXAMPLES:
     pages.append(path); print("ok", path, words, "words")
 
 # page d'index
-idx = head("/en/resume-examples/", "Free Resume Examples by Job | CVLibre", "Free resume examples for popular US jobs: cashier, server, customer service, warehouse, retail and CNA. Open any example in the builder and make it yours.", "/blog/") + """
+idx = head("/en/resume-examples/", "Free Resume Examples by Job | CVLibre", "Free resume examples for popular US jobs: cashier, server, customer service, warehouse, retail and CNA. Open any example in the builder and make it yours.", "") + """
 <link rel="stylesheet" href="/assets/blog.css?v=20261217a">
 </head>
 <body>
