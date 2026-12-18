@@ -81,12 +81,12 @@
 .t-sobre .c-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8mm; flex-wrap: wrap; }
 .t-sobre .c-photo { width: 26mm; height: 26mm; border-radius: 1mm; }
 .t-sobre .c-id h1 { font: 700 22pt/1.1 "Source Sans 3", Arial, sans-serif; color: #111; }
-.t-sobre .c-title { font-size: 11.5pt; color: #333; margin-top: .5mm; }
+.t-sobre .c-title { font-size: 11.5pt; font-weight: 600; color: var(--acc); margin-top: .5mm; }
 .t-sobre .c-contact-h { flex-basis: 100%; margin-top: 1.5mm; }
 .t-sobre .c-contact-h .c-list { display: flex; flex-wrap: wrap; gap: 0 5mm; color: #333; font-size: 9.3pt; }
 .t-sobre .c-cols { margin-top: 5mm; }
 .t-sobre .c-sec { margin-bottom: 5mm; }
-.t-sobre .c-sec h2 { font: 700 10pt/1.2 "Source Sans 3", Arial, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #111; border-bottom: .35mm solid var(--acc); padding-bottom: 1mm; }
+.t-sobre .c-sec h2 { font: 700 10pt/1.2 "Source Sans 3", Arial, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); border-bottom: .5mm solid var(--acc); padding-bottom: 1mm; } /* 18 déc 2026 (Jeremy) : la couleur se voit aussi sur Sobre */
 .t-sobre .c-tags li { border: 0; padding: 0; }
 .t-sobre .c-tags li:not(:last-child)::after { content: ","; margin-right: .6mm; }
 .t-sobre .c-tags { gap: 0 1.5mm; }

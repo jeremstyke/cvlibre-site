@@ -62,7 +62,7 @@ for a in EXAMPLES:
           "publisher": {"@type": "Organization", "name": "CVLibre", "url": "https://cvlibre.com/en/"}}
     out = head(path, a["title"] + " | CVLibre", a["desc"], "") + """
 <link rel="stylesheet" href="/assets/blog.css?v=20261217a">
-<link rel="stylesheet" href="/assets/cv.css?v=20261210z">
+<link rel="stylesheet" href="/assets/cv.css?v=20261218s">
 <link rel="stylesheet" href="/assets/en/us-letter.css?v=%s">
 %s
 <script type="application/ld+json">%s</script>
