@@ -53,7 +53,7 @@
 
   // 2) At the end of resume example articles.
   function fin() {
-    if (!/^\/en\/resume-examples\/[^/]+\/$/.test(location.pathname) || ls(K) === "ok") return;
+    if (!/^\/en\/(resume-examples|resume-tips)\/[^/]+\/$/.test(location.pathname) || ls(K) === "ok") return;
     var a = document.querySelector("article.prose") || document.querySelector("article"); if (!a) return;
     var c = carte("blog", "📬 Get our tips to land a job"); c.classList.add("cvnl-in"); a.appendChild(c);
   }

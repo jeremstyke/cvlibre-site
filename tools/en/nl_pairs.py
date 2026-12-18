@@ -16,7 +16,7 @@ NL = [
     ('.catch(function () { b.disabled = false; b.textContent = "Je m\'inscris"; m.hidden = false; m.className = "m e"; m.textContent = "Pas de connexion, réessayez."; });', '.catch(function () { b.disabled = false; b.textContent = "Sign me up"; m.hidden = false; m.className = "m e"; m.textContent = "No connection, please try again."; });'),
     ('var c = carte("pdf", "📬 Bravo pour votre CV ! Voulez-vous de l\'aide pour la suite ?");', 'var c = carte("pdf", "📬 Great job on your resume! Want help with what comes next?");'),
     ('x.setAttribute("aria-label", "Fermer");', 'x.setAttribute("aria-label", "Close");'),
-    ("if (!/^\\/blog\\/[^/]+\\/$/.test(location.pathname)", "if (!/^\\/en\\/resume-examples\\/[^/]+\\/$/.test(location.pathname)"),
+    ("if (!/^\\/blog\\/[^/]+\\/$/.test(location.pathname)", "if (!/^\\/en\\/(resume-examples|resume-tips)\\/[^/]+\\/$/.test(location.pathname)"),
     ('var c = carte("blog", "📬 Recevez nos conseils pour décrocher un emploi");', 'var c = carte("blog", "📬 Get our tips to land a job");'),
     ('// 1) Après le téléchargement du PDF : une fenêtre en bas de l\'écran, une seule fois (sauf si déjà inscrit ou refusé il y a moins de 30 jours).', '// 1) After the PDF download: a box at the bottom of the screen, once.'),
     ("// 2) En fin d'article du blog.", "// 2) At the end of resume example articles."),

@@ -74,7 +74,7 @@ ACC_DLG = '''<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
 # 18 déc 2026 : comme en français, en-tête clair (logo à ailes) sur toutes les pages sauf le créateur de CV et la lettre
 NAVJS = """<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>"""
 def light_header(cur=""):
-    items = [("/en/cover-letter/", "Cover letter"), ("/en/jobs/", "Jobs"), ("/en/application-tracker/", "Application tracker"), ("/en/resume-examples/", "Resume examples"), ("/en/#questions", "FAQ")]
+    items = [("/en/cover-letter/", "Cover letter"), ("/en/jobs/", "Jobs"), ("/en/application-tracker/", "Application tracker"), ("/en/resume-examples/", "Resume examples"), ("/en/resume-tips/", "Tips")]
     nav = "".join('\n      <a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else "", l) for h, l in items)
     return """<header class="top">
   <div class="wrap top-in">
@@ -94,6 +94,7 @@ LIGHT_FOOTER = """<footer class="foot">
       <a href="/en/application-tracker/">Application tracker</a>
       <a href="/en/jobs/">Jobs</a>
       <a href="/en/resume-examples/">Resume examples</a>
+      <a href="/en/resume-tips/">Resume tips</a>
       <a href="/en/privacy/">Privacy</a>
       <a href="/en/terms/">Terms</a>
       <a href="mailto:contact@cvlibre.com">Contact</a>
