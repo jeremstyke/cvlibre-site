@@ -6,7 +6,7 @@ import os, re, glob, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
-V = "20261218d"
+V = "20261218w"
 
 src = open("creer-un-cv/index.html", encoding="utf-8").read()
 LOGO = src[src.index('<a class="logo"'):src.index("<span>CVLibre<small>")]

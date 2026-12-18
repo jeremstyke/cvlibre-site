@@ -12,7 +12,7 @@
 {{HEADER}}
 <main id="main" class="wrap lt">
   <h1>Free cover letter builder</h1>
-  <p class="lead lt-lead">Enter the job, your background and what draws you to the company: the letter writes itself. Edit every sentence so it sounds like you, then download it as a PDF.</p>
+  <p class="lead lt-lead">Enter the job, your background and what draws you to the company: the letter writes itself. Edit every sentence so it sounds like you, then download it as a PDF or a Word file.</p>
   <div class="lt-lock" id="lt-lock" hidden></div>
   <div class="lt-grid">
     <div class="lt-form">
@@ -46,6 +46,7 @@
         <div class="fld" id="lt-title-row"><label for="lt-title">Name of this letter (only you see it)</label><input id="lt-title" maxlength="60" placeholder="E.g. Letter for Harbor Grill"></div>
         <div class="lt-actions">
           <button type="button" class="btn" id="lt-print">Download PDF</button>
+          <button type="button" class="btn btn-ghost" id="lt-word">Download Word</button>
           <button type="button" class="btn btn-ghost" id="lt-save">Save to my account</button>
           <button type="button" class="btn btn-ghost" id="lt-new">New letter</button>
         </div>
@@ -79,6 +80,7 @@
 </main>
 {{FOOTER}}
 {{ACC_DLG}}
+<script src="/assets/word.js?v=20261218"></script>
 <script src="/assets/en/letter.js?v={{V}}"></script>
 </body>
 </html>

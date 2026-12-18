@@ -170,6 +170,7 @@
     if (!confirm_()) return; S = { tone: "classique" }; curId = null; store(); fillFields(); paint(); say("Nouvelle lettre."); window.scrollTo({ top: 0, behavior: "smooth" });
   });
   function confirm_() { var b = $("#lt-new"); if (b.dataset.arm === "1") { b.dataset.arm = ""; b.textContent = "Nouvelle lettre"; return true; } b.dataset.arm = "1"; b.textContent = "Confirmer : tout effacer"; setTimeout(function () { b.dataset.arm = ""; b.textContent = "Nouvelle lettre"; }, 4000); return false; }
+  var ltw = $("#lt-word"); if (ltw) ltw.addEventListener("click", function () { paint(); if (window.CVWORD) window.CVWORD.letter(sheet, S.name || "", ltw); }); /* 18 déc 2026 (Jeremy) : export Word */
   $("#lt-print").addEventListener("click", function () {
     if (needPass("Le téléchargement des lettres est réservé au Pass 1 an.")) return;
     if (!(S.body || "").trim()) { say("Cliquez d'abord sur « Préparer ma lettre », ou écrivez votre lettre."); return; }

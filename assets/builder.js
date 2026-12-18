@@ -313,6 +313,7 @@
     }).catch(function () { done(); doPrint(); });
   }
   $("#print").addEventListener("click", function () { pdfDirect(); });
+  var wbtn = $("#word"); if (wbtn) wbtn.addEventListener("click", function () { flush(); if (window.CVWORD) window.CVWORD.cv(S, wbtn); }); /* 18 déc 2026 (Jeremy) : export Word comme l'appli */
   function printNow() {
     passMsg.hidden = true; forceWm = false;
     if (!window.CVPASS || !window.CVPASS.paid()) { doPrint(); return; }

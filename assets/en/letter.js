@@ -169,6 +169,7 @@
     if (!confirm_()) return; S = { tone: "classique" }; curId = null; store(); fillFields(); paint(); say("New letter."); window.scrollTo({ top: 0, behavior: "smooth" });
   });
   function confirm_() { var b = $("#lt-new"); if (b.dataset.arm === "1") { b.dataset.arm = ""; b.textContent = "New letter"; return true; } b.dataset.arm = "1"; b.textContent = "Confirm: clear everything"; setTimeout(function () { b.dataset.arm = ""; b.textContent = "New letter"; }, 4000); return false; }
+  var ltw = $("#lt-word"); if (ltw) ltw.addEventListener("click", function () { paint(); if (window.CVWORD) window.CVWORD.letter(sheet, S.name || "", ltw); }); /* 18 déc 2026 (Jeremy) : export Word */
   $("#lt-print").addEventListener("click", function () {
     if (needPass("")) return;
     if (!(S.body || "").trim()) { say("First click \"Write my letter\", or write your letter."); return; }
