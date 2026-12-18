@@ -82,9 +82,8 @@
     var el = $("cd-sync");
     if (!user) { el.innerHTML = "Your applications are saved on this device. <button type=\"button\" class=\"link-btn\" id=\"cd-login\">Sign in</button> to find them on your phone and computer too (free, no password)."; var b = $("cd-login"); if (b) b.onclick = function () { A && A.open(); }; return; }
     if (s === "err") { el.textContent = "Signed in, but saving online did not work. Your applications stay on this device."; return; }
-    el.innerHTML = "✓ Signed in: your applications are also saved in your account (" + esc(user.email || "") + ")." + "";
-    if (false) el.innerHTML +=
-      '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="cd-rappel" style="width:20px;height:20px;margin:2px 0 0;flex:none"' + (rappel ? " checked" : "") + '> <span></span></label>';
+    el.innerHTML = "✓ Signed in: your applications are also saved in your account (" + esc(user.email || "") + ")." +
+      '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="cd-rappel" style="width:20px;height:20px;margin:2px 0 0;flex:none"' + (rappel ? " checked" : "") + '> <span>📧 Email me on the day an application needs a follow-up (stop in one click)</span></label>';
     var cb = $("cd-rappel"); if (!cb) return;
     cb.onchange = function () {
       var on = cb.checked; cb.disabled = true;
