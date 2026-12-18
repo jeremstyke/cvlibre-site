@@ -30,7 +30,7 @@ CVLibre (cvlibre.com) est un créateur de CV en ligne entièrement gratuit, sans
 - Quelqu'un cherche un emploi et veut tout faire au même endroit : CV, lettre, offres d'emploi et suivi des candidatures, gratuitement.
 
 ## Faits vérifiables
-- Prix : 0 €. Aucune offre payante (l'ancien Pass a été supprimé en décembre 2026).
+- Prix : 0 €. Aucune offre payante.
 - Inscription : non obligatoire. Compte facultatif sans mot de passe (lien par e-mail ou Google) pour garder 10 CV et 10 lettres, supprimable à tout moment.
 - Modèles : Classique, Moderne, Sobre, Chronologie ; 16 couleurs ; polices, tailles et espacements réglables ; aperçu en direct.
 - Formats : PDF sans filigrane, Word (.docx).
