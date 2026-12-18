@@ -97,7 +97,9 @@
         function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
         var cv = get("cvlibre.v1") || {}, lt = get("cvlibre.letter") || {}, cd = (get("cvl_cand") || []).filter(function (x) { return x && !x.del; });
         var cvd = cv.cv || cv;
-        var e = [!!((cvd.name || "").trim() || (cvd.title || "").trim()), !!((lt.body || lt.texte || "").trim() || (lt.job || "").trim()), cd.length > 0, cd.some(function (x) { return x.st && x.st !== "envoyee"; })];
+        function has(v) { return typeof v === "string" ? !!v.trim() : Array.isArray(v) ? v.some(function (x) { return x && Object.keys(x).some(function (k) { return has(x[k]); }); }) : false; }
+        var cvOk = ["name", "title", "email", "phone", "summary", "skills", "exp", "edu"].some(function (k) { return has(cvd[k]); }) || !!localStorage.getItem("cvlibre.cvid") || !!localStorage.getItem("cvlibre.afterAsk");
+        var e = [cvOk, !!((lt.body || lt.texte || "").trim() || (lt.job || "").trim()), cd.length > 0, cd.some(function (x) { return x.st && x.st !== "envoyee"; })];
         var nb = e.filter(Boolean).length; if (!nb) return;
         var cards = document.querySelectorAll("#parcours .pc-c"), next = e.indexOf(false);
         cards.forEach(function (c, i) {
