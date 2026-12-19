@@ -24,8 +24,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-agent-de-production (19 déc 2026)
 - [x] cv-operateur-de-production (sauté le 19 déc 2026 : couvert par cv-agent-de-production)
 - [x] cv-technicien-de-maintenance (19 déc 2026)
-- [ ] cv-soudeur
-- [ ] cv-menuisier
+- [x] cv-soudeur (19 déc 2026)
+- [x] cv-menuisier (19 déc 2026)
 - [ ] cv-peintre-en-batiment
 - [ ] cv-jardinier-paysagiste
 - [ ] cv-agent-de-proprete

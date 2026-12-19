@@ -19,7 +19,7 @@
 - [x] janitor (18 déc 2026)
 - [x] caregiver (18 déc 2026)
 - [x] bank-teller (19 déc 2026)
-- [ ] data-entry-clerk
+- [x] data-entry-clerk (19 déc 2026)
 - [ ] forklift-operator
 - [ ] electrician
 - [ ] plumber
