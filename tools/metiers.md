@@ -20,10 +20,10 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-magasinier (18 déc 2026)
 - [x] cv-chauffeur-poids-lourd (18 déc 2026)
 - [x] cv-chauffeur-vtc (18 déc 2026)
-- [ ] cv-livreur
-- [ ] cv-agent-de-production
-- [ ] cv-operateur-de-production
-- [ ] cv-technicien-de-maintenance
+- [x] cv-livreur (sauté le 19 déc 2026 : déjà couvert par cv-chauffeur-livreur)
+- [x] cv-agent-de-production (19 déc 2026)
+- [x] cv-operateur-de-production (sauté le 19 déc 2026 : couvert par cv-agent-de-production)
+- [x] cv-technicien-de-maintenance (19 déc 2026)
 - [ ] cv-soudeur
 - [ ] cv-menuisier
 - [ ] cv-peintre-en-batiment

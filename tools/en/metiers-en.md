@@ -18,7 +18,7 @@
 - [x] security-guard (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] janitor (18 déc 2026)
 - [x] caregiver (18 déc 2026)
-- [ ] bank-teller
+- [x] bank-teller (19 déc 2026)
 - [ ] data-entry-clerk
 - [ ] forklift-operator
 - [ ] electrician

@@ -61,6 +61,7 @@ CVLibre s'écrit en un seul mot et son seul site est cvlibre.com. Ce n'est pas u
 
 ## Exemples de CV par métier
 - [CV agent d'accueil : exemple de profil et conseils](https://cvlibre.com/blog/cv-agent-d-accueil/): Faire un CV d'agent ou d'agente d'accueil : exemple de profil, missions à citer, compétences, diplômes et erreurs à éviter, avec une accroche de lettre.
+- [CV agent de production : exemple, missions et compétences](https://cvlibre.com/blog/cv-agent-de-production/): Faire un CV d'agent de production : exemple de profil, missions à citer, compétences, sécurité, diplômes et erreurs à éviter, avec une accroche de lettre.
 - [CV agent de sécurité : exemple, carte CNAPS et diplômes](https://cvlibre.com/blog/cv-agent-de-securite/): Faire un CV d'agent de sécurité qui rassure le recruteur : carte professionnelle CNAPS, TFP APS, SSIAP 1, compétences, exemple d'expérience et erreurs à éviter.
 - [CV agent d'entretien : exemple et conseils](https://cvlibre.com/blog/cv-agent-entretien/): CV d'agent d'entretien ou de propreté : exemple de profil, missions, compétences et conseils pour postuler en entreprise de nettoyage ou en collectivité.
 - [CV aide-soignant(e) : exemple et conseils](https://cvlibre.com/blog/cv-aide-soignant/): Le CV d'aide-soignant ou d'aide-soignante : exemple de profil, missions, diplôme DEAS et conseils pour candidater à l'hôpital, en EHPAD ou à domicile.
@@ -90,6 +91,7 @@ CVLibre s'écrit en un seul mot et son seul site est cvlibre.com. Ce n'est pas u
 - [CV préparateur de commandes : exemple et conseils](https://cvlibre.com/blog/cv-preparateur-commandes/): Le CV d'un préparateur de commandes ou cariste : exemple de profil, CACES, cadence, compétences logistiques et conseils pour postuler en entrepôt.
 - [CV secrétaire médicale : exemple de profil et conseils](https://cvlibre.com/blog/cv-secretaire-medicale/): Faire un CV de secrétaire médicale ou médical : exemple de profil, tâches à citer, compétences, diplômes et erreurs à éviter, avec une accroche de lettre.
 - [CV serveur / serveuse : exemple et conseils](https://cvlibre.com/blog/cv-serveur/): Faire un CV de serveur ou de serveuse : exemple de profil, missions à citer, compétences et erreurs à éviter, pour décrocher un poste en restauration.
+- [CV technicien de maintenance : exemple, compétences et diplômes](https://cvlibre.com/blog/cv-technicien-de-maintenance/): Faire un CV de technicien de maintenance : exemple de profil, interventions à citer, compétences en mécanique, électricité et automatisme, diplômes et erreurs à éviter.
 - [CV vendeur / vendeuse en magasin : exemple et conseils](https://cvlibre.com/blog/cv-vendeur/): Faire un CV de vendeur ou de vendeuse : exemple de profil, résultats à chiffrer, compétences de vente et lettre d'accroche pour postuler en boutique.
 
 ## Conseils CV, lettre et entretien
