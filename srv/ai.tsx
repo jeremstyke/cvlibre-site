@@ -259,7 +259,7 @@ async function dlaIndex(): Promise<string> {
 }
 // Assistant cadeaux de Qui offre à qui (7 déc 2026, demande de Jeremy) : 6 idées de cadeau dans le budget. Route /qoaq-idees.
 const QQ_ORIGINS = ["https://qui-offre-a-qui.fr", "https://www.qui-offre-a-qui.fr"];
-const QQ_IP_JOUR = 100000, QQ_DAY_USD = 15; // 19 déc 2026 (Jeremy) : pas de limite par personne ; plafond anti-abus du coût du jour seulement
+const QQ_IP_JOUR = 100000, QQ_DAY_USD = 0; // 19 déc 2026 (Jeremy) : assistant cadeaux retiré, plus aucun appel IA
 let qqDay = "", qqCost = 0;
 const qqUse = new Map<string, number>();
 const QQ_SYS = `Tu es l'assistant cadeaux de Qui offre à qui (qui-offre-a-qui.fr), un site français de tirage au sort de cadeaux (Père Noël secret, Secret Santa). Date du jour : {DATE}.
