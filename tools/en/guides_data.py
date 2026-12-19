@@ -152,3 +152,83 @@ GUIDES = [
 from guides_lot2 import LOT as _LOT2
 _have = {x["slug"] for x in GUIDES}
 GUIDES.extend([x for x in _LOT2 if x["slug"] not in _have])
+
+# 19 déc 2026 (tâche quotidienne, 19h31)
+GUIDES.append(dict(
+ slug="references-on-resume", job="Resume",
+ title="References on a Resume: Should You Include Them? (With Examples)",
+ desc="Should you put references on your resume? When to share them, who to choose, how to ask, and how to format a reference list, with examples.",
+ body="""
+<p>Many job seekers wonder whether references belong on their resume. In most cases, they do not. A resume has limited space, and recruiters usually ask for references later, once they are seriously considering you. But you still need good references ready, because the request often comes quickly near the end of the hiring process.</p>
+<p>This guide explains when to share references, who to choose, how to ask them and how to format a separate reference list. When your list is ready, you can build the rest of your application with the <a href="/en/resume-builder/">free resume builder</a>.</p>
+<h2>Should you put references on your resume?</h2>
+<p>Usually, no. Use the space for your experience, skills and results instead. There are a few reasons for this:</p>
+<ul>
+<li><strong>Space is valuable.</strong> Every line on a one or two page resume should help you get an interview.</li>
+<li><strong>Privacy.</strong> Your references did not agree to have their phone numbers and email addresses sent to every company you apply to.</li>
+<li><strong>Timing.</strong> Employers typically contact references after interviews, not when they first read a resume.</li>
+</ul>
+<p>The exception: if a job posting explicitly asks for references with the application, follow the instructions. Add them on a separate page, not in the middle of your resume.</p>
+<h2>What about "References available upon request"?</h2>
+<p>You can leave this line out. Recruiters already assume you will provide references if they ask, so the line takes up space without telling them anything new. Remove it and use the room for one more strong bullet point.</p>
+<h2>Who to choose as a reference</h2>
+<p>The best references know your work well and can describe it with specific examples. Good choices include:</p>
+<ul>
+<li><strong>A current or former manager</strong>, the most valuable reference for most jobs.</li>
+<li><strong>A coworker or team lead</strong> who worked closely with you on projects.</li>
+<li><strong>A client or customer</strong>, especially for sales, service or freelance roles.</li>
+<li><strong>A teacher, professor or coach</strong> if you are a student or have little work experience.</li>
+<li><strong>A volunteer coordinator</strong> if you volunteered regularly.</li>
+</ul>
+<p>Avoid family members and friends who never saw you work. Their opinion may be sincere, but employers want to hear from people who can speak about your skills and reliability on the job.</p>
+<p>Prepare three references, unless the employer asks for a different number. Choose people who can cover different sides of your work, for example a manager for results, a coworker for teamwork and a client for service.</p>
+<h2>How to ask someone to be a reference</h2>
+<p>Always ask before you share a person's name and contact details. A quick, polite message works best:</p>
+<div class="ex"><p>Hi Maria,<br>I hope you are doing well. I am applying for customer service supervisor positions, and I would love to list you as a reference since we worked together on the support team for three years. Would you be comfortable speaking about my work if an employer contacts you?<br>Thank you so much,<br>Jordan</p></div>
+<p>If they agree, help them help you:</p>
+<ul>
+<li>Send them your updated resume and the job description.</li>
+<li>Remind them of one or two projects or results you achieved together.</li>
+<li>Tell them which company may call and roughly when.</li>
+<li>Confirm the phone number and email they prefer you to share.</li>
+</ul>
+<p>After the hiring process, send a short thank-you note, whatever the outcome. Your references are doing you a favor, and you may need them again.</p>
+<h2>How to format a reference list</h2>
+<p>Create a separate page with the same header as your resume (your name and contact details), so it looks like part of the same application. Then list each reference with:</p>
+<ul>
+<li>Full name</li>
+<li>Job title and company</li>
+<li>Phone number and email address</li>
+<li>How you know each other, in one short line</li>
+</ul>
+<div class="ex"><p><strong>References</strong></p>
+<p><strong>Maria Lopez</strong><br>Customer Support Manager, Brightline Services<br>(555) 014-2290 | maria.lopez@example.com<br>Former direct manager, 2021 to 2024</p>
+<p><strong>Kevin Brooks</strong><br>Senior Support Specialist, Brightline Services<br>(555) 017-8834 | kevin.brooks@example.com<br>Coworker on the escalations team</p>
+<p><strong>Dana Whitfield</strong><br>Operations Director, Northfield Dental Group<br>(555) 016-4471 | d.whitfield@example.com<br>Client account I managed, 2022 to 2024</p></div>
+<p>These names, companies and numbers are fictional examples. Use the real details your references agreed to share.</p>
+<h2>When to send your references</h2>
+<p>Send your reference list when an employer asks for it, usually after a first or second interview. Bring a printed copy to in-person interviews, and keep a PDF ready to email. If you have not heard back after sending references, a polite follow-up is fine: see <a href="/en/resume-tips/how-to-follow-up-after-an-interview/">how to follow up after an interview</a>.</p>
+<h2>References and background checks are different</h2>
+<p>A reference check means the employer talks to people you chose. A background check is different: it may include records such as employment history, credit or criminal records. The Federal Trade Commission explains that employers must get your written permission before running a background check through a background reporting company. You can say no, but you may not get the job if you do. You can read more on the <a href="https://www.consumer.ftc.gov/articles/employer-background-checks-your-rights" rel="noopener">FTC page on employer background checks</a>.</p>
+<p>The FTC also advises not to put your Social Security number or banking information on an application or resume. Keep that information private until a legitimate employer needs it after a job offer.</p>
+<h2>What if you have no professional references?</h2>
+<p>If you are applying for your first job or returning to work after a long break, you still have options:</p>
+<ul>
+<li>Teachers, professors or school counselors</li>
+<li>Volunteer leaders or nonprofit coordinators</li>
+<li>People you did freelance, babysitting, tutoring or yard work for</li>
+<li>Coaches or club advisors</li>
+<li>Supervisors from internships or school projects</li>
+</ul>
+<p>Explain the context in one line on your list, for example "Volunteer coordinator at a local food bank, 2023 to present." For more help, read how to write a <a href="/en/resume-tips/resume-with-no-experience/">resume with no experience</a>.</p>
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><strong>Listing someone without asking.</strong> A surprised reference rarely gives a strong recommendation.</li>
+<li><strong>Using outdated contact details.</strong> Check every phone number and email before you send the list.</li>
+<li><strong>Choosing a big title over a real connection.</strong> A supervisor who knew your work daily is better than an executive who barely knew you.</li>
+<li><strong>Forgetting to prepare them.</strong> Tell your references about the job so they can highlight the right skills.</li>
+<li><strong>Adding references to every application.</strong> Share them only when asked, to protect their privacy.</li>
+</ul>
+<h2>Next steps</h2>
+<p>Your references support your application, but your resume and cover letter open the door. Build a clean, professional resume with the <a href="/en/resume-builder/">free resume builder</a>, write a matching <a href="/en/cover-letter/">cover letter</a>, and browse <a href="/en/resume-examples/">resume examples</a> for your field.</p>
+"""))
