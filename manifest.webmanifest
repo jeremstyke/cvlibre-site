@@ -1,0 +1,17 @@
+{
+  "name": "CVLibre - CV et lettre de motivation",
+  "short_name": "CVLibre",
+  "description": "Créez votre CV gratuitement, sans inscription, en PDF ou Word.",
+  "lang": "fr",
+  "id": "/?src=pwa",
+  "start_url": "/?src=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f3f5f8",
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
