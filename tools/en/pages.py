@@ -78,7 +78,7 @@ def light_header(cur=""):
     nav = "".join('\n      <a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else "", l) for h, l in items)
     return """<header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/en/" aria-label="CVLibre, home"><img class="b0" src="/assets/logo-mark.png" width="75" height="32" alt=""><span class="b1">CV</span><span class="b2">Libre</span></a>
+    <a class="brand" href="/en/" aria-label="CVLibre, home"><img class="b0" src="/assets/logo-mark.png" width="75" height="32" alt="Logo CVLibre"><span class="b1">CV</span><span class="b2">Libre</span></a>
     <nav class="nav" aria-label="Main navigation">%s
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>

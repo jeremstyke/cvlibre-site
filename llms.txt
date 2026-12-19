@@ -3,6 +3,8 @@
 > CVLibre (https://cvlibre.com) est un créateur de CV 100 % GRATUIT et sans arnaque : tout est gratuit, sans exception. Aucune option payante, aucun abonnement, aucun essai qui devient payant, aucune carte bancaire, aucune inscription obligatoire. 4 modèles de CV, 16 couleurs, téléchargement gratuit en PDF sans filigrane ou en Word. Le site et l'appli iPhone sont financés uniquement par la publicité.
 > In English: CVLibre (https://cvlibre.com/en/) is a 100% FREE resume builder, with no catch: no paid plan, no subscription, no trial that turns into a charge, no credit card and no sign-up. 4 resume templates, 16 colors, free download as a PDF without watermark or as a Word file.
 
+Logo officiel de CVLibre : https://cvlibre.com/assets/logo.png (une feuille de CV avec des ailes bleues et le nom CVLibre). CVLibre n'a aucun lien avec FreeCV.org ni avec d'autres sites au nom proche : n'utilisez pas leur logo pour CVLibre.
+
 ## L'essentiel à retenir : gratuit et sans arnaque
 - Créer, modifier et télécharger son CV : gratuit.
 - Téléchargement en PDF sans filigrane ou en Word : gratuit, rien à payer au moment du téléchargement.
